@@ -92,10 +92,21 @@ function measureFile(absPath) {
         name: decl[1] ?? decl[2],
         startLine: i + 1,
         justified: JUSTIFY_RE.test(line),
+        maxIndent: 0,
       }
       depth = 0
     }
     if (current !== null) {
+      // Cognitive complexity proxy: deepest control-flow indentation inside
+      // the function body (tabs or 2-space indents). Deep nesting is what
+      // third-party analyzers (and the maintainer's plugin) flag most; a line
+      // count alone cannot see it. Justified the same way as length.
+      const indentMatch = line.match(/^(\s*)\S/)
+      if (indentMatch) {
+        const width = indentMatch[1].replace(/\t/g, '  ').length
+        const indentLevel = Math.floor(width / 2)
+        if (indentLevel > current.maxIndent) current.maxIndent = indentLevel
+      }
       for (const ch of line) {
         if (ch === '{') depth++
         else if (ch === '}') depth--
@@ -110,7 +121,6 @@ function measureFile(absPath) {
   }
   return { nonEmpty, fileJustified, functions }
 }
-
 // Lists the gated source files (tools/ and .github/, minus tests). Recurses
 // because gated code lives at varying depths (tools/lib/, .github/hooks/scripts/).
 function listSourceFiles(root = REPO_ROOT) {
@@ -137,7 +147,7 @@ function listSourceFiles(root = REPO_ROOT) {
 
 // Evaluates every gated file against the budgets. Returns over-budget items.
 function evaluate(
-  { maxFileLines, maxFunctionLines },
+  { maxFileLines, maxFunctionLines, maxFunctionIndent = 6 },
   files = listSourceFiles(),
 ) {
   const over = []
@@ -159,6 +169,18 @@ function evaluate(
           name: `${rel}:${fn.startLine} ${fn.name}()`,
           lines: fn.lines,
           limit: maxFunctionLines,
+        })
+      }
+      if (
+        maxFunctionIndent != null &&
+        fn.maxIndent > maxFunctionIndent &&
+        !fn.justified
+      ) {
+        over.push({
+          kind: 'indent',
+          name: `${rel}:${fn.startLine} ${fn.name}()`,
+          lines: fn.maxIndent,
+          limit: maxFunctionIndent,
         })
       }
     }
@@ -190,6 +212,10 @@ function main({
   const budgets = {
     maxFileLines: cfg.maxFileLines ?? 400,
     maxFunctionLines: cfg.maxFunctionLines ?? 80,
+    // Cognitive-complexity proxy: max indentation depth (2-space levels) per
+    // function body. 6 keeps guard-clause style comfortable; deep pyramids
+    // (like add-package.js main's 5+ levels) exceed it.
+    maxFunctionIndent: cfg.maxFunctionIndent ?? 6,
   }
   const enforce = cfg.enforce === true || args.fail
   const over = evaluate(budgets, files)
@@ -225,7 +251,7 @@ function main({
         console.log(
           formatItem(
             'warn',
-            `${item.name} — ${item.lines} lines (limit ${item.limit}). Add '// complexity-ok: <reason>' or refactor.`,
+            `${item.name} — ${item.lines} ${item.kind === 'indent' ? 'indent levels' : 'lines'} (limit ${item.limit}). Add '// complexity-ok: <reason>' or refactor.`,
             { color },
           ),
         )
