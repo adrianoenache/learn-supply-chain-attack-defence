@@ -25,6 +25,11 @@ The rubric's five axes, specialized for this stack:
   promise rejections, no empty `catch`. Every repeating path has a bound
   (timeout, iteration cap, or early return). Error messages say what failed,
   on which resource, and the next command to run.
+- **Output** — structured reports (status, lists, summaries) go through
+  `tools/lib/formatters.js` (the Phase-N contract); interactive prompts,
+  dry-run narration, and one-off diagnostics use `console` directly — they
+  are conversational I/O, not reports. Libraries never print (Q gate
+  `check-lib-prints.js`).
 - **Security** — treat all input as untrusted (files, network payloads, env,
   LLM output): validate shape before trust, per the APPA boundary. No
   secrets as literals — documented placeholders only.

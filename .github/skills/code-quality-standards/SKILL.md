@@ -48,6 +48,12 @@ failure it prevents.
   to stdout/stderr; it returns results (including diagnostics) and the CLI
   layer renders them. The only printing library is the output formatter
   itself. *(Prevents bypassing the caller's output/quiet/JSON contract.)*
+- **Structured reports use the formatter; interactive flows use the console
+  directly.** A report (status lines, lists, summaries) goes through the
+  output formatter so `--quiet`/color/JSON stay consistent. An interactive
+  prompt, a dry-run narrated to the user, or a one-off diagnostic is
+  conversational I/O — use the console directly; routing it through a
+  status formatter would be semantically wrong.
 
 ### 3. Correctness and failure
 
