@@ -167,9 +167,12 @@ próprios gates. Ver ADR em DECISIONS.md.
 
 Da proposta M365 + análise — os itens de valor real novo, não redundantes:
 
-- [ ] **P1 — OpenSSF Scorecard** — workflow `.github/workflows/scorecard.yml`
-  + badge público no README. Alto valor para a divulgação; barato. Meta
-  inicial: score ≥ 7 visível.
+- [x] **P1 — OpenSSF Scorecard** — **entregue 2026-12-01**: workflow
+  `.github/workflows/scorecard.yml` (push main + branch-protection change +
+  semanal + dispatch; SHA-pinning scorecard-action v2.6.0, hard-runner,
+  checkout, upload-artifact; `permissions: read-all` no topo + mínimo por
+  job; `publish_results: true` para o dashboard público). Badge OpenSSF no
+  README (badge 302→svg + viewer 200 validados; 119 URLs externas checadas).
 - [ ] **P2 — AI Usage Declaration no PR template** — seção declarando uso de
   IA / revisão humana / testes adicionados (`.github/pull_request_template.md`).
   Alinhado ao tema do projeto (transparência sobre código gerado por IA).

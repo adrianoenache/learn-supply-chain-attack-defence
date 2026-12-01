@@ -5,6 +5,7 @@
 ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Tests](https://img.shields.io/badge/Tests-1058%2F1058%20passing-brightgreen)
 ![CI](https://github.com/adrianoenache/learn-supply-chain-attack-defence/actions/workflows/ci.yml/badge.svg?branch=main)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/adrianoenache/learn-supply-chain-attack-defence/badge)](https://securityscorecards.dev/viewer/?uri=github.com/adrianoenache/learn-supply-chain-attack-defence)
 
 A hands-on project for learning how to defend Node.js/npm projects against supply-chain attacks.
 
