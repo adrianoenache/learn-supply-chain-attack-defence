@@ -1,13 +1,13 @@
 ---
 name: code-review-pass
-description: Run the project's full AI code-review pass over a change set, chaining four axes — code quality, code security, dead code removal, and related documentation review — into a single report. Use when the user asks for a complete review of a feature, PR, or file set before merge or release.
+description: Run the project's full AI code-review pass over a change set, chaining five axes — code quality, code security, dead code removal, complexity, and related documentation review — into a single report. Use when the user asks for a complete review of a feature, PR, or file set before merge or release.
 argument-hint: "[files, directory, or diff to review]"
 disable-model-invocation: true
 ---
 
 # Code Review Pass
 
-Orchestrates the project's four AI code-review axes into one pass with a
+Orchestrates the project's five AI code-review axes into one pass with a
 single consolidated report. Each axis has a dedicated skill or tool; this
 skill defines the order, the hand-offs, and the output format.
 
@@ -20,7 +20,9 @@ directory, or diff to review before proceeding.
 
 Load the `educational-code-review` skill and apply it to the target files:
 headers, actionable error messages, justified hardcoded values, naming, and
-tests as documentation.
+tests as documentation. Apply the `code-quality-standards` rubric for the
+language-agnostic axes (structure/size, clarity, correctness/failure,
+security invariants, testability).
 
 ### 2. Code security
 
@@ -53,7 +55,33 @@ cannot prove unreachability):
 - Every removal must reference this axis in its commit and keep the suite
   green.
 
-### 4. Related documentation review
+### 4. Complexity and size
+
+Run the complexity gate over the target and triage the findings:
+
+```bash
+npm run defence:check-complexity
+```
+
+The gate measures non-empty file lines (budget 400), function body length
+(budget 80), and per-function nesting depth (budget 6) — the same signals a
+third-party analyzer reports, measured by a gate we own. Triage each
+finding:
+
+- **Justify** when the size is a documented, intentional property of a
+  cohesive module (add `// complexity-ok: <reason>` — the hardcoded-values
+  rule applied to size). The two large security gates (`check-updates.js`,
+  `add-package.js`) are the reference examples of justified cohesion
+  (ADR 2026-12-01).
+- **Refactor** when a function is doing too much — extract a helper or
+  decompose a deep `if`/`else` pyramid into guard clauses.
+- **Do NOT refactor for size alone.** A cohesive, well-tested module that
+  merely exceeds a budget is justified, not broken — decomposing it for
+  cosmetics is the anti-pattern Q.2 vetoed.
+- Libraries never print (enforced by `defence:check-lib-prints`); if the
+  target is a `tools/lib/` module that prints, it must return instead.
+
+### 5. Related documentation review
 
 Load the `docs-completeness` skill and apply it to the documentation related
 to the target: for every code change, check that the corresponding pages in
@@ -68,7 +96,9 @@ Produce one report with a section per axis, in this order:
 2. **Security** — findings with the defense layer affected.
 3. **Dead code** — scanner output + triage decision per candidate
    (unexport / delete / keep-with-test / false positive and why).
-4. **Documentation** — gaps in both languages and link status.
+4. **Complexity** — gate output + triage per finding (justify / refactor /
+   dismissed with reason).
+5. **Documentation** — gaps in both languages and link status.
 
 Close with a summary table: axis → findings count → action taken
 (fixed / follow-up item / dismissed with reason).
