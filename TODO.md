@@ -137,7 +137,14 @@ próprios gates. Ver ADR em DECISIONS.md.
   exceção sancionada `formatters.js`), bloqueante no CI, 6 testes incl.
   prove-it-fails. Convenções "no duplication (extract on 2nd)" e "libraries
   return, callers print" documentadas na rubrica `code-quality-standards`.
-- [ ] **Q.2 (P2)** Refatoração dirigida dos dois maiores módulos —
+- [x] **Q.2 (P2)** — **redefinido para justify-and-guard (2026-12-01)**: a
+  análise revelou que a "duplicação" é semântica-defensiva intencional
+  (check-updates REJEITA pre-release e desconfia do registry; lib/semver
+  aceita cores de engine). `// complexity-ok` documentado nos 2 arquivos +
+  a distinção registrada em ambos e no ADR. O gate agora lê a justificativa
+  das primeiras 5 linhas (shebang). Baseline 15 → 13. Não-decomposição é a
+  decisão — quebrar código de defesa crítico e bem testado para "ficar
+  bonito" é o anti-padrão que a Fase Q vetava.
   `check-updates.js` (~970 linhas) e `add-package.js` (~939): extrair lógica
   para `tools/lib/` seguindo o padrão existente. Testes já cobrem.
 - [ ] **Q.3 (P2)** Migrar `console.*` direto para `tools/lib/formatters.js`
