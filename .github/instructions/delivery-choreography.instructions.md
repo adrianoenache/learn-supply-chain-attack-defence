@@ -16,7 +16,10 @@ commit", every finished task ends with:
 2. **Typed branch** — Gitflow prefixes: `feat|fix|docs|chore|ci` from `dev`,
    `release/X.Y.Z` from `dev`, `hotfix/*` from `main`. Full model with
    commands and diagrams: `docs/en/git-workflow.md`.
-3. **Granular commits** — 1 commit = 1 intent; gates green on each.
+3. **Granular commits** — 1 commit = 1 intent; gates green on each. Every
+   commit that an AI produced carries the trailer `AI-Model: <model-slug>`
+   (e.g. `AI-Model: kimi-k3`) alongside `Co-authored-by`, so the log records
+   which model did the work (Copilot Fusion multi-model attribution).
 4. **Push + PR text** — push the branch and produce the PR body from the
    repository template, with real gate evidence (command + result). After
    pushing, **verify the branch exists on the remote**

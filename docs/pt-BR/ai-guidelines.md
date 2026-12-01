@@ -58,6 +58,24 @@ Se `.husky/pre-commit` for modificado, o agente também deve atualizar
 `defences.huskyPreCommitHash` em `package.json` e executar
 `npm run defence:verify-defences:fix` antes da revisão humana.
 
+## Atribuição de AI (Copilot Fusion)
+
+O projeto roda em múltiplos modelos de AI (Copilot Fusion), então **qual
+modelo produziu uma mudança é registrado como evidência**, em dois lugares:
+
+- **Commits** — todo commit produzido por AI carrega o trailer
+  `AI-Model: <model-slug>` (ex.: `AI-Model: kimi-k3`) junto ao
+  `Co-authored-by`. Convenção imposta por
+  `.github/instructions/delivery-choreography.instructions.md`.
+- **Pull requests** — o template de PR tem uma seção **AI Attribution**
+  (modelo usado, revisão humana sim/não, testes adicionados, e uma
+  referência opcional a um report de [`ai-reviews/`](../../ai-reviews/README.md)
+  quando a mudança vem de uma sugestão de review de AI externa).
+
+Os slugs de modelo estão definidos em
+[`ai-reviews/README.md`](../../ai-reviews/README.md) (Kimi K3, MAI Code 2,
+MAI Code 2 Flash, GPT-6.2 Astra, GPT-6.2 Sol).
+
 ## Ciclo de Feedback
 
 Quando a AI comete um erro que não é pego pelas instruções existentes:
