@@ -64,6 +64,7 @@ function main(argv = process.argv.slice(2)) {
       }),
     )
     if (sync.reason) console.log(`  Reason: ${sync.reason}`)
+    if (sync.diagnostic) console.log(`  Diagnostic: ${sync.diagnostic}`)
     if (isFix) {
       console.log('  Run the following command to synchronize:')
       console.log('    npm ci')

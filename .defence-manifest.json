@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "installedAt": "2026-12-01T21:33:42.666Z",
+  "installedAt": "2026-12-01T21:55:08.965Z",
   "files": [
     {
       "path": ".npmrc",
@@ -99,6 +99,14 @@
       "hash": "35a4e7607a5fb81d3b450b2f5173c4d398ed1441853f678908df340db9078da4"
     },
     {
+      "path": "tools/check-lib-prints.js",
+      "hash": "d09718abc17009b603e3d3eb8c5af4055d9041f7737e43a514639bea213624de"
+    },
+    {
+      "path": "tools/check-lib-prints.test.js",
+      "hash": "a2708adb4d374ea701f03f11bfc5c02455f71e37387acc8c28fd6deedecaaf59"
+    },
+    {
       "path": "tools/check-npmrc.js",
       "hash": "8ada74e7ab811199dd09b1c02b816cde985b29780add3df725d43d5965514fc3"
     },
@@ -124,7 +132,7 @@
     },
     {
       "path": "tools/check-sync.js",
-      "hash": "95a2b5a9979ef0cf5778c1cc5e0086662f46e4bba9a3fb4f8a5e076bbc5c2410"
+      "hash": "35701b2d7616e4b07b662143e9edea5ddff2fc478eae7cc476aea3123242b438"
     },
     {
       "path": "tools/check-sync.test.js",
@@ -156,7 +164,7 @@
     },
     {
       "path": "tools/install-defences.js",
-      "hash": "4fe4966fa63dbf86ce9dc98bd29450d107763461c70da56793d197a0288b01ca"
+      "hash": "33705cead0a965f622339b25a465ea802b00d09d2cdb665a8ad1221015dbd925"
     },
     {
       "path": "tools/monitor-install.js",
@@ -328,7 +336,7 @@
     },
     {
       "path": "tools/lib/sync-check.js",
-      "hash": "7018a18faa86cca69382fa98eb69cdbece5df4d9cb6fa8191eddf5672dbeeb98"
+      "hash": "8930727d08489269a2ed98f6dbc6abc22ba59d1bc57eb34797c165d7c29a94c4"
     },
     {
       "path": "tools/lib/typosquatting.js",

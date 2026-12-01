@@ -37,8 +37,17 @@ failure it prevents.
   what a name holds or does.
 - **No dead code.** Unused exports, unreachable branches, and commented-out
   blocks are deleted, not kept "just in case".
+- **No duplication.** The same logic written twice is extracted to a shared
+  helper on its second occurrence — never copy-pasted a second time.
 - **Comments explain *why*, not *what*.** Non-obvious or security-sensitive
   steps get a reason; self-evident lines get none.
+
+### 2b. Layer discipline
+
+- **Libraries return, callers print.** A shared/library module never writes
+  to stdout/stderr; it returns results (including diagnostics) and the CLI
+  layer renders them. The only printing library is the output formatter
+  itself. *(Prevents bypassing the caller's output/quiet/JSON contract.)*
 
 ### 3. Correctness and failure
 

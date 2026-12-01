@@ -128,6 +128,15 @@ próprios gates. Ver ADR em DECISIONS.md.
   check-external-urls main 8, registry-cache 8, retry-fetch 7). add-package
   main() confirmado DENTRO do orçamento de aninhamento (5 níveis). Baseline
   agora: 6 arquivos grandes + 3 funções grandes + 4 aninhamentos.
+- [x] **Q.1§ (2026-12-01)** Varredura estilo-SonarQube além do tamanho/
+  aninhamento: TODOs 0, swallowed errors 0, var 0, igualdade solta só o
+  idiomático `!= null`. Achados reais: duplicação inter-arquivo (2 blocos,
+  registry-cache require) e **`lib/sync-check.js` imprimindo** — corrigido:
+  libs retornam, CLI imprime (`diagnostic` no objeto retornado). Novo gate
+  determinístico **`check-lib-prints.js`** (invariante "libs nunca imprimem",
+  exceção sancionada `formatters.js`), bloqueante no CI, 6 testes incl.
+  prove-it-fails. Convenções "no duplication (extract on 2nd)" e "libraries
+  return, callers print" documentadas na rubrica `code-quality-standards`.
 - [ ] **Q.2 (P2)** Refatoração dirigida dos dois maiores módulos —
   `check-updates.js` (~970 linhas) e `add-package.js` (~939): extrair lógica
   para `tools/lib/` seguindo o padrão existente. Testes já cobrem.
