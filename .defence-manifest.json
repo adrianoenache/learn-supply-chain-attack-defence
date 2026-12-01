@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "installedAt": "2026-12-01T22:56:03.955Z",
+  "installedAt": "2026-12-01T22:57:05.687Z",
   "files": [
     {
       "path": ".npmrc",
@@ -16,7 +16,7 @@
     },
     {
       "path": "biome.json",
-      "hash": "7d595ee3df1a3f2ea622819c3a18b35e6c5e7b1466577b6c579efdb21eba85e0"
+      "hash": "7cf693e7876de1c0e963f9599790d36f7f5447d711851f0016e80a80a6c6d248"
     },
     {
       "path": "tools/add-package.js",
