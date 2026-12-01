@@ -17,6 +17,221 @@ Each entry must be concise and actionable:
 
 ## Entries
 
+### 2026-12-01 — lint:fix before the first commit of a changed file (recurrence)
+
+- **Date:** 2026-12-01
+- **Rule violated:** Required Validation Commands (lint before declaring done).
+- **Affected files:** `tools/check-complexity.js`, `tools/check-lib-prints.js`,
+  `tools/check-complexity.test.js` (and the move commit)
+- **What happened:** The pre-commit failed on formatting three separate times
+  today because I committed before running `lint:fix` on freshly written or
+  freshly edited files — the exact recurrence the 2026-11-03 lesson warned
+  about. Each time the fix was `lint:fix` + recommit — pure friction.
+- **Correction applied:** run `npm run lint:fix` (and `lint`) on any file I
+  created or edited BEFORE staging it, not after the pre-commit fails.
+- **Instruction/agent updated:** recurring pattern — second recurrence, so it
+  is now noted as a candidate to graduate to `.github/copilot-instructions.md`
+  if it recurs once more.
+
+### 2026-12-01 — Verify the push reached the remote before handing out the link
+
+- **Date:** 2026-12-01
+- **Rule violated:** Delivery choreography (push is part of the task).
+- **Affected files:** the Q.1 cognitive-complexity delivery
+- **What happened:** I pushed and reported the PR as ready, but the push had
+  failed (wrong branch refspec after a rebase); the maintainer found no PR.
+  Same class as the 2026-11-12 silent-push lesson.
+- **Correction applied:** after every push, run `git ls-remote origin
+  <branch>` and confirm the branch exists on the remote BEFORE reporting the
+  PR link. (The delivery-choreography instruction already requires this; the
+  failure was skipping the verification step.)
+- **Instruction/agent updated:** none — already in
+  `.github/instructions/delivery-choreography.instructions.md`; recurrence
+  noted for graduation if it happens again.
+
+### 2026-12-01 — Committed directly on dev after a branch-deleting sync
+
+- **Date:** 2026-12-01
+- **Rule violated:** Branch protection — never commit on `dev`; always branch.
+- **Affected files:** the Q.1 follow-up commits (gate scope + new skill)
+- **What happened:** After merging a PR I ran the standard sync
+  (`git checkout dev; merge --ff-only; git branch -d <merged>`), which left
+  me ON `dev`. I then created commits for the next task without first
+  creating a feature branch. Caught only because the push to a
+  not-yet-created branch name failed. Recovered with
+  `git branch <name>` + `git branch -f dev origin/dev` before any push.
+- **Correction applied:** after any sync that lands on `dev`, the VERY next
+  command for new work is `git checkout -b <type>/<slug>` — branch creation
+  is part of starting the task, not a later step. The delivery-choreography
+  instruction already says this; the failure was skipping it after a sync.
+- **Instruction/agent updated:** none — reinforces the existing rule; if it
+  recurs it graduates to the always-on file.
+
+---
+
+### 2026-12-01 — The md-links cache masked broken links that CI catches cold
+
+- **Date:** 2026-12-01
+- **Rule violated:** Gates must prove they check (Cowork L3) — locally the
+  gate passed on a stale cache, so I trusted green without evidence.
+- **Affected files:** docs/{en,pt-BR}/ai-guidelines.md (ai-reviews links)
+- **What happened:** During the ai-planning move I updated many references
+  but missed the `ai-reviews/README.md` relative links in the two
+  ai-guidelines pages. Locally `defence:check-md-links` reported 209 valid —
+  because `.md-links-cache.json` held the pre-move results. The CI run (no
+  cache) failed the PR with 4 broken links.
+- **Correction applied:** fixed the links; **after a file move/rename, run
+  `defence:check-md-links -- --force` (bypass the cache)** before pushing.
+- **Instruction/agent updated:** added to the move/refactor practice; the
+  file-organization instruction gains the rule.
+
+---
+
+### 2026-11-12 — A piped push can fail silently: verify the remote branch before handing out the PR link
+
+- **Date:** 2026-11-12
+- **Rule violated:** The Cowork Lesson 3 pattern, one level up — I trusted
+  the pipeline instead of the evidence.
+- **Affected files:** the PR delivery of `feat/gates-prove-they-check`
+- **What happened:** `git push 2>&1 | tail -1` printed only the config hint
+  tail of a failed push (missing `-u origin <branch>` on a new branch), the
+  error scrolled past the tail window, and the PR compare link was delivered
+  for a branch that did not exist on the remote. The maintainer caught it
+  by clicking the link. Same failure class as the very convention being
+  committed in that branch (`cmd | tail` swallowing the real exit signal).
+- **Correction applied:** after every push of a PR branch, run
+  `git ls-remote origin <branch>` (or check the push output for the
+  `new branch` line) BEFORE producing the compare link.
+- **Instruction/agent updated:** the delivery-choreography instruction file
+  gains this verification step.
+
+---
+
+### 2026-11-12 — Appending dated sections recreates the accumulation I was asked to remove
+
+- **Date:** 2026-11-12
+- **Rule violated:** The post-release archival rule (2026-11-05) — in spirit.
+- **Affected files:** `TODO.md`, `.github/PLAN.md`
+- **What happened:** After correctly archiving completed *phases* on
+  2026-11-05, I kept adding NEW dated sections to both files ("Próximos
+  passos de 11-11", "Melhorias Cowork", "Fila de 11-05") and never dissolved
+  them when their items closed. Within a week the files were back to
+  unreadable (568 / 840 lines, 77-line TL;DR). The maintainer had to ask
+  "está difícil de ler — está sincronizado?" to surface it.
+- **Correction applied:** the hygiene rule now states explicitly that a
+  dated section dies with its last item; both files were rewritten to
+  open-work-only (TODO) and lean-TL;DR (PLAN).
+- **Instruction/agent updated:** the rule lives in TODO.md's header and the
+  PLAN § Regras permanentes; ADR 2026-11-12.
+
+---
+
+### 2026-11-05 — Task execution is not delivery: branch, commit, push, and the PR text are part of the task
+
+- **Date:** 2026-11-05
+- **Rule violated:** Commit Granularity + the established PR workflow (branch
+  from updated dev → granular commits → push → template-based PR text for
+  the maintainer).
+- **Affected files:** `.github/dependabot.yml`, `TODO.md`,
+  `docs/{en,pt-BR}/ci-cd-overview.md`
+- **What happened:** A fresh session executed the dependabot fix (item 2 of
+  the queue) with correct technical work, but stopped at "Quer que eu
+  commite?" — leaving the edits uncommitted on the *previous item's already
+  merged branch*, with no push and no PR text. The maintainer had to return
+  to a second session to salvage the work. The trigger message asked for the
+  item but did not name the delivery choreography.
+- **Correction applied:** the default for any task execution is the full
+  choreography unless the user explicitly says "don't commit": sync dev,
+  fresh branch, granular commits with gates, push, PR body from the
+  repository template. Asking "should I commit?" is reserved for genuinely
+  ambiguous situations, not for routine deliverables.
+- **Instruction/agent updated:** none — recorded here; if it recurs, it
+  graduates to `copilot-instructions.md`.
+
+---
+
+---
+
+### 2026-11-05 — Sample outputs in docs were invented or translated instead of real
+
+- **Date:** 2026-11-05
+- **Rule violated:** Documentation quality — pages must reflect real behavior.
+- **Affected files:** docs pages of check-sync, check-secrets,
+  check-lockfile-integrity, add-package, generate-trust-report,
+  setup-bootstrap, monitor-install, analyze-lifecycle-scripts, update-badge
+  (mostly pt-BR, one EN).
+- **What happened:** Fase N compared documented sample outputs against the
+  real Phase N output and found nine pages whose examples were invented or
+  translated into Portuguese — formats the tools never printed. Tool output
+  is always in English.
+- **Correction applied:** all samples replaced with the real output format
+  during the Phase N migrations; new "Sample Output Accuracy" section added
+  to `.github/instructions/docs.instructions.md` (graduated rule after 3+
+  occurrences), requiring real English samples plus the standard pt-BR note.
+- **Instruction/agent updated:** `.github/instructions/docs.instructions.md`.
+
+---
+
+### 2026-11-05 — Pushing before fetching: a branch based on stale dev forces a GitHub-side update
+
+- **Date:** 2026-11-05
+- **Rule violated:** The delivery choreography (fetch → branch from latest
+  dev → commits → push → PR) — the fetch step was skipped.
+- **Affected files:** PR #35 (dependabot fix delivery)
+- **What happened:** The PR branch was created from a stale local `dev` and
+  pushed immediately; the maintainer had to click "Update branch" on GitHub
+  because the protection requires branches to be up to date before merging.
+  A `git fetch` before branching would have made the PR merge-ready from
+  the start.
+- **Correction applied:** fetch is non-negotiable and comes FIRST in the
+  choreography — never branch or push from an unrefreshed dev.
+- **Instruction/agent updated:** none — reinforces the previous entry
+  (delivery choreography); if it recurs once more, both graduate to
+  `copilot-instructions.md`.
+
+---
+
+### 2026-11-05 — Nested sessions share the working set; delegate with independent sessions
+
+- **Date:** 2026-11-05
+- **Rule violated:** (UX/process, not a written rule — now it is one)
+- **Affected files:** TODO.md, PLAN.md, CHANGELOG.md, tools/* (PR #37 flow)
+- **What happened:** A delegated session created with
+  `relationship: currentSession` (nested) edited files that the parent
+  session had also touched earlier in the day. VS Code's working set then
+  refused both "Keep" and "Undo" ("another chat in this session also
+  changed it"), leaving the maintainer with an unresolvable review UI even
+  though the work was already committed and merged. Verified safe: the
+  working tree was byte-identical to the merge commit, so closing the
+  nested chat tab discards only the stale review bookkeeping.
+- **Correction applied:** delegate with `relationship: independent` for any
+  task with its own deliverable (PR); nested sessions only for read-only or
+  single-file consults. Maintainer decision, 2026-11-05.
+- **Instruction/agent updated:** none — recorded here; the maintainer-facing
+  guidance lives in this entry.
+
+---
+
+### 2026-11-05 — Release PR blocked: merge-back needs an intermediate branch
+
+- **Date:** 2026-11-05
+- **Rule violated:** none written — the ruleset interaction was unknown.
+- **Affected files:** release flow (PRs #40, #42)
+- **What happened:** The v1.1.0 release PR (`dev` → `main`) was blocked as
+  "out of date" because `main`'s tip (the v1.0.0 merge commit) never came
+  back to `dev`. The "Update branch" button was correctly rejected ("Changes
+  must be made through a pull request" — `dev`'s ruleset), and the first
+  merge-back attempt as a `main` → `dev` PR was circular (the head can never
+  be up to date with the base it is meant to update).
+- **Correction applied:** merge-back via an intermediate branch cut from
+  `dev`'s tip (`chore/merge-back-v1.0.0`, merged as PR #42), which is up to
+  date with the base by construction. The release-checklist skill now has a
+  mandatory merge-back step (step 12) with the exact commands.
+- **Instruction/agent updated:** yes — `.github/skills/release-checklist/SKILL.md`
+  step 12, plus the bilingual release checklist pages.
+
+---
+
 ### 2026-11-04 — A gate that exits 0 can still be a no-op: read gate output, not just exit codes
 
 - **Date:** 2026-11-04
@@ -38,6 +253,8 @@ Each entry must be concise and actionable:
 - **Instruction/agent updated:** none — fixtures for lockfile-driven tools
   must include the `resolved` field from now on; recorded here.
 
+---
+
 ### 2026-11-03 — The security hook scans ALL tool-call fields, including descriptions
 
 - **Date:** 2026-11-03
@@ -53,6 +270,8 @@ Each entry must be concise and actionable:
   descriptions and messages, or document the sanctioned path explicitly.
 - **Instruction/agent updated:** none — recorded here for future sessions.
 
+---
+
 ### 2026-11-03 — New files fail Biome formatting on the first commit attempt
 
 - **Date:** 2026-11-03
@@ -66,6 +285,8 @@ Each entry must be concise and actionable:
 - **Correction applied:** run `npm run lint:fix` (or `lint`) on new files
   *before* the first commit attempt, not after the failure.
 - **Instruction/agent updated:** none — practice rule recorded here.
+
+---
 
 ### 2026-11-03 — Never act on analyzer output before validating pattern coverage
 
@@ -88,121 +309,7 @@ Each entry must be concise and actionable:
   (axis 3 triage rules). Rule of thumb: analyzer output is a *candidate
   list*, never a delete list — the test suite arbitrates.
 
-### 2026-09-03 — Session memory loss
-
-- **Date:** 2026-09-03
-- **Rule violated:** Context Before Action / continuity
-- **Affected files:** `/memories/session/plan.md`, `.github/PLAN.md`
-- **What happened:** A VS Code chat section failure cleared session memory,
-  making the current plan inaccessible and forcing reconstruction from scratch.
-- **Correction applied:** Created `.github/PLAN.md` as authoritative,
-  versioned plan; added `/memories/` to `.gitignore`; updated
-  `.github/copilot-instructions.md`; and created the
-  `.github/skills/context-recovery/SKILL.md` skill.
-- **Instruction/agent updated:** `.github/copilot-instructions.md`,
-  `.github/skills/context-recovery/SKILL.md`
-
-### 2026-09-04 — Plan persisted only to session memory
-
-- **Date:** 2026-09-04
-- **Rule violated:** Session Continuity and Plan Recovery
-- **Affected files:** `/memories/session/plan.md`, `.github/PLAN.md`,
-  `.github/copilot-instructions.md`
-- **What happened:** After planning the trust score dashboard, the detailed
-  plan was saved only to `/memories/session/plan.md`. The authoritative
-  `.github/PLAN.md` still contained the older, high-level plan, creating a
-  divergence risk if session memory were lost before implementation.
-- **Correction applied:** Synced the trust score dashboard plan into
-  `.github/PLAN.md`; updated `.github/copilot-instructions.md` to require
-  dual persistence (authoritative + session copy) and to state that
-  `.github/PLAN.md` always takes precedence when the two diverge.
-- **Instruction/agent updated:** `.github/PLAN.md`,
-  `.github/copilot-instructions.md`
-
-### 2026-09-09 — Invented VS Code hooks schema
-
-- **Date:** 2026-09-09
-- **Rule violated:** Context Before Action / do not invent APIs
-- **Affected files:** `.github/hooks/*.json`, `docs/en/ai-guidelines.md`, `docs/pt-BR/ai-guidelines.md`
-- **What happened:** Hooks were created using a non-existent `$schema` URL
-  (`https://code.visualstudio.com/schemas/hooks`) and an invented structure
-  with `id`, `enabled`, `rules`, `trigger`, `afterEdit`, `userRequest`, and
-  `action` fields. The real schema is defined by the GitHub Copilot hooks
-  reference. The invented URL is a known-dead reference and remains in this
-  log only as a record of the mistake.
-- **Correction applied:** Rewrote all hooks to use `{ "version": 1, "hooks": { ... } }`,
-  valid events (`preToolUse`, `postToolUse`, `sessionStart`), `command` entries
-  with `bash` scripts, and `matcher` filters. Moved implementation logic to
-  `.github/hooks/scripts/*.sh`. Consolidated `detect-docs-drift` and
-  `validate-command-contract` into `auto-lint-test.json`. Replaced fragile
-  `sed` JSON parsing with a shared Node.js helper (`parse-hook-input.js`) to
-  avoid malformed payloads bypassing security checks. Updated docs and plans.
-- **Instruction/agent updated:** `.github/hooks/*.json`,
-  `.github/hooks/scripts/*.sh`, `.github/hooks/scripts/parse-hook-input.js`,
-  `docs/en/ai-guidelines.md`, `docs/pt-BR/ai-guidelines.md`, `.github/PLAN.md`,
-  `TODO.md`
-
 ---
-
-### 2026-09-08 — Subagent lacked file-creation tools
-
-- **Date:** 2026-09-08
-- **Rule violated:** Agent customization / tool declarations
-- **Affected files:** `.github/agents/*.agent.md`, `.github/skills/subagent-invocation/SKILL.md`, `.github/ai-lessons-learned.md`
-- **What happened:** During Phase E, the `docs` agent was invoked via `runSubagent`
-  to create 23 new documentation files. The agent declined because its YAML
-  frontmatter only declared `read_file`, `replace_string_in_file`,
-  `multi_replace_string_in_file`, `grep_search`, and `run_in_terminal`, but not
-  `create_file`, `create_directory`, `file_search`, or `list_dir`.
-- **Correction applied:** Added `create_file`, `create_directory`, `file_search`,
-  and `list_dir` to all agents in `.github/agents/`. Added `fetch_webpage` to
-  `security` and `compliance` agents for external reference verification.
-  Created `.github/skills/subagent-invocation/SKILL.md` to enforce a pre-flight
-  tool check before delegation.
-- **Instruction/agent updated:** `.github/agents/*.agent.md`,
-  `.github/skills/subagent-invocation/SKILL.md`,
-  `.github/ai-lessons-learned.md`
-
-### 2026-09-08 — Subagent governance expanded
-
-- **Date:** 2026-09-08
-- **Rule violated:** Subagent Invocation / continuous improvement
-- **Affected files:** `.github/skills/subagent-invocation/SKILL.md`,
-  `.github/agents/README.md`, `.github/agents/scripts/generate-capability-matrix.js`,
-  `.github/agents/agents.sanity.test.js`, `.github/ISSUE_TEMPLATE/ai-tool-gap.yml`,
-  `.github/hooks/subagent-invocation.json`,
-  `.github/hooks/scripts/subagent-invocation.sh`,
-  `.github/hooks/scripts/subagent-invocation.test.js`,
-  `docs/en/ai-guidelines.md`, `docs/pt-BR/ai-guidelines.md`
-- **What happened:** After fixing the immediate tool-access problem, the same
-  class of failure could recur because there was no automated way to detect
-  when an agent lacked the tools required for a delegated task.
-- **Correction applied:** Expanded `subagent-invocation` into a governance layer:
-  added a decision tree, pre/post-delegation checklists, prompt templates,
-  anti-patterns, and recovery steps in the skill; created an auto-generated
-  agent capability matrix in `.github/agents/README.md` with a generator script;
-  added `agents.sanity.test.js` to enforce minimum tool rules per agent domain;
-  created an issue template for AI tool gaps; added a lifecycle hook that
-  validates `runSubagent` calls and emits educational, warning, or blocking
-  context; updated bilingual docs.
-- **Instruction/agent updated:** All files listed above plus
-  `.github/ai-lessons-learned.md`.
-
-### 2026-10-08 — Date-stamped generated files break drift checks
-
-- **Date:** 2026-10-08
-- **Rule violated:** Deterministic, auditable behavior (tests must not depend
-  on wall-clock).
-- **Affected files:** `.github/skills/scripts/generate-skills-index.js`,
-  `.github/skills/README.md`
-- **What happened:** The generated skills index embedded `Last generated:
-  <date>`, so the drift check (`--check` in `npm test`) failed on the next
-  day without any content change — a false positive that would train
-  contributors to ignore the check.
-- **Correction applied:** the generator no longer embeds the generation date;
-  the README points to git history for chronology.
-- **Instruction/agent updated:** none — the fix is self-documenting in the
-  generator comment and README note.
 
 ### 2026-11-03 — Manual file lists drift; guard them with completeness tests
 
@@ -225,6 +332,8 @@ Each entry must be concise and actionable:
   thumb: any hand-maintained list that must mirror the filesystem needs a
   test that walks the filesystem.
 
+---
+
 ### 2026-11-03 — Version-coupled test fixtures break on engine bumps
 
 - **Date:** 2026-11-03
@@ -242,6 +351,26 @@ Each entry must be concise and actionable:
 - **Instruction/agent updated:** none — but Fase L.1 (`update-engines.js`)
   must treat "tests with version-coupled fixtures" as a known failure class
   and run the full suite as the final gate after any engine change.
+
+---
+
+### 2026-10-08 — Date-stamped generated files break drift checks
+
+- **Date:** 2026-10-08
+- **Rule violated:** Deterministic, auditable behavior (tests must not depend
+  on wall-clock).
+- **Affected files:** `.github/skills/scripts/generate-skills-index.js`,
+  `.github/skills/README.md`
+- **What happened:** The generated skills index embedded `Last generated:
+  <date>`, so the drift check (`--check` in `npm test`) failed on the next
+  day without any content change — a false positive that would train
+  contributors to ignore the check.
+- **Correction applied:** the generator no longer embeds the generation date;
+  the README points to git history for chronology.
+- **Instruction/agent updated:** none — the fix is self-documenting in the
+  generator comment and README note.
+
+---
 
 ### 2026-10-07 — `context: fork` has no observable effect in VS Code 1.141
 
@@ -265,6 +394,8 @@ Each entry must be concise and actionable:
 - **Instruction/agent updated:** `docs/en/ai-guidelines.md`,
   `docs/pt-BR/ai-guidelines.md`.
 
+---
+
 ### 2026-10-05 — Diagnostics on stdout corrupt the node:test runner
 
 - **Date:** 2026-10-05
@@ -280,6 +411,8 @@ Each entry must be concise and actionable:
 - **Instruction/agent updated:** None; the rule is now encoded in the
   `check-updates.js` header comment and covered by tests asserting the
   stderr channel.
+
+---
 
 ### 2026-10-05 — Prompt files removed in VS Code 1.140
 
@@ -311,171 +444,118 @@ Each entry must be concise and actionable:
 
 ---
 
-## Review Cadence
+---
 
-Review this log at the end of each phase or before tagging a release. If the same mistake appears more than once, update the top-level `.github/copilot-instructions.md` or the relevant domain-specific instruction/agent file.
+### 2026-09-09 — Invented VS Code hooks schema
 
-### 2026-11-05 — Task execution is not delivery: branch, commit, push, and the PR text are part of the task
-
-- **Date:** 2026-11-05
-- **Rule violated:** Commit Granularity + the established PR workflow (branch
-  from updated dev → granular commits → push → template-based PR text for
-  the maintainer).
-- **Affected files:** `.github/dependabot.yml`, `TODO.md`,
-  `docs/{en,pt-BR}/ci-cd-overview.md`
-- **What happened:** A fresh session executed the dependabot fix (item 2 of
-  the queue) with correct technical work, but stopped at "Quer que eu
-  commite?" — leaving the edits uncommitted on the *previous item's already
-  merged branch*, with no push and no PR text. The maintainer had to return
-  to a second session to salvage the work. The trigger message asked for the
-  item but did not name the delivery choreography.
-- **Correction applied:** the default for any task execution is the full
-  choreography unless the user explicitly says "don't commit": sync dev,
-  fresh branch, granular commits with gates, push, PR body from the
-  repository template. Asking "should I commit?" is reserved for genuinely
-  ambiguous situations, not for routine deliverables.
-- **Instruction/agent updated:** none — recorded here; if it recurs, it
-  graduates to `copilot-instructions.md`.
+- **Date:** 2026-09-09
+- **Rule violated:** Context Before Action / do not invent APIs
+- **Affected files:** `.github/hooks/*.json`, `docs/en/ai-guidelines.md`, `docs/pt-BR/ai-guidelines.md`
+- **What happened:** Hooks were created using a non-existent `$schema` URL
+  (`https://code.visualstudio.com/schemas/hooks`) and an invented structure
+  with `id`, `enabled`, `rules`, `trigger`, `afterEdit`, `userRequest`, and
+  `action` fields. The real schema is defined by the GitHub Copilot hooks
+  reference. The invented URL is a known-dead reference and remains in this
+  log only as a record of the mistake.
+- **Correction applied:** Rewrote all hooks to use `{ "version": 1, "hooks": { ... } }`,
+  valid events (`preToolUse`, `postToolUse`, `sessionStart`), `command` entries
+  with `bash` scripts, and `matcher` filters. Moved implementation logic to
+  `.github/hooks/scripts/*.sh`. Consolidated `detect-docs-drift` and
+  `validate-command-contract` into `auto-lint-test.json`. Replaced fragile
+  `sed` JSON parsing with a shared Node.js helper (`parse-hook-input.js`) to
+  avoid malformed payloads bypassing security checks. Updated docs and plans.
+- **Instruction/agent updated:** `.github/hooks/*.json`,
+  `.github/hooks/scripts/*.sh`, `.github/hooks/scripts/parse-hook-input.js`,
+  `docs/en/ai-guidelines.md`, `docs/pt-BR/ai-guidelines.md`, `.github/PLAN.md`,
+  `TODO.md`
 
 ---
 
-### 2026-11-05 — Sample outputs in docs were invented or translated instead of real
+---
 
-- **Date:** 2026-11-05
-- **Rule violated:** Documentation quality — pages must reflect real behavior.
-- **Affected files:** docs pages of check-sync, check-secrets,
-  check-lockfile-integrity, add-package, generate-trust-report,
-  setup-bootstrap, monitor-install, analyze-lifecycle-scripts, update-badge
-  (mostly pt-BR, one EN).
-- **What happened:** Fase N compared documented sample outputs against the
-  real Phase N output and found nine pages whose examples were invented or
-  translated into Portuguese — formats the tools never printed. Tool output
-  is always in English.
-- **Correction applied:** all samples replaced with the real output format
-  during the Phase N migrations; new "Sample Output Accuracy" section added
-  to `.github/instructions/docs.instructions.md` (graduated rule after 3+
-  occurrences), requiring real English samples plus the standard pt-BR note.
-- **Instruction/agent updated:** `.github/instructions/docs.instructions.md`.
+### 2026-09-08 — Subagent lacked file-creation tools
 
-### 2026-11-05 — Pushing before fetching: a branch based on stale dev forces a GitHub-side update
+- **Date:** 2026-09-08
+- **Rule violated:** Agent customization / tool declarations
+- **Affected files:** `.github/agents/*.agent.md`, `.github/skills/subagent-invocation/SKILL.md`, `.github/ai-lessons-learned.md`
+- **What happened:** During Phase E, the `docs` agent was invoked via `runSubagent`
+  to create 23 new documentation files. The agent declined because its YAML
+  frontmatter only declared `read_file`, `replace_string_in_file`,
+  `multi_replace_string_in_file`, `grep_search`, and `run_in_terminal`, but not
+  `create_file`, `create_directory`, `file_search`, or `list_dir`.
+- **Correction applied:** Added `create_file`, `create_directory`, `file_search`,
+  and `list_dir` to all agents in `.github/agents/`. Added `fetch_webpage` to
+  `security` and `compliance` agents for external reference verification.
+  Created `.github/skills/subagent-invocation/SKILL.md` to enforce a pre-flight
+  tool check before delegation.
+- **Instruction/agent updated:** `.github/agents/*.agent.md`,
+  `.github/skills/subagent-invocation/SKILL.md`,
+  `.github/ai-lessons-learned.md`
 
-- **Date:** 2026-11-05
-- **Rule violated:** The delivery choreography (fetch → branch from latest
-  dev → commits → push → PR) — the fetch step was skipped.
-- **Affected files:** PR #35 (dependabot fix delivery)
-- **What happened:** The PR branch was created from a stale local `dev` and
-  pushed immediately; the maintainer had to click "Update branch" on GitHub
-  because the protection requires branches to be up to date before merging.
-  A `git fetch` before branching would have made the PR merge-ready from
-  the start.
-- **Correction applied:** fetch is non-negotiable and comes FIRST in the
-  choreography — never branch or push from an unrefreshed dev.
-- **Instruction/agent updated:** none — reinforces the previous entry
-  (delivery choreography); if it recurs once more, both graduate to
-  `copilot-instructions.md`.
+---
 
-### 2026-11-05 — Nested sessions share the working set; delegate with independent sessions
+### 2026-09-08 — Subagent governance expanded
 
-- **Date:** 2026-11-05
-- **Rule violated:** (UX/process, not a written rule — now it is one)
-- **Affected files:** TODO.md, PLAN.md, CHANGELOG.md, tools/* (PR #37 flow)
-- **What happened:** A delegated session created with
-  `relationship: currentSession` (nested) edited files that the parent
-  session had also touched earlier in the day. VS Code's working set then
-  refused both "Keep" and "Undo" ("another chat in this session also
-  changed it"), leaving the maintainer with an unresolvable review UI even
-  though the work was already committed and merged. Verified safe: the
-  working tree was byte-identical to the merge commit, so closing the
-  nested chat tab discards only the stale review bookkeeping.
-- **Correction applied:** delegate with `relationship: independent` for any
-  task with its own deliverable (PR); nested sessions only for read-only or
-  single-file consults. Maintainer decision, 2026-11-05.
-- **Instruction/agent updated:** none — recorded here; the maintainer-facing
-  guidance lives in this entry.
+- **Date:** 2026-09-08
+- **Rule violated:** Subagent Invocation / continuous improvement
+- **Affected files:** `.github/skills/subagent-invocation/SKILL.md`,
+  `.github/agents/README.md`, `.github/agents/scripts/generate-capability-matrix.js`,
+  `.github/agents/agents.sanity.test.js`, `.github/ISSUE_TEMPLATE/ai-tool-gap.yml`,
+  `.github/hooks/subagent-invocation.json`,
+  `.github/hooks/scripts/subagent-invocation.sh`,
+  `.github/hooks/scripts/subagent-invocation.test.js`,
+  `docs/en/ai-guidelines.md`, `docs/pt-BR/ai-guidelines.md`
+- **What happened:** After fixing the immediate tool-access problem, the same
+  class of failure could recur because there was no automated way to detect
+  when an agent lacked the tools required for a delegated task.
+- **Correction applied:** Expanded `subagent-invocation` into a governance layer:
+  added a decision tree, pre/post-delegation checklists, prompt templates,
+  anti-patterns, and recovery steps in the skill; created an auto-generated
+  agent capability matrix in `.github/agents/README.md` with a generator script;
+  added `agents.sanity.test.js` to enforce minimum tool rules per agent domain;
+  created an issue template for AI tool gaps; added a lifecycle hook that
+  validates `runSubagent` calls and emits educational, warning, or blocking
+  context; updated bilingual docs.
+- **Instruction/agent updated:** All files listed above plus
+  `.github/ai-lessons-learned.md`.
 
-### 2026-11-05 — Release PR blocked: merge-back needs an intermediate branch
+---
 
-- **Date:** 2026-11-05
-- **Rule violated:** none written — the ruleset interaction was unknown.
-- **Affected files:** release flow (PRs #40, #42)
-- **What happened:** The v1.1.0 release PR (`dev` → `main`) was blocked as
-  "out of date" because `main`'s tip (the v1.0.0 merge commit) never came
-  back to `dev`. The "Update branch" button was correctly rejected ("Changes
-  must be made through a pull request" — `dev`'s ruleset), and the first
-  merge-back attempt as a `main` → `dev` PR was circular (the head can never
-  be up to date with the base it is meant to update).
-- **Correction applied:** merge-back via an intermediate branch cut from
-  `dev`'s tip (`chore/merge-back-v1.0.0`, merged as PR #42), which is up to
-  date with the base by construction. The release-checklist skill now has a
-  mandatory merge-back step (step 12) with the exact commands.
-- **Instruction/agent updated:** yes — `.github/skills/release-checklist/SKILL.md`
-  step 12, plus the bilingual release checklist pages.
+### 2026-09-04 — Plan persisted only to session memory
 
-### 2026-11-12 — A piped push can fail silently: verify the remote branch before handing out the PR link
+- **Date:** 2026-09-04
+- **Rule violated:** Session Continuity and Plan Recovery
+- **Affected files:** `/memories/session/plan.md`, `.github/PLAN.md`,
+  `.github/copilot-instructions.md`
+- **What happened:** After planning the trust score dashboard, the detailed
+  plan was saved only to `/memories/session/plan.md`. The authoritative
+  `.github/PLAN.md` still contained the older, high-level plan, creating a
+  divergence risk if session memory were lost before implementation.
+- **Correction applied:** Synced the trust score dashboard plan into
+  `.github/PLAN.md`; updated `.github/copilot-instructions.md` to require
+  dual persistence (authoritative + session copy) and to state that
+  `.github/PLAN.md` always takes precedence when the two diverge.
+- **Instruction/agent updated:** `.github/PLAN.md`,
+  `.github/copilot-instructions.md`
 
-- **Date:** 2026-12-12 — correction: 2026-11-12
-- **Rule violated:** The Cowork Lesson 3 pattern, one level up — I trusted
-  the pipeline instead of the evidence.
-- **Affected files:** the PR delivery of `feat/gates-prove-they-check`
-- **What happened:** `git push 2>&1 | tail -1` printed only the config hint
-  tail of a failed push (missing `-u origin <branch>` on a new branch), the
-  error scrolled past the tail window, and the PR compare link was delivered
-  for a branch that did not exist on the remote. The maintainer caught it
-  by clicking the link. Same failure class as the very convention being
-  committed in that branch (`cmd | tail` swallowing the real exit signal).
-- **Correction applied:** after every push of a PR branch, run
-  `git ls-remote origin <branch>` (or check the push output for the
-  `new branch` line) BEFORE producing the compare link.
-- **Instruction/agent updated:** the delivery-choreography instruction file
-  gains this verification step.
+---
 
-### 2026-11-12 — Appending dated sections recreates the accumulation I was asked to remove
+### 2026-09-03 — Session memory loss
 
-- **Date:** 2026-11-12
-- **Rule violated:** The post-release archival rule (2026-11-05) — in spirit.
-- **Affected files:** `TODO.md`, `.github/PLAN.md`
-- **What happened:** After correctly archiving completed *phases* on
-  2026-11-05, I kept adding NEW dated sections to both files ("Próximos
-  passos de 11-11", "Melhorias Cowork", "Fila de 11-05") and never dissolved
-  them when their items closed. Within a week the files were back to
-  unreadable (568 / 840 lines, 77-line TL;DR). The maintainer had to ask
-  "está difícil de ler — está sincronizado?" to surface it.
-- **Correction applied:** the hygiene rule now states explicitly that a
-  dated section dies with its last item; both files were rewritten to
-  open-work-only (TODO) and lean-TL;DR (PLAN).
-- **Instruction/agent updated:** the rule lives in TODO.md's header and the
-  PLAN § Regras permanentes; ADR 2026-11-12.
+- **Date:** 2026-09-03
+- **Rule violated:** Context Before Action / continuity
+- **Affected files:** `/memories/session/plan.md`, `.github/PLAN.md`
+- **What happened:** A VS Code chat section failure cleared session memory,
+  making the current plan inaccessible and forcing reconstruction from scratch.
+- **Correction applied:** Created `.github/PLAN.md` as authoritative,
+  versioned plan; added `/memories/` to `.gitignore`; updated
+  `.github/copilot-instructions.md`; and created the
+  `.github/skills/context-recovery/SKILL.md` skill.
+- **Instruction/agent updated:** `.github/copilot-instructions.md`,
+  `.github/skills/context-recovery/SKILL.md`
 
-### 2026-12-01 — Committed directly on dev after a branch-deleting sync
+---
 
-- **Date:** 2026-12-01
-- **Rule violated:** Branch protection — never commit on `dev`; always branch.
-- **Affected files:** the Q.1 follow-up commits (gate scope + new skill)
-- **What happened:** After merging a PR I ran the standard sync
-  (`git checkout dev; merge --ff-only; git branch -d <merged>`), which left
-  me ON `dev`. I then created commits for the next task without first
-  creating a feature branch. Caught only because the push to a
-  not-yet-created branch name failed. Recovered with
-  `git branch <name>` + `git branch -f dev origin/dev` before any push.
-- **Correction applied:** after any sync that lands on `dev`, the VERY next
-  command for new work is `git checkout -b <type>/<slug>` — branch creation
-  is part of starting the task, not a later step. The delivery-choreography
-  instruction already says this; the failure was skipping it after a sync.
-- **Instruction/agent updated:** none — reinforces the existing rule; if it
-  recurs it graduates to the always-on file.
+## Review Cadence
 
-### 2026-12-01 — The md-links cache masked broken links that CI catches cold
-
-- **Date:** 2026-12-01
-- **Rule violated:** Gates must prove they check (Cowork L3) — locally the
-  gate passed on a stale cache, so I trusted green without evidence.
-- **Affected files:** docs/{en,pt-BR}/ai-guidelines.md (ai-reviews links)
-- **What happened:** During the ai-planning move I updated many references
-  but missed the `ai-reviews/README.md` relative links in the two
-  ai-guidelines pages. Locally `defence:check-md-links` reported 209 valid —
-  because `.md-links-cache.json` held the pre-move results. The CI run (no
-  cache) failed the PR with 4 broken links.
-- **Correction applied:** fixed the links; **after a file move/rename, run
-  `defence:check-md-links -- --force` (bypass the cache)** before pushing.
-- **Instruction/agent updated:** added to the move/refactor practice; the
-  file-organization instruction gains the rule.
+Review this log at the end of each phase or before tagging a release. If the same mistake appears more than once, update the top-level `.github/copilot-instructions.md` or the relevant domain-specific instruction/agent file.
