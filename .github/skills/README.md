@@ -13,7 +13,7 @@
   `github.copilot.chat.skillTool.enabled` setting is on (VS Code >= 1.140);
   executes inline otherwise.
 
-## Skills (20)
+## Skills (21)
 
 | Skill | Invocation | Forked | Description |
 | --- | --- | --- | --- |
@@ -25,6 +25,7 @@
 | [`docs-completeness`](docs-completeness/SKILL.md) | Automatic (menu + model) | ✅ | Verify that documentation is complete, bilingual, and internally consistent. Use to confirm that every user-facing change is discoverable in both docs/en/ and docs/pt-BR/. |
 | [`docs-update`](docs-update/SKILL.md) | Automatic (menu + model) | — | Update the bilingual documentation (docs/en and docs/pt-BR) after a user-facing behavior change. Use when a change affects commands, flags, defense layers, tools, or documented workflows. |
 | [`educational-code-review`](educational-code-review/SKILL.md) | Automatic (menu + model) | — | Review code as a learning resource for supply-chain defense, checking headers, error messages, hardcoded values, naming, comments, and test readability. Use when reviewing tools/*.js, tools/lib/*.js, or test files for educational quality. |
+| [`generate-quality-instructions`](generate-quality-instructions/SKILL.md) | Manual (`/` menu only) | — | Discover a project's technologies and generate (or update) per-technology code-quality instruction files under .github/instructions/, calibrated from the code-quality-standards rubric and the project's conventions. Use at install/setup, after setup, or whenever a project's stack has changed and its quality instructions may have gaps. |
 | [`generate-test`](generate-test/SKILL.md) | Manual (`/` menu only) | — | Generate node:test unit or integration tests for a defense script following project conventions (DI mocking, explicit timeouts, >= 95% line coverage). Use when asked to write tests for a tool or shared library file. |
 | [`pre-commit-hash-sync`](pre-commit-hash-sync/SKILL.md) | Automatic (menu + model) | — | Synchronize the .husky/pre-commit integrity hashes stored in package.json and .defence-manifest.json. Use whenever .husky/pre-commit is edited, renamed, or otherwise changed. |
 | [`project-status-evaluation`](project-status-evaluation/SKILL.md) | Manual (`/` menu only) | ✅ | Evaluate project readiness for the v1.0.0 release by collecting real metrics (tests, coverage, lint, link checks) and checking for open P0 items. Use when asked for a status evaluation or a release-readiness verdict. |
