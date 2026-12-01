@@ -46,9 +46,14 @@ Decisão do mantenedor (2026-12-01).
   **AI Attribution** no PR template + trailer `AI-Model: <modelo>` em
   commits (convenção em delivery-choreography.instructions.md) + seção nos
   ai-guidelines EN/PT com os slugs definidos em `ai-reviews/README.md`.
-- [ ] **AI-5.3 (P2)** Validação `.github/ai/` — testar se o VS Code 1.148
-  descobre `agents/`, `skills/`, `instructions/`, `hooks/` sob sub-pasta
-  antes de qualquer migração. Se não resolver, ficam em `.github/` direto.
+- [x] **AI-5.3 (P2)** Validação `.github/ai/` — **concluído 2026-12-01:
+  NÃO migrar.** Verificado contra a referência oficial do VS Code 1.148: a
+  descoberta é por path fixo de primeiro nível (`.github/instructions/**`,
+  `.github/agents/`, `.github/skills/` padrão aberto, `.github/hooks/`,
+  `.github/copilot-instructions.md`); os settings de relocamento estão
+  deprecated e não são herdados pelo Copilot CLI/app. Migrar quebraria a
+  portabilidade cross-harness. A organização segue pela `.github/ai-planning/`
+  (arquivos lidos por conteúdo). ADR 2026-12-01.
 
 ## Organização de arquivos (alvo v1.2.x)
 
