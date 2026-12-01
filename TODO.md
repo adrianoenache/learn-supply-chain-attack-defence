@@ -98,18 +98,15 @@ SonarQube for IDE. Decisão do mantenedor: capturar o **valor** (visibilidade
 de qualidade) **sem o acoplamento** a um serviço externo — escrevemos nossos
 próprios gates. Ver ADR em DECISIONS.md.
 
-- [ ] **Q.1 (P1)** Gate de complexidade próprio `tools/check-complexity.js` —
-  falha se um arquivo `tools/*.js` exceder o limite de linhas ou uma função
-  exceder o limite sem comentário justificativo. Convenção "gates provam que
-  checaram" (teste que o faz falhar). Zero dependências. **Projetado para
-  ser exportável** — após estabilizar aqui, entra no manifest de adoção
-  (`.defence-manifest.json` / FILES_TO_COPY) como gate de qualidade, o mesmo
-  caminho de incubação de `check-npmrc`/`update-engines` (ADR 2026-11-22).
-  - **Faz:** gate que mede tamanho de arquivo/função e falha acima do limite.
-  - **Prova:** teste alimenta um arquivo/função acima do limite → exit 1;
-    `npm test` e o próprio gate verdes no repo atual (limite calibrado).
-  - **Não quebra:** nenhum gate existente; o novo gate entra como advisory
-    até calibrar, depois CI.
+- [x] **Q.1 (P1)** Gate de complexidade próprio `tools/check-complexity.js` —
+  **entregue 2026-12-01**: mede linhas de arquivo (400) e de função (80),
+  justificativa `// complexity-ok: <motivo>`, advisory por padrão e `--fail`
+  para bloquear, config `complexityCheck` (maxFileLines/maxFunctionLines/
+  enforce). Baseline medida ao vivo: **11 over-budget** (add-package 881,
+  check-updates 845, …). 12 testes incl. prove-it-fails (exit 1 sob --fail).
+  Exportável: registrado em FILES_TO_COPY + SCRIPTS_TO_ADD do installer
+  (o teste de completude de adoção forçou isso — anti-drift funcionando).
+  CI: step advisory até Q.2/Q.3 zerarem a baseline. Docs EN/PT + tools.md.
 - [ ] **Q.2 (P2)** Refatoração dirigida dos dois maiores módulos —
   `check-updates.js` (~970 linhas) e `add-package.js` (~939): extrair lógica
   para `tools/lib/` seguindo o padrão existente. Testes já cobrem.
