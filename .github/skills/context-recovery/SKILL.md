@@ -35,7 +35,11 @@ and persist what deserves to survive the session:
    using the ADR format defined there (date, decision, context, rejected
    alternative, consequences).
 2. **Mistakes and corrections** — recurring errors or rule violations go to
-   `.github/ai-lessons-learned.md` (see the `self-review` skill).
+   `.github/ai-lessons-learned.md` (see the `self-review` skill). **This step
+   is a required checkpoint, not a recommendation:** state explicitly
+   "lessons recorded: yes / none this session" when wrapping up. If a mistake
+   happened and was not yet logged at the moment it was fixed (the 2026-12-01
+   failure), log it now before anything else.
 3. **Plan state** — `.github/ai-planning/PLAN.md` and `.github/ai-planning/TODO.md` must reflect reality
    (phases completed, items checked off); refresh the session working copy.
 4. **What stays in the session** — exploratory dead ends and superseded drafts
