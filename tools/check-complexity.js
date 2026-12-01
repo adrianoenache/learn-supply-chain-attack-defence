@@ -77,7 +77,10 @@ function measureFile(absPath) {
   const content = fs.readFileSync(absPath, 'utf8')
   const lines = content.split('\n')
   const nonEmpty = lines.filter((l) => l.trim().length > 0).length
-  const fileJustified = JUSTIFY_RE.test(lines[0] ?? '')
+  // The justification may follow a shebang or 'use strict', so check the
+  // first few lines, not only line 1 (files with a shebang cannot put the
+  // marker literally on line 1).
+  const fileJustified = lines.slice(0, 5).some((l) => JUSTIFY_RE.test(l))
 
   const functions = []
   let current = null

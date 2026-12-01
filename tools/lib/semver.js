@@ -10,6 +10,11 @@
 // optional pre-release suffix; they are NOT a full semver implementation
 // (no range parsing, no build metadata). Engine floors and Node.js dist
 // entries never use those features, so a dependency would be unjustified.
+//
+// NOT the same contract as check-updates.js's parseVersionParts/compareVersions:
+// this lib ACCEPTS pre-release cores (engine floors are well-formed), whereas
+// the update GATE REJECTS pre-release and distrusts registry input by design.
+// That difference is intentional — do not "deduplicate" them (ADR 2026-12-01).
 
 function versionToParts(version) {
   const [core] = version.split('-')

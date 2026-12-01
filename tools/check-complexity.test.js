@@ -129,6 +129,21 @@ describe('evaluate', () => {
     )
   })
 
+  test('respects a justification placed after a shebang / use-strict header', (t) => {
+    // Files with a shebang cannot put the marker on literal line 1 — the gate
+    // must look at the first few lines, or every scripted gate file would be
+    // unjustifiable (real case: check-updates.js / add-package.js).
+    const dir = withTempTools(t, {
+      'tools/shebanged.js': `#!/usr/bin/env node\n'use strict'\n\n// complexity-ok: cohesive single-domain module\n${bigFunction('f', 30)}`,
+    })
+    const files = [path.join(dir, 'tools/shebanged.js')]
+    const over = evaluate(budgets, files)
+    assert.ok(
+      !over.some((o) => o.kind === 'file'),
+      'justification after shebang must count',
+    )
+  })
+
   test('clean files produce no findings', (t) => {
     const dir = withTempTools(t, {
       'tools/clean.js': `'use strict'\n${bigFunction('ok', 2)}`,
