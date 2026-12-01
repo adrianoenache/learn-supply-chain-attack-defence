@@ -3,14 +3,14 @@
 These instructions apply when assessing project readiness, updating status reports,
 or planning the release v1.0.0.
 
-Applies to: `PROJECT_STATUS_REPORT.md`, `TODO.md`, `.github/PLAN.md`, `package.json`,
+Applies to: `.github/ai-planning/PROJECT_STATUS_REPORT.md`, `.github/ai-planning/TODO.md`, `.github/ai-planning/PLAN.md`, `package.json`,
 `CHANGELOG.md`
 
 ## Source of Truth
 
-- Use `.github/PLAN.md` as the authoritative plan. Session memory may be lost;
+- Use `.github/ai-planning/PLAN.md` as the authoritative plan. Session memory may be lost;
   do not rely solely on `/memories/session/plan.md`.
-- If the two plans diverge, `.github/PLAN.md` takes precedence.
+- If the two plans diverge, `.github/ai-planning/PLAN.md` takes precedence.
 
 ## Metrics
 
@@ -30,13 +30,13 @@ Applies to: `PROJECT_STATUS_REPORT.md`, `TODO.md`, `.github/PLAN.md`, `package.j
 ## Release Gates
 
 - Release v1.0.0 (Fase K) only starts after:
-  - A 10/10 score in `PROJECT_STATUS_REPORT.md`.
-  - Zero open P0 items in `TODO.md`.
+  - A 10/10 score in `.github/ai-planning/PROJECT_STATUS_REPORT.md`.
+  - Zero open P0 items in `.github/ai-planning/TODO.md`.
   - Explicit maintainer approval.
 - The release plan must include tag creation, GitHub Release notes, and SBOM asset.
 
 ## Synchronization
 
-- After a status analysis, update `TODO.md` with any derived actions under the
+- After a status analysis, update `.github/ai-planning/TODO.md` with any derived actions under the
   correct phase label (AI-0, E, F, G, H, I, J, or K).
 - Keep `CHANGELOG.md` `[Unreleased]` section up to date with significant changes.

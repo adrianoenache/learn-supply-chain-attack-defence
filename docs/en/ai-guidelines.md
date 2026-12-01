@@ -69,10 +69,10 @@ produced a change is recorded as evidence**, in two places:
   `.github/instructions/delivery-choreography.instructions.md`.
 - **Pull requests** — the PR template has an **AI Attribution** section
   (model used, human review yes/no, tests added, and an optional reference
-  to an [`ai-reviews/`](../../ai-reviews/README.md) report when the change
+  to an [`ai-reviews/`](../../.github/ai-planning/ai-reviews/README.md) report when the change
   stems from an external AI review suggestion).
 
-Model slugs are defined in [`ai-reviews/README.md`](../../ai-reviews/README.md)
+Model slugs are defined in [`ai-reviews/README.md`](../../.github/ai-planning/ai-reviews/README.md)
 (Kimi K3, MAI Code 2, MAI Code 2 Flash, GPT-6.2 Astra, GPT-6.2 Sol).
 
 ## Feedback Loop

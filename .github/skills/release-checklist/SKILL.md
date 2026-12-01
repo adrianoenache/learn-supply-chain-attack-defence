@@ -1,11 +1,11 @@
 ---
 name: release-checklist
-description: Execute the release checklist consistently and produce the version tag and GitHub Release notes. Use only when TODO.md has no open P0/P1 items, all tests pass, and all documentation is synchronized.
+description: Execute the release checklist consistently and produce the version tag and GitHub Release notes. Use only when .github/ai-planning/TODO.md has no open P0/P1 items, all tests pass, and all documentation is synchronized.
 ---
 
 # Release Checklist Skill
 
-Use this skill when the project is ready to tag a new version (`vX.Y.Z`). This is the final action, only after `TODO.md` has no open P0/P1 items, all tests pass, and all documentation is synchronized.
+Use this skill when the project is ready to tag a new version (`vX.Y.Z`). This is the final action, only after `.github/ai-planning/TODO.md` has no open P0/P1 items, all tests pass, and all documentation is synchronized.
 
 ## Goal
 
@@ -23,9 +23,9 @@ the repository (it is a scratch artifact, not a deliverable).
    the gates and their evidence. Create an isolated worktree (the session's
    isolation feature or `git worktree add`) and run `git fetch --all --prune`
    BEFORE cutting the release branch from `origin/dev`. Rule added on
-   2026-11-05 — see `DECISIONS.md`.
+   2026-11-05 — see `.github/ai-planning/DECISIONS.md`.
 
-2. **Confirm TODO.md is release-ready.** No open P0/P1 items should remain.
+2. **Confirm .github/ai-planning/TODO.md is release-ready.** No open P0/P1 items should remain.
 
 3. **Run the full local validation matrix:**
 
@@ -109,7 +109,7 @@ the repository (it is a scratch artifact, not a deliverable).
 
 ## Completion Criteria
 
-- TODO.md has no open P0/P1 items.
+- .github/ai-planning/TODO.md has no open P0/P1 items.
 - All local and CI gates passed.
 - Version was bumped in `package.json` and `package-lock.json`.
 - `CHANGELOG.md` reflects the new release.

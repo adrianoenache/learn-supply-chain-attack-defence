@@ -44,7 +44,7 @@ Never generate or embed secrets, tokens, or credentials; use obviously fake, doc
 
 ## Commit Granularity
 
-One commit = one intent: never mix code, documentation, and plan bookkeeping (PLAN/TODO/DECISIONS) in a single commit. Split large or multi-domain staged diffs into per-intent commits before committing; the `warn-oversized-commit` hook advises at commit time (thresholds in `DECISIONS.md`).
+One commit = one intent: never mix code, documentation, and plan bookkeeping (PLAN/TODO/DECISIONS) in a single commit. Split large or multi-domain staged diffs into per-intent commits before committing; the `warn-oversized-commit` hook advises at commit time (thresholds in `AIP/DECISIONS.md`).
 
 ## Release Isolation
 
@@ -54,8 +54,8 @@ the shared main checkout; `git fetch --all --prune` before branching from
 
 ## Session Continuity and Plan Recovery
 
-Session memory can be lost between chat sections. The authoritative plan is `.github/PLAN.md`; treat any session copy (e.g. `~/.copilot/session-state/<id>/files/plan.md`) as disposable. Decisions and rationale live in `DECISIONS.md`; recurring AI mistakes live in `.github/ai-lessons-learned.md`.
+Session memory can be lost between chat sections. Planning files live in `AIP` = `AIP/`; the authoritative plan is `AIP/PLAN.md`; session copies are disposable. Decisions and rationale live in `AIP/DECISIONS.md`; recurring AI mistakes live in `.github/ai-lessons-learned.md`.
 
-- Read `.github/PLAN.md` at session start and before any plan-related action; on divergence, `.github/PLAN.md` wins.
-- After updating `.github/PLAN.md`, refresh the session copy and run `npm run lint`, `npm test`, and `npm run defence:check-md-links` if markdown changed.
-- At session end, distill what must survive: decisions to `DECISIONS.md`, mistakes to `.github/ai-lessons-learned.md`, plan state to `PLAN.md`/`TODO.md`.
+- Read `AIP/PLAN.md` at session start and before any plan-related action; on divergence, `AIP/PLAN.md` wins.
+- After updating `AIP/PLAN.md`, refresh the session copy and run the gates (`lint`, `test`, md-links if markdown changed).
+- At session end, distill what must survive: decisions to `AIP/DECISIONS.md`, mistakes to `.github/ai-lessons-learned.md`, plan state to `AIP/PLAN.md`/`AIP/TODO.md`.

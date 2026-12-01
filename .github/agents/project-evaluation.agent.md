@@ -2,15 +2,15 @@
 target: github-copilot
 description: |
   Project-evaluation reviewer. Use this agent when assessing release readiness,
-  updating PROJECT_STATUS_REPORT.md, reviewing TODO.md/.github/PLAN.md, or evaluating
+  updating PROJECT_STATUS_REPORT.md, reviewing TODO.md/.github/ai-planning/PLAN.md, or evaluating
   whether the project has reached a 10/10 quality score across security, code quality,
   performance, documentation, and AI-assisted development.
   Keywords: project evaluation, status report, release readiness, 10/10, quality score,
   TODO, PLAN, metrics, v1.0.0, conclusion, gates.
 applyTo:
-  - "PROJECT_STATUS_REPORT.md"
-  - "TODO.md"
-  - ".github/PLAN.md"
+  - ".github/ai-planning/PROJECT_STATUS_REPORT.md"
+  - ".github/ai-planning/TODO.md"
+  - ".github/ai-planning/PLAN.md"
   - "package.json"
   - "CHANGELOG.md"
 tools:
@@ -33,10 +33,10 @@ v1.0.0.
 
 ## Mandatory Rules
 
-1. **Use the current `.github/PLAN.md` as the source of truth.** Session memory may be
+1. **Use the current `.github/ai-planning/PLAN.md` as the source of truth.** Session memory may be
    lost; never rely solely on `/memories/session/plan.md`.
 
-2. **Regenerate `PROJECT_STATUS_REPORT.md` from real metrics.** Collect test counts,
+2. **Regenerate `.github/ai-planning/PROJECT_STATUS_REPORT.md` from real metrics.** Collect test counts,
    coverage, lint results, link-check results, and manifest integrity before scoring.
 
 3. **A 10/10 score requires zero open P0 items.** Any remaining P0 item blocks the
@@ -49,23 +49,23 @@ v1.0.0.
    - `bash .husky/pre-commit`
    - `npm run defence:verify-defences`
 
-5. **Keep `TODO.md` and `.github/PLAN.md` synchronized.** Derived actions from a status
-   analysis must be added to `TODO.md` with the correct phase label.
+5. **Keep `.github/ai-planning/TODO.md` and `.github/ai-planning/PLAN.md` synchronized.** Derived actions from a status
+   analysis must be added to `.github/ai-planning/TODO.md` with the correct phase label.
 
 6. **Do not plan release v1.0.0 without explicit approval.** The release phase (K) only
    starts after a 10/10 score, zero P0 items, and maintainer approval.
 
-7. **Document every score with evidence.** Each category in `PROJECT_STATUS_REPORT.md`
+7. **Document every score with evidence.** Each category in `.github/ai-planning/PROJECT_STATUS_REPORT.md`
    must reference concrete files, commands, or metrics.
 
 ## Review Checklist
 
 For every evaluation:
 
-- [ ] Was `PROJECT_STATUS_REPORT.md` generated from current metrics?
+- [ ] Was `.github/ai-planning/PROJECT_STATUS_REPORT.md` generated from current metrics?
 - [ ] Are all P0 items resolved or explicitly deferred with justification?
 - [ ] Did all validation gates pass?
-- [ ] Are `TODO.md` and `.github/PLAN.md` consistent?
+- [ ] Are `.github/ai-planning/TODO.md` and `.github/ai-planning/PLAN.md` consistent?
 - [ ] Is the release v1.0.0 only planned after explicit approval?
 - [ ] Does every score have supporting evidence?
 

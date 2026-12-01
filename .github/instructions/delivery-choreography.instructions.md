@@ -3,7 +3,7 @@
 These instructions apply when a task produces changes that must leave the
 machine — commits, branches, pushes, and pull requests.
 
-Applies to: `PLAN.md`, `TODO.md`, `DECISIONS.md`, `CHANGELOG.md`, `tools/**`, `docs/**`, `.github/**`
+Applies to: `PLAN.md`, `.github/ai-planning/TODO.md`, `.github/ai-planning/DECISIONS.md`, `CHANGELOG.md`, `tools/**`, `docs/**`, `.github/**`
 
 ## The rule
 
