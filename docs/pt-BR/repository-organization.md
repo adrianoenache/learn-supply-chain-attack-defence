@@ -108,7 +108,7 @@ A partir daí, qualquer PR que toque um caminho protegido solicita revisão de
 > própria PR (count = 1 travaria todo merge). A exigência de revisão de Code
 > Owner e os status checks permanecem totalmente ativos. Esta é uma flexibilização
 > **temporária e documentada** — revisite quando o projeto ganhar mantenedores
-> ou revisores adicionais. Registrado em [DECISIONS.md](../../DECISIONS.md).
+> ou revisores adicionais. Registrado em [DECISIONS.md](../../.github/ai-planning/DECISIONS.md)
 
 ### Status checks obrigatórios (ativos desde 2026-10-08)
 

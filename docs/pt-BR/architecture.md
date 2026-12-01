@@ -14,8 +14,8 @@ Este documento descreve a arquitetura de alto nível do projeto: como os arquivo
 │   ├── hooks/                        # Hooks de lifecycle do Copilot (+ hooks.sanity.test.js, scripts/)
 │   ├── workflows/ci.yml              # Pipeline de CI no GitHub Actions (12 jobs)
 │   ├── CODEOWNERS                    # Defesa organizacional: revisão de code owner em paths críticos
-│   ├── PLAN.md                       # Plano autoritativo (fonte da verdade das sessões)
-│   ├── plan-history.md               # Fases/releases arquivadas (somente consulta)
+│   ├── ai-planning/                 # Conhecimento de planejamento: PLAN.md, TODO.md, DECISIONS.md,
+│   │                                 # PROJECT_STATUS_REPORT.md, plan-history.md, ai-reviews/
 │   ├── ai-lessons-learned.md         # Log de erros recorrentes de AI
 │   └── ISSUE_TEMPLATE/               # Formulários de issue, incluindo gap de ferramenta de AI
 ├── .husky/
@@ -32,7 +32,6 @@ Este documento descreve a arquitetura de alto nível do projeto: como os arquivo
 ├── CONTRIBUTING.md                     # Fluxo do contribuidor e regra de granularidade de commits
 ├── DECISIONS.md                        # ADRs — por que cada caminho foi escolhido
 ├── SECURITY.md                         # Política de segurança
-├── TODO.md                             # Rastreador de checkboxes espelhando o PLAN.md
 ├── docs/                               # Documentação multilíngue (en, pt-BR)
 └── tools/                              # Scripts de defesa e testes
     ├── add-package.js                #   wrapper controlado de npm install
@@ -149,7 +148,7 @@ A superfície de AI do repositório tem cinco camadas, ordenadas da sempre ativa
 Regra prática de decisão: uma *orientação* vai para instructions; um
 *procedimento* vai para uma skill; um *revisor especialista* vai para um
 agent; uma *garantia* vai para um hook. A memória do projeto vive em arquivos
-versionados (`PLAN.md`, `TODO.md`, `DECISIONS.md`,
+versionados em `.github/ai-planning/` (`PLAN.md`, `TODO.md`, `DECISIONS.md`,
 `.github/ai-lessons-learned.md`) — recursos de memória em nuvem são tratados
 como caches voláteis (ver [diretrizes de AI](ai-guidelines.md)).
 

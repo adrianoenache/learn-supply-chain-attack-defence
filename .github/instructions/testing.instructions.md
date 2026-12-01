@@ -38,7 +38,7 @@ checklist; Microsoft's `lint-size-check | tail` case).
 - Revert-and-retest when fixing a gate: the regression test must fail
   without the fix (that is the evidence the test tests something).
 - Existing gates were audited on 2026-11-12: all 12 blocking gates have
-  explicit failing-path tests (see DECISIONS.md, ADR 2026-11-12).
+  explicit failing-path tests (see .github/ai-planning/DECISIONS.md, ADR 2026-11-12).
 
 ## Coverage
 

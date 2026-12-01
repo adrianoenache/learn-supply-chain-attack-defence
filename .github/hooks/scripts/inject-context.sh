@@ -15,8 +15,8 @@ if [ -f "$REPO_ROOT/package.json" ]; then
   fi
 fi
 
-if [ -f "$REPO_ROOT/TODO.md" ]; then
-  OPEN=$(grep -cE '^\s*- \[ \]' "$REPO_ROOT/TODO.md" || true)
+if [ -f "$REPO_ROOT/.github/ai-planning/TODO.md" ]; then
+  OPEN=$(grep -cE '^\s*- \[ \]' "$REPO_ROOT/.github/ai-planning/TODO.md" || true)
   CONTEXT="${CONTEXT}Open TODO items: $OPEN\n"
 fi
 

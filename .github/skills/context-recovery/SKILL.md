@@ -1,6 +1,6 @@
 ---
 name: context-recovery
-description: Reconstruct the current project state from versioned files when a chat session starts or when resuming work after a break, crash, or loss of session memory. Reads .github/PLAN.md, TODO.md, and PROJECT_STATUS_REPORT.md before any action is proposed.
+description: Reconstruct the current project state from versioned files when a chat session starts or when resuming work after a break, crash, or loss of session memory. Reads .github/ai-planning/PLAN.md, TODO.md, and PROJECT_STATUS_REPORT.md before any action is proposed.
 user-invocable: false
 context: fork
 ---
@@ -17,11 +17,11 @@ action.
 
 ## Procedure
 
-1. Read `.github/PLAN.md`. If it does not exist, ask the user where the plan is
+1. Read `.github/ai-planning/PLAN.md`. If it does not exist, ask the user where the plan is
    stored or offer to create it.
-2. Read `TODO.md` to confirm which items are open.
-3. Read `PROJECT_STATUS_REPORT.md` to understand the latest assessment.
-4. Read `DECISIONS.md` to recover *why* past choices were made (not just what
+2. Read `.github/ai-planning/TODO.md` to confirm which items are open.
+3. Read `.github/ai-planning/PROJECT_STATUS_REPORT.md` to understand the latest assessment.
+4. Read `.github/ai-planning/DECISIONS.md` to recover *why* past choices were made (not just what
    was done).
 5. Summarize the current phase, open blockers, and next steps for the user.
 6. Only then proceed with implementation.
@@ -31,16 +31,16 @@ action.
 When a work session ends (or the user asks to wrap up), review what happened
 and persist what deserves to survive the session:
 
-1. **Decisions** — any "we chose X over Y because Z" goes to `DECISIONS.md`
+1. **Decisions** — any "we chose X over Y because Z" goes to `.github/ai-planning/DECISIONS.md`
    using the ADR format defined there (date, decision, context, rejected
    alternative, consequences).
 2. **Mistakes and corrections** — recurring errors or rule violations go to
    `.github/ai-lessons-learned.md` (see the `self-review` skill).
-3. **Plan state** — `.github/PLAN.md` and `TODO.md` must reflect reality
+3. **Plan state** — `.github/ai-planning/PLAN.md` and `.github/ai-planning/TODO.md` must reflect reality
    (phases completed, items checked off); refresh the session working copy.
 4. **What stays in the session** — exploratory dead ends and superseded drafts
    are not recorded; only decisions, lessons, and state are.
 
 The test of a good distillation: a future session can resume using only
-`PLAN.md`, `TODO.md`, `DECISIONS.md`, and `ai-lessons-learned.md`, without
+`PLAN.md`, `.github/ai-planning/TODO.md`, `.github/ai-planning/DECISIONS.md`, and `ai-lessons-learned.md`, without
 asking "why did we do it this way?"

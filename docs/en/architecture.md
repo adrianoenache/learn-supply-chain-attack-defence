@@ -14,8 +14,8 @@ This document describes the high-level architecture of the project: how the file
 │   ├── hooks/                        # Copilot lifecycle hooks (+ hooks.sanity.test.js, scripts/)
 │   ├── workflows/ci.yml              # GitHub Actions CI pipeline (12 jobs)
 │   ├── CODEOWNERS                    # Organizational defense: code-owner review on critical paths
-│   ├── PLAN.md                       # Authoritative plan (source of truth for sessions)
-│   ├── plan-history.md               # Archived phases/releases (consult only)
+│   ├── ai-planning/                 # Planning knowledge: PLAN.md, TODO.md, DECISIONS.md,
+│   │                                 # PROJECT_STATUS_REPORT.md, plan-history.md, ai-reviews/
 │   ├── ai-lessons-learned.md         # Recurring AI mistakes log
 │   └── ISSUE_TEMPLATE/               # Issue forms, including AI tool gap reports
 ├── .husky/
@@ -32,7 +32,6 @@ This document describes the high-level architecture of the project: how the file
 ├── CONTRIBUTING.md                     # Contributor workflow and commit granularity rule
 ├── DECISIONS.md                        # ADRs — why paths were chosen
 ├── SECURITY.md                         # Security policy
-├── TODO.md                             # Checkbox tracker mirroring PLAN.md
 ├── docs/                               # Multilingual documentation (en, pt-BR)
 └── tools/                              # Defence scripts and tests
     ├── add-package.js                #   controlled npm install wrapper
@@ -148,7 +147,7 @@ on-demand. Where a new rule belongs depends on its scope:
 
 Decision rule of thumb: a *guideline* goes to instructions; a *procedure* goes
 to a skill; a *specialist reviewer* goes to an agent; a *guarantee* goes to a
-hook. Project memory lives in versioned files (`PLAN.md`, `TODO.md`,
+hook. Project memory lives in versioned files under `.github/ai-planning/` (`PLAN.md`, `TODO.md`,
 `DECISIONS.md`, `.github/ai-lessons-learned.md`) — cloud memory features are
 treated as volatile caches (see [AI guidelines](ai-guidelines.md)).
 

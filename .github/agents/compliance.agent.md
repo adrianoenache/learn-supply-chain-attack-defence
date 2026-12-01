@@ -52,7 +52,7 @@ a licensing, SBOM, adoption-integrity, and versioning perspective.
    `package.json`, CI, and setup documentation.
 
 6. **Release checklist** must be followed before any tag. The release v1.0.0 is the last action,
-   only after TODO.md is 100% complete, all tests pass, and docs are synchronized.
+   only after .github/ai-planning/TODO.md is 100% complete, all tests pass, and docs are synchronized.
 
 ## Review Checklist
 

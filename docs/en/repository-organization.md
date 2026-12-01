@@ -102,7 +102,7 @@ From then on, any PR touching a protected path requests review from
 > PR (count = 1 would deadlock every merge). The code-owner requirement and
 > the status checks remain fully active. This is a **temporary, documented**
 > trade-off — revisit it when the project gains additional maintainers or
-> reviewers. Recorded in [DECISIONS.md](../../DECISIONS.md).
+> reviewers. Recorded in [DECISIONS.md](../../.github/ai-planning/DECISIONS.md)
 
 ### Required status checks (active since 2026-10-08)
 

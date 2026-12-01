@@ -202,7 +202,7 @@ Task: {{task}}
 Files: {{files}}
 Rules:
 - Assess release readiness against the 10/10 quality score criteria.
-- Update PROJECT_STATUS_REPORT.md and TODO.md when needed.
+- Update .github/ai-planning/PROJECT_STATUS_REPORT.md and .github/ai-planning/TODO.md when needed.
 - Report absolute paths of created/modified files.
 Deliverable: {{deliverable}}
 ```

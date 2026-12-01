@@ -28,4 +28,4 @@ Closes #(issue number)
 - **AI model(s) that produced this change:** <!-- e.g. Kimi K3, MAI Code 2, GPT-6.2 Astra, human-only -->
 - **Human review:** <!-- yes / no — who reviewed and approved -->
 - **Tests added/updated:** <!-- yes / no -->
-- **External AI review reference:** <!-- optional: ai-reviews/<file> if this change stems from an external AI review suggestion -->
+- **External AI review reference:** <!-- optional: .github/ai-planning/ai-reviews/<file> if this change stems from an external AI review suggestion -->
