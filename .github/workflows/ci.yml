@@ -402,6 +402,12 @@ jobs:
       - name: Check npm configuration surface
         run: npm run defence:check-npmrc
 
+      # Advisory while the complexity budget is calibrated (baseline: 11
+      # over-budget on 2026-12-01). Becomes blocking once the baseline is
+      # clean and `complexityCheck.enforce` is set — Cowork Lesson 3.
+      - name: Code-complexity check (advisory)
+        run: npm run defence:check-complexity
+
       - name: Pre-commit gate
         run: |
           npm audit signatures

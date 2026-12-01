@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "installedAt": "2026-12-01T16:24:07.806Z",
+  "installedAt": "2026-12-01T16:38:18.979Z",
   "files": [
     {
       "path": ".npmrc",
@@ -91,6 +91,14 @@
       "hash": "ab5833db7296f7d0b472c971d353735cbd1259d825147ebe39d92401d82e4b30"
     },
     {
+      "path": "tools/check-complexity.js",
+      "hash": "a42bbef28b653e5a0e17f751da8b30480a7679d3556cf0382a5c4b721b350433"
+    },
+    {
+      "path": "tools/check-complexity.test.js",
+      "hash": "8c716882bc8dfc06e784d91b84a141c3ea87ea0c0a18c284aac03e0366dcaaa4"
+    },
+    {
       "path": "tools/check-npmrc.js",
       "hash": "8ada74e7ab811199dd09b1c02b816cde985b29780add3df725d43d5965514fc3"
     },
@@ -148,7 +156,7 @@
     },
     {
       "path": "tools/install-defences.js",
-      "hash": "d74239f032f558235d46b4d3504d885c13ca2f10addcde6fca8b02345a115c60"
+      "hash": "4fe4966fa63dbf86ce9dc98bd29450d107763461c70da56793d197a0288b01ca"
     },
     {
       "path": "tools/monitor-install.js",
