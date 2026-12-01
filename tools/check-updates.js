@@ -1,6 +1,16 @@
 #!/usr/bin/env node
 'use strict'
 
+// complexity-ok: cohesive single-domain module (update analysis). Large
+// because it is the security gate for dependency updates, not because it is
+// disorganized — every function shares the one domain. The apparent
+// "duplication" with lib/semver.js is intentional defensive semantics, not
+// accidental duplication: this file's parseVersionParts REJECTS pre-release
+// and build metadata (a security gate never steers users toward a
+// pre-release) and its compareVersions treats unparseable registry data as
+// sort-last, whereas lib/semver.js targets well-formed engine floors and
+// accepts pre-release cores. Do NOT deduplicate them (ADR 2026-12-01, Q.2).
+
 // Defense Layer 8 — Update availability check.
 // Read-only pre-commit helper that warns developers when dependency updates
 // are available, classifies them by safety (eligible vs quarantine), and never

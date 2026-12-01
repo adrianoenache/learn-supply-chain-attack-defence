@@ -1,5 +1,11 @@
 'use strict'
 
+// complexity-ok: cohesive single-domain module (defended dependency add).
+// Large because it is the security gate for adding dependencies (age,
+// integrity, provenance, typosquatting, lifecycle analysis), not because it
+// is disorganized — every function shares the one domain. See the note in
+// check-updates.js on intentional defensive duplication (ADR 2026-12-01, Q.2).
+
 // Safe wrapper for adding dependencies to the project.
 // Ensures the age check (check-package-age.js) runs BEFORE any installation,
 // closing the silent bypass that happens when someone runs `npm install <pkg>`

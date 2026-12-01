@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "installedAt": "2026-12-01T21:55:08.965Z",
+  "installedAt": "2026-12-01T22:10:13.434Z",
   "files": [
     {
       "path": ".npmrc",
@@ -20,7 +20,7 @@
     },
     {
       "path": "tools/add-package.js",
-      "hash": "81c72cb66aecdcf1b5c924a795e7ab6373e55955de005973e8130016d11c9cac"
+      "hash": "77badf3c6af050bc52b0c70eab95d1be9cd718069bccc0609c948751d8286cd1"
     },
     {
       "path": "tools/add-package.test.js",
@@ -92,11 +92,11 @@
     },
     {
       "path": "tools/check-complexity.js",
-      "hash": "9355dac763fbec48e934085b4d493f47641035290ae1405b4f6788ece0c9e0a6"
+      "hash": "53002e42bbddb33ac8c29e5f27a2ee66431b0867af107daeca9a9c196f97d4b6"
     },
     {
       "path": "tools/check-complexity.test.js",
-      "hash": "35a4e7607a5fb81d3b450b2f5173c4d398ed1441853f678908df340db9078da4"
+      "hash": "76e2fedad9e1a6d4a10035f59b4ad004129a7d2dcbcc56db1b47cacf354ddb5c"
     },
     {
       "path": "tools/check-lib-prints.js",
@@ -140,7 +140,7 @@
     },
     {
       "path": "tools/check-updates.js",
-      "hash": "e9f6cdcfc7757690e563539a3c09cf0ff86b0d1c4327aa93d93eb4b2e4ac43b8"
+      "hash": "ac90d973e457d762193907f871473d5a8f71660ac0217aa77bc8e535e9323e6f"
     },
     {
       "path": "tools/check-updates.test.js",
@@ -280,7 +280,7 @@
     },
     {
       "path": "tools/lib/semver.js",
-      "hash": "2146eacdf902267d5f411adba87b5e59bcba0788249beb7dceec0bd0ebcf0c87"
+      "hash": "4a48ab044f5a19a713ee195fb103a9ec08afd56e4e99b8ebcbdb9981578e0ba7"
     },
     {
       "path": "tools/lib/script-analyzer.js",
