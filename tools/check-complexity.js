@@ -55,7 +55,10 @@ const REPO_ROOT = path.resolve(__dirname, '..')
 
 // Directories whose source files are gated. Tests (`*.test.js`) are excluded
 // by design: they are executable documentation and may be long.
-const GATED_DIRS = ['tools']
+// `.github/` is included (Fase Q follow-up, 2026-12-01): the project also
+// generates JS and shell code in hooks/agents/skills scripts — currently all
+// within budget (max 209 lines), gated here so it cannot drift unchecked.
+const GATED_DIRS = ['tools', '.github']
 const SOURCE_GLOB_EXCLUDE = /\.(test|spec)\.js$/
 
 // Comment marker that documents an intentional over-budget size. The reason
@@ -108,39 +111,27 @@ function measureFile(absPath) {
   return { nonEmpty, fileJustified, functions }
 }
 
-// Lists the gated source files (tools/*.js + tools/lib/*.js, minus tests).
+// Lists the gated source files (tools/ and .github/, minus tests). Recurses
+// because gated code lives at varying depths (tools/lib/, .github/hooks/scripts/).
 function listSourceFiles(root = REPO_ROOT) {
   const out = []
-  for (const dir of GATED_DIRS) {
-    const abs = path.join(root, dir)
-    if (!fs.existsSync(abs)) continue
-    for (const entry of fs.readdirSync(abs)) {
-      const p = path.join(abs, entry)
-      if (
-        fs.statSync(p).isFile() &&
+  const walk = (dir) => {
+    if (!fs.existsSync(dir)) return
+    for (const entry of fs.readdirSync(dir)) {
+      const p = path.join(dir, entry)
+      const st = fs.statSync(p)
+      if (st.isDirectory()) {
+        walk(p)
+      } else if (
+        st.isFile() &&
         entry.endsWith('.js') &&
         !SOURCE_GLOB_EXCLUDE.test(entry)
       ) {
         out.push(p)
       }
     }
-    // one level of subdirectories (tools/lib/)
-    for (const entry of fs.readdirSync(abs)) {
-      const sub = path.join(abs, entry)
-      if (fs.statSync(sub).isDirectory()) {
-        for (const e2 of fs.readdirSync(sub)) {
-          const p2 = path.join(sub, e2)
-          if (
-            fs.statSync(p2).isFile() &&
-            e2.endsWith('.js') &&
-            !SOURCE_GLOB_EXCLUDE.test(e2)
-          ) {
-            out.push(p2)
-          }
-        }
-      }
-    }
   }
+  for (const dir of GATED_DIRS) walk(path.join(root, dir))
   return out.sort()
 }
 
