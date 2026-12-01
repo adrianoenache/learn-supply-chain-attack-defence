@@ -35,16 +35,13 @@ Origem: preparação para Copilot Fusion (2026-12-14) + o "critic on a
 different model family" do Cowork, formalizado com evidência persistida.
 Decisão do mantenedor (2026-12-01).
 
-- [ ] **AI-5.1 (P1)** `ai-reviews/` versionado + template rígido de review —
-  cada AI externa (Kimi K3, MAI Code 2, GPT-6.2 Astra/Sol, …) avalia o
-  projeto **sem alterar nada**, salvando um report individual por arquivo
-  (modelo rígido, espelho do PROJECT_STATUS_REPORT). A infra oficial lê e
-  avalia as sugestões **criteriosamente** antes de incorporar.
-  - **Faz:** pasta `ai-reviews/` + `TEMPLATE.md` rígido + README de como a
-    infra oficial consome os reports.
-  - **Prova:** um report de exemplo válido contra o template; leitura da
-    infra registra veredito por sugestão (aceita/rejeitada com justificativa).
-  - **Não quebra:** nenhum arquivo existente; reports nunca editam o projeto.
+- [x] **AI-5.1 (P1)** `ai-reviews/` versionado + template rígido —
+  **entregue 2026-12-01**: `README.md` (regras + como a infra consome),
+  `TEMPLATE.md` rígido (frontmatter + 6 seções fixas), `TRACKING.md`
+  (vereditos accept/reject/defer por sugestão) e um report de exemplo
+  format-proving (`2026-12-01-kimi-k3.md`) com vereditos já registrados.
+  Modelos Fusion listados: Kimi K3, MAI Code 2, MAI Code 2 Flash,
+  GPT-6.2 Astra, GPT-6.2 Sol.
 - [ ] **AI-5.2 (P2)** Atribuição por AI — trailer `AI-Model: <modelo>` em
   commits + seção no PR template. Vale para toda tarefa, não só reviews.
 - [ ] **AI-5.3 (P2)** Validação `.github/ai/` — testar se o VS Code 1.148
