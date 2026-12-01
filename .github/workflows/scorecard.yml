@@ -16,7 +16,9 @@ name: OpenSSF Scorecard
 
 on:
   push:
-    branches: [main]
+    # dev included so the badge reflects the working branch between releases,
+    # not only main (the first run must publish before the badge resolves).
+    branches: [main, dev]
   branch_protection_rule:
   schedule:
     # Weekly, Wednesday 09:00 America/Sao_Paulo (12:00 UTC).
