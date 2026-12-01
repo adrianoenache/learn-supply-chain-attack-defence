@@ -113,6 +113,14 @@ próprios gates. Ver ADR em DECISIONS.md.
   **`code-quality-standards`** (rubrica portátil destilada de Power of Ten,
   SonarSource, Node best practices, secure-coding) — a camada de julgamento
   acima dos linters; registrada no índice de skills e na matriz EN/PT.
+- [x] **Q.1++ (2026-12-01)** Skill **`generate-quality-instructions`**
+  criada e executada aqui (build-here-first, ADR a registrar): discovery
+  detectou JavaScript (110 arquivos) + Shell (10), CommonJS, sem TS; gerou
+  `code-quality.javascript.instructions.md` e
+  `code-quality.shell.instructions.md` — calibradas pela rubrica
+  `code-quality-standards`, com bloco `MANAGED` para re-execução segura
+  (política preserve-mark). Integração com install-defences/scaffold (rodar
+  no projeto-alvo com re-invocação) fica para a Fase M.
 - [ ] **Q.2 (P2)** Refatoração dirigida dos dois maiores módulos —
   `check-updates.js` (~970 linhas) e `add-package.js` (~939): extrair lógica
   para `tools/lib/` seguindo o padrão existente. Testes já cobrem.
