@@ -136,6 +136,40 @@ describe('evaluate', () => {
     const files = [path.join(dir, 'tools/clean.js')]
     assert.deepEqual(evaluate(budgets, files), [])
   })
+
+  test('flags deep indentation (cognitive complexity) even in a short function', (t) => {
+    // A short but deeply-nested function must be flagged by the indent budget
+    // even when the line budget is satisfied — the SonarQube-style signal the
+    // plain line count cannot see.
+    const nested = [
+      'function nested() {',
+      '  if (a) {',
+      '    if (b) {',
+      '      if (c) {',
+      '        if (d) {',
+      '          if (e) {',
+      '            if (f) {',
+      '              if (g) {',
+      '                doWork()',
+      '              }',
+      '            }',
+      '          }',
+      '        }',
+      '      }',
+      '    }',
+      '  }',
+      '}',
+    ].join('\n')
+    const dir = withTempTools(t, {
+      'tools/nested.js': `'use strict'\n${nested}\n`,
+    })
+    const files = [path.join(dir, 'tools/nested.js')]
+    const over = evaluate(budgets, files)
+    assert.ok(
+      over.some((o) => o.kind === 'indent' && o.name.includes('nested')),
+      'expected an indent-budget finding for deep nesting',
+    )
+  })
 })
 
 // ---------------------------------------------------------------------------

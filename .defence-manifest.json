@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "installedAt": "2026-12-01T20:49:27.230Z",
+  "installedAt": "2026-12-01T21:33:42.666Z",
   "files": [
     {
       "path": ".npmrc",
@@ -92,11 +92,11 @@
     },
     {
       "path": "tools/check-complexity.js",
-      "hash": "6a7ff70aa6facbc69f20c49590831a26c8b858ebde427c581595f6c45936e394"
+      "hash": "9355dac763fbec48e934085b4d493f47641035290ae1405b4f6788ece0c9e0a6"
     },
     {
       "path": "tools/check-complexity.test.js",
-      "hash": "59231be6d54acd83d393dcff6731c2822ee6d302e5b8f72cc23b3d4dc1f218c7"
+      "hash": "35a4e7607a5fb81d3b450b2f5173c4d398ed1441853f678908df340db9078da4"
     },
     {
       "path": "tools/check-npmrc.js",

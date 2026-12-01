@@ -121,6 +121,13 @@ próprios gates. Ver ADR em DECISIONS.md.
   `code-quality-standards`, com bloco `MANAGED` para re-execução segura
   (política preserve-mark). Integração com install-defences/scaffold (rodar
   no projeto-alvo com re-invocação) fica para a Fase M.
+- [x] **Q.1# (2026-12-01)** Gate estendido com **complexidade cognitiva**
+  (aninhamento por função, orçamento 6 níveis) — resposta à observação do
+  mantenedor de que o SonarQube pega mais que tamanho. Ao vivo revelou 4
+  achados novos além do tamanho (check-md-links main 9 níveis,
+  check-external-urls main 8, registry-cache 8, retry-fetch 7). add-package
+  main() confirmado DENTRO do orçamento de aninhamento (5 níveis). Baseline
+  agora: 6 arquivos grandes + 3 funções grandes + 4 aninhamentos.
 - [ ] **Q.2 (P2)** Refatoração dirigida dos dois maiores módulos —
   `check-updates.js` (~970 linhas) e `add-package.js` (~939): extrair lógica
   para `tools/lib/` seguindo o padrão existente. Testes já cobrem.
