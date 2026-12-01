@@ -147,8 +147,14 @@ próprios gates. Ver ADR em DECISIONS.md.
   bonito" é o anti-padrão que a Fase Q vetava.
   `check-updates.js` (~970 linhas) e `add-package.js` (~939): extrair lógica
   para `tools/lib/` seguindo o padrão existente. Testes já cobrem.
-- [ ] **Q.3 (P2)** Migrar `console.*` direto para `tools/lib/formatters.js`
-  (Fase N) nos módulos que ainda imprimem direto (ex.: `update-packages.js`).
+- [x] **Q.3 (P2)** — **fechado como convenção documentada (2026-12-01)**: a
+  classificação mostrou que os 4 tools de relatório estruturado JÁ usam
+  formatters (migrados pela Fase N), e os 4 workflows interativos
+  (add-package, update-packages, install-defences, setup-bootstrap) DEVEM
+  usar console direto (I/O conversacional — um "✓ OK" num prompt é
+  semanticamente errado). Migração em massa seria cosmética com risco de
+  regressão (veto de Q.2). Convenção registrada na rubrica
+  `code-quality-standards` + instruction JS + ADR.
 - [ ] **Q.4 (P3)** Adicionar eixo "complexidade/tamanho" à skill
   `code-review-pass`.
 
