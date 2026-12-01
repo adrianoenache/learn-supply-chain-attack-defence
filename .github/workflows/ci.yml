@@ -408,6 +408,11 @@ jobs:
       - name: Code-complexity check (advisory)
         run: npm run defence:check-complexity
 
+      # Libraries never print — the Phase-N output contract depends on it.
+      # This invariant is blocking (it is deterministic, zero false-positive).
+      - name: Library no-print invariant
+        run: npm run defence:check-lib-prints
+
       - name: Pre-commit gate
         run: |
           npm audit signatures
