@@ -4,8 +4,8 @@ Thank you for your interest in improving this project. This guide explains how t
 
 ## Development Environment
 
-- Node.js `>= 24.22.3`
-- npm `>= 11.19.1`
+- Node.js `>= 24.23.0`
+- npm `>= 11.21.3`
 - Git
 
 ## Workflow
