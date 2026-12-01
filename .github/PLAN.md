@@ -22,6 +22,15 @@ deferidos com justificativa (ver TODO.md).
 não é bloqueio (o que existe funciona, é verificado e se auto-corrige).
 Decisão do mantenedor (2026-11-12): ampla divulgação **após a v1.2.0**.
 
+**2026-12-01 — Fase Q concluída:** gate de complexidade próprio
+(`check-complexity.js`: tamanho + aninhamento cognitivo), invariante
+"libraries never print" (`check-lib-prints.js`, bloqueante), rubrica
+`code-quality-standards`, gerador `generate-quality-instructions`, eixo de
+complexidade no `code-review-pass` (agora 5 eixos). Q.2/Q.3 fechados como
+justify-and-guard + convenção documentada (a "duplicação" era
+semântica-defensiva; os relatórios já usavam formatters). Resposta à
+pergunta do mantenedor: qualidade com gates próprios, zero acoplamento.
+
 **2026-12-01 — revisão de curso (5 pontos do mantenedor):** VS Code 1.148
 (zero breaking; sandbox profiles conversa com o P3 sandbox OS), engines —
 piso sobe para Node 26.x **em 2027-10** (Maintenance LTS do 24.x), não por

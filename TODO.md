@@ -155,8 +155,13 @@ próprios gates. Ver ADR em DECISIONS.md.
   semanticamente errado). Migração em massa seria cosmética com risco de
   regressão (veto de Q.2). Convenção registrada na rubrica
   `code-quality-standards` + instruction JS + ADR.
-- [ ] **Q.4 (P3)** Adicionar eixo "complexidade/tamanho" à skill
-  `code-review-pass`.
+- [x] **Q.4 (P3)** Eixo "complexity and size" adicionado ao
+  `code-review-pass` (2026-12-01) — agora **5 eixos** (quality, security,
+  dead code, complexity, docs). O eixo roda `defence:check-complexity` e
+  tria com a rubrica: justify (coesão documentada) / refactor (faz demais) /
+  **nunca refatorar só por tamanho** (o veto de Q.2). Descrição atualizada
+  na skill, no índice e na matriz de visibilidade EN/PT. **Fase Q
+  concluída.**
 
 ## Boas práticas Open Source (para a divulgação pós-v1.2.0)
 
