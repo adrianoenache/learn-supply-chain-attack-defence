@@ -293,6 +293,34 @@ individually, with no impact on the AI customization layer. The 1.145.2 and
 1.145.3 recovery releases (bugfix/security-only milestones) were also
 verified: no AI-surface changes.
 
+### VS Code 1.147 and 1.148: session productivity, no infra changes
+
+Verified against the 1.147.0 and 1.148.0 release notes (2026-12-01). Both are
+**workspace/session-productivity releases** with **zero impact** on this
+repository's AI customization layer — no format changes, no deprecations
+affecting us, and agents/skills/hooks/instructions are untouched.
+
+Relevant additions, none requiring changes here:
+
+- **Send Later & Draft requests (1.147, Experimental)** — schedule a chat
+  request for later or keep unsent drafts. Operational convenience for the
+  maintainer; no project impact.
+- **Browser integration & model routers (1.147, Preview/Experimental)** —
+  agents can drive the default browser; a router picks a model per task. The
+  router idea overlaps with Copilot Fusion (AI-5); our attribution convention
+  (`AI-Model:`) already records which model did the work.
+- **Sandbox profiles for remote hosts (1.148, Experimental)** — reusable
+  sandbox rule sets per remote agent host. This is the direction our P3
+  "optional sandbox mode" always argued for (OS/host-level isolation, not the
+  Node `--permission` runtime — see the Permission Model ADR). Worth watching
+  for the Fase M scaffolding.
+- **Keep agents awake & worktree cleanup (1.148)** — prevent idle sleep during
+  agent work and reclaim disk from inactive worktrees. Directly useful to our
+  automation recipes (weekly update scan) and to the worktree hygiene we do
+  manually after releases.
+- **Improved chat performance (1.148)** — responses begin ~30% faster; no
+  action.
+
 ### Prompt-injection defense model (AI-3.2)
 
 The threat: a malicious document, registry payload, or tool output convinces the model to run a dangerous action ("ignore previous instructions and …"). The project assumes the model *can* be fully compromised and places the boundary elsewhere:
