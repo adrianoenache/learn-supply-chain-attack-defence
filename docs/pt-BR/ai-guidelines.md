@@ -139,7 +139,7 @@ Cada skill tem exatamente um modo de invocação, declarado no frontmatter:
 
 | Modo | Frontmatter | No menu `/` | Carregada automaticamente pelo modelo | Skills |
 | --- | --- | --- | --- | --- |
-| **Automática** (padrão) | nenhuma flag | ✅ Sim | ✅ Sim, quando relevante | `dependency-review`, `docs-completeness`, `docs-update`, `educational-code-review`, `pre-commit-hash-sync`, `release-checklist`, `repository-organization-audit`, `script-contract-verification`, `security-audit`, `self-review`, `shell-script-review`, `validate-urls` |
+| **Automática** (padrão) | nenhuma flag | ✅ Sim | ✅ Sim, quando relevante | `code-quality-standards`, `dependency-review`, `docs-completeness`, `docs-update`, `educational-code-review`, `pre-commit-hash-sync`, `release-checklist`, `repository-organization-audit`, `script-contract-verification`, `security-audit`, `self-review`, `shell-script-review`, `validate-urls` |
 | **Manual** | `disable-model-invocation: true` | ✅ Sim | ❌ Não | `check-hardcoded-values`, `code-review-pass`, `generate-test`, `project-status-evaluation`, `validate-architecture` |
 | **Background** | `user-invocable: false` | ❌ Não | ✅ Sim, quando relevante | `context-recovery`, `subagent-invocation` |
 

@@ -107,6 +107,12 @@ próprios gates. Ver ADR em DECISIONS.md.
   Exportável: registrado em FILES_TO_COPY + SCRIPTS_TO_ADD do installer
   (o teste de completude de adoção forçou isso — anti-drift funcionando).
   CI: step advisory até Q.2/Q.3 zerarem a baseline. Docs EN/PT + tools.md.
+- [x] **Q.1+ (2026-12-01)** Escopo do gate estendido a `.github/` (o projeto
+  também gera código em hooks/agents/skills scripts — baseline limpa, máx 209
+  linhas; listSourceFiles agora recursivo). Nova skill agnóstica de linguagem
+  **`code-quality-standards`** (rubrica portátil destilada de Power of Ten,
+  SonarSource, Node best practices, secure-coding) — a camada de julgamento
+  acima dos linters; registrada no índice de skills e na matriz EN/PT.
 - [ ] **Q.2 (P2)** Refatoração dirigida dos dois maiores módulos —
   `check-updates.js` (~970 linhas) e `add-package.js` (~939): extrair lógica
   para `tools/lib/` seguindo o padrão existente. Testes já cobrem.
