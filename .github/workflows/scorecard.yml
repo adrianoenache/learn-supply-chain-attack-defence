@@ -1,0 +1,62 @@
+name: OpenSSF Scorecard
+
+# OpenSSF Scorecard — public security-health signal for the repository.
+#
+# Runs the OpenSSF Scorecard analysis on a schedule, on pushes to main, and
+# on branch-protection changes, publishing results to the OpenSSF dashboard
+# (which feeds the README badge) and uploading a SARIF report to code
+# scanning. This is the public evidence behind the post-v1.2.0 disclosure
+# push: an independent, well-known check of the practices this project
+# teaches (branch protection, signed/pinned actions, no dangerous workflows,
+# token least-privilege, dependency hygiene).
+#
+# Permissions follow least privilege: the analysis job needs read access to
+# the repo and write access to security events (to upload SARIF). The
+# `publish_results` flag is what lets the public dashboard and badge update.
+
+on:
+  push:
+    branches: [main]
+  branch_protection_rule:
+  schedule:
+    # Weekly, Wednesday 09:00 America/Sao_Paulo (12:00 UTC).
+    - cron: "0 12 * * 3"
+  workflow_dispatch:
+
+# The default GITHUB_TOKEN gets only what each job explicitly asks for.
+permissions: read-all
+
+jobs:
+  analysis:
+    name: Scorecard analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      security-events: write # upload the SARIF report to code scanning
+      actions: read # read workflow info for the Token-Permissions check
+      contents: read
+
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Run Scorecard
+        uses: ossf/scorecard-action@56eaeac26fc540dfface1f07f79b9426f1956b4d # v2.6.0
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          publish_results: true
+          # Repo-token checks (Token-Permissions, Branch-Protection) need
+          # this default GITHUB_TOKEN; publish_results drives the dashboard.
+
+      - name: Upload SARIF to code scanning
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: scorecard-sarif
+          path: results.sarif
+          retention-days: 5
