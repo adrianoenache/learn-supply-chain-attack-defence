@@ -18,7 +18,7 @@ const fs = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
 
-const { measureFile, evaluate, main, parseArgs } = require(
+const { measureFile, evaluate, main, parseArgs, listSourceFiles } = require(
   path.resolve(__dirname, './check-complexity.js'),
 )
 
@@ -197,6 +197,35 @@ describe('main (gate behaviour)', () => {
       'config enforce must block without --fail',
     )
     process.exitCode = prev
+  })
+})
+
+// ---------------------------------------------------------------------------
+// listSourceFiles — scope: tools/ AND .github/ (the project's generated code)
+// ---------------------------------------------------------------------------
+
+describe('listSourceFiles', () => {
+  test('covers both tools/ and .github/ JS, excluding tests', (t) => {
+    const dir = withTempTools(t, {
+      'tools/a.js': 'const x = 1\n',
+      'tools/a.test.js': '// test, excluded\n',
+      'tools/lib/b.js': 'const y = 2\n',
+      '.github/hooks/scripts/c.js': 'const z = 3\n',
+      '.github/agents/scripts/c.test.js': '// test, excluded\n',
+      '.github/hooks/scripts/d.sh': '# shell, not JS — excluded\n',
+    })
+    const files = listSourceFiles(dir).map((f) => path.relative(dir, f))
+    assert.ok(files.includes('tools/a.js'))
+    assert.ok(files.includes(path.join('tools/lib/b.js')))
+    assert.ok(files.includes(path.join('.github/hooks/scripts/c.js')))
+    assert.ok(
+      !files.some((f) => f.endsWith('.test.js')),
+      'tests must be excluded',
+    )
+    assert.ok(
+      !files.some((f) => f.endsWith('.sh')),
+      'shell scripts are not JS-gated here',
+    )
   })
 })
 
