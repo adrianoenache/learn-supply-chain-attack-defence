@@ -66,10 +66,11 @@ Decisão do mantenedor (2026-12-01).
   o novo arquivo; `tools/lib/config.js` lê do novo arquivo com fallback para
   package.json (retrocompatibilidade). Reduz package.json ~113 linhas.
   Nome com prefixo do projeto para não colidir em outros projetos.
-- [ ] **P2 — Revisão VS Code 1.147 + 1.148 (conjunta)** — seção nos
-  ai-guidelines EN/PT: Send Later/Drafts, browser integration, model
-  routers, keep-awake, worktree cleanup remoto, sandbox profiles (ligação
-  com o P3 sandbox OS-level), Dev Containers. Zero breaking changes.
+- [x] **P2 — Revisão VS Code 1.147 + 1.148 (conjunta)** — **concluída
+  2026-12-01**: seção nos ai-guidelines EN/PT. Releases de produtividade de
+  sessão, zero breaking changes; sandbox profiles (1.148) ligados ao P3
+  sandbox OS-level e ao ADR do Permission Model; model routers ligados à
+  convenção AI-Model: (AI-5).
 
 ## Node.js LTS 26.x (piso) — data explícita
 

@@ -300,6 +300,35 @@ customização de AI. Os recovery releases 1.145.2 e 1.145.3 (milestones só
 de bugfix/segurança) também foram verificados: nenhuma mudança na superfície
 de AI.
 
+### VS Code 1.147 e 1.148: produtividade de sessão, sem mudanças na infra
+
+Verificado contra as release notes da 1.147.0 e 1.148.0 (2026-12-01). Ambas
+são **releases de produtividade de workspace/sessão** com **zero impacto** na
+camada de customização de AI deste repositório — sem mudanças de formato, sem
+deprecações que nos afetem, e agents/skills/hooks/instructions intocados.
+
+Adições relevantes, nenhuma exigindo mudanças aqui:
+
+- **Send Later e Draft requests (1.147, Experimental)** — agendar um pedido de
+  chat para depois ou manter rascunhos não enviados. Conveniência operacional
+  para o mantenedor; sem impacto no projeto.
+- **Browser integration e model routers (1.147, Preview/Experimental)** —
+  agentes podem dirigir o browser padrão; um router escolhe o modelo por
+  tarefa. A ideia de router se sobrepõe ao Copilot Fusion (AI-5); nossa
+  convenção de atribuição (`AI-Model:`) já registra qual modelo fez o
+  trabalho.
+- **Sandbox profiles para hosts remotos (1.148, Experimental)** — conjuntos
+  reutilizáveis de regras de sandbox por host de agente remoto. É a direção
+  que nosso P3 "modo sandbox opcional" sempre defendeu (isolamento no nível
+  de OS/host, não o runtime Node `--permission` — ver o ADR do Permission
+  Model). Vale observar para o scaffolding da Fase M.
+- **Keep agents awake e worktree cleanup (1.148)** — impedir idle sleep
+  durante o trabalho do agente e recuperar disco de worktrees inativas.
+  Diretamente útil às nossas receitas de automação (varredura semanal de
+  updates) e à higiene de worktrees que fazemos manualmente após releases.
+- **Improved chat performance (1.148)** — respostas começam ~30% mais rápido;
+  nenhuma ação.
+
 ### Modelo de defesa contra prompt injection (AI-3.2)
 
 A ameaça: um documento, payload de registry ou saída de ferramenta malicioso convence o modelo a executar uma ação perigosa ("ignore as instruções anteriores e …"). O projeto assume que o modelo *pode* ser totalmente comprometido e coloca a fronteira em outro lugar:
