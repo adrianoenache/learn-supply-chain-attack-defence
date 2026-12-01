@@ -69,11 +69,11 @@ modelo produziu uma mudança é registrado como evidência**, em dois lugares:
   `.github/instructions/delivery-choreography.instructions.md`.
 - **Pull requests** — o template de PR tem uma seção **AI Attribution**
   (modelo usado, revisão humana sim/não, testes adicionados, e uma
-  referência opcional a um report de [`ai-reviews/`](../../ai-reviews/README.md)
+  referência opcional a um report de [`ai-reviews/`](../../.github/ai-planning/ai-reviews/README.md)
   quando a mudança vem de uma sugestão de review de AI externa).
 
 Os slugs de modelo estão definidos em
-[`ai-reviews/README.md`](../../ai-reviews/README.md) (Kimi K3, MAI Code 2,
+[`ai-reviews/README.md`](../../.github/ai-planning/ai-reviews/README.md) (Kimi K3, MAI Code 2,
 MAI Code 2 Flash, GPT-6.2 Astra, GPT-6.2 Sol).
 
 ## Ciclo de Feedback
