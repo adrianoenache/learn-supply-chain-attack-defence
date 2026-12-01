@@ -42,8 +42,10 @@ Decisão do mantenedor (2026-12-01).
   format-proving (`2026-12-01-kimi-k3.md`) com vereditos já registrados.
   Modelos Fusion listados: Kimi K3, MAI Code 2, MAI Code 2 Flash,
   GPT-6.2 Astra, GPT-6.2 Sol.
-- [ ] **AI-5.2 (P2)** Atribuição por AI — trailer `AI-Model: <modelo>` em
-  commits + seção no PR template. Vale para toda tarefa, não só reviews.
+- [x] **AI-5.2 (P2)** Atribuição por AI — **entregue 2026-12-01**: seção
+  **AI Attribution** no PR template + trailer `AI-Model: <modelo>` em
+  commits (convenção em delivery-choreography.instructions.md) + seção nos
+  ai-guidelines EN/PT com os slugs definidos em `ai-reviews/README.md`.
 - [ ] **AI-5.3 (P2)** Validação `.github/ai/` — testar se o VS Code 1.148
   descobre `agents/`, `skills/`, `instructions/`, `hooks/` sob sub-pasta
   antes de qualquer migração. Se não resolver, ficam em `.github/` direto.
