@@ -29,6 +29,64 @@ Aguardando o projeto de teste **Astro 7.4** (em preparação pelo mantenedor).
   distribuição (sinal 1.145: `enabledPlugins` gerenciado impede
   desinstalação).
 
+## Fase AI-5 — Reviews multi-AI + atribuição (alvo v1.2.x)
+
+Origem: preparação para Copilot Fusion (2026-12-14) + o "critic on a
+different model family" do Cowork, formalizado com evidência persistida.
+Decisão do mantenedor (2026-12-01).
+
+- [ ] **AI-5.1 (P1)** `ai-reviews/` versionado + template rígido de review —
+  cada AI externa (Kimi K3, MAI Code 2, GPT-6.2 Astra/Sol, …) avalia o
+  projeto **sem alterar nada**, salvando um report individual por arquivo
+  (modelo rígido, espelho do PROJECT_STATUS_REPORT). A infra oficial lê e
+  avalia as sugestões **criteriosamente** antes de incorporar.
+  - **Faz:** pasta `ai-reviews/` + `TEMPLATE.md` rígido + README de como a
+    infra oficial consome os reports.
+  - **Prova:** um report de exemplo válido contra o template; leitura da
+    infra registra veredito por sugestão (aceita/rejeitada com justificativa).
+  - **Não quebra:** nenhum arquivo existente; reports nunca editam o projeto.
+- [ ] **AI-5.2 (P2)** Atribuição por AI — trailer `AI-Model: <modelo>` em
+  commits + seção no PR template. Vale para toda tarefa, não só reviews.
+- [ ] **AI-5.3 (P2)** Validação `.github/ai/` — testar se o VS Code 1.148
+  descobre `agents/`, `skills/`, `instructions/`, `hooks/` sob sub-pasta
+  antes de qualquer migração. Se não resolver, ficam em `.github/` direto.
+
+## Organização de arquivos (alvo v1.2.x)
+
+- [ ] **P2 — `.github/ai-planning/`** — mover `PLAN.md`, `plan-history.md`
+  (de `.github/`) + `TODO.md`, `DECISIONS.md`, `PROJECT_STATUS_REPORT.md`
+  (da raiz) para `.github/ai-planning/`. Atualizar todas as referências
+  (skills, instructions, docs EN/PT) + `defence:check-md-links`.
+- [ ] **P2 — package.json → `.sca-defence.config.json`** — mover as 10
+  chaves custom (pkgAgeCheck, updateCheck, defences, licensesCheck, …) para
+  o novo arquivo; `tools/lib/config.js` lê do novo arquivo com fallback para
+  package.json (retrocompatibilidade). Reduz package.json ~113 linhas.
+  Nome com prefixo do projeto para não colidir em outros projetos.
+- [ ] **P2 — Revisão VS Code 1.147 + 1.148 (conjunta)** — seção nos
+  ai-guidelines EN/PT: Send Later/Drafts, browser integration, model
+  routers, keep-awake, worktree cleanup remoto, sandbox profiles (ligação
+  com o P3 sandbox OS-level), Dev Containers. Zero breaking changes.
+
+## Node.js LTS 26.x (piso) — data explícita
+
+- [ ] **P2 — Subir o piso de engines para Node 26.x** — **executável a
+  partir de 2027-10** (quando Node 24.x entra em Maintenance LTS), não
+  atrelado a uma versão de release. O CI já valida 26.x continuamente
+  (dual-line); até lá, adotantes em 24.x (LTS até abr/2028) não são cortados.
+  - **Faz:** `engines.node` → `>=26.x` + `.nvmrc` + docs; avaliar npm bundled.
+  - **Prova:** CI dual-line verde; `defence:check-engines` no novo piso.
+  - **Não quebra:** nada antes de 2027-10; o piso 24.x permanece.
+
+## Referências conceituais (abstração, sem novas dependências)
+
+- [ ] **P2 — OpenSpec: ciclo de vida da spec** — abstrair o workflow
+  propose→apply→verify→archive para o nosso spec de 3 campos (hoje a spec
+  para no "escrever"; o ciclo fecha o loop). Documentar, não instalar.
+- [ ] **P3 — CAISI AI Agent Containment + STE100 em references.md** —
+  containment de agentes (valida nossa fronteira APPA/hooks) e escrita
+  técnica controlada (menos ambiguidade em instructions). Referência EN/PT;
+  convenção de escrita controlada nas instructions como follow-up.
+
 ## Fase Q — Code Quality sem ferramenta de terceiro (alvo v1.2.x)
 
 Origem: revisão da proposta M365 Copilot (2026-11-22) + warnings do plugin

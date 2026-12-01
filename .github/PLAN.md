@@ -22,6 +22,19 @@ deferidos com justificativa (ver TODO.md).
 não é bloqueio (o que existe funciona, é verificado e se auto-corrige).
 Decisão do mantenedor (2026-11-12): ampla divulgação **após a v1.2.0**.
 
+**2026-12-01 — revisão de curso (5 pontos do mantenedor):** VS Code 1.148
+(zero breaking; sandbox profiles conversa com o P3 sandbox OS), engines —
+piso sobe para Node 26.x **em 2027-10** (Maintenance LTS do 24.x), não por
+release. Novos itens: **Fase AI-5** (reviews multi-AI em `ai-reviews/` +
+template rígido + atribuição `AI-Model:` — prepara Copilot Fusion),
+organização (`.github/ai-planning/` para PLAN/TODO/DECISIONS/STATUS_REPORT;
+`.github/ai/` pendente de validação do VS Code 1.148), package.json →
+`.sca-defence.config.json` (10 chaves custom). Referências abstraídas:
+OpenSpec (ciclo de vida da spec), CAISI (containment de agentes — valida a
+fronteira APPA/hooks), STE100 (escrita controlada nas instructions).
+Scripts `defence:*` mantidos no package.json (revisitar no futuro).
+ADR 2026-12-01.
+
 **2026-11-22 — revisão da proposta M365 Copilot ("Secure AI Supply Chain
 Framework"):** a LLM propôs 14 épicos sem conhecer o repositório. Mapeamento
 completo (já implementado / parcial / redundante / conflito) e decisões no
