@@ -185,6 +185,16 @@ Da proposta M365 + análise — os itens de valor real novo, não redundantes:
   custo black-box para coding agents (Microsoft). Complementa nossa seção
   "Eficiência de créditos". Referência EN/PT; não é dependência do repo.
 
+## Para o próximo release (dev → main)
+
+- [ ] **Scorecard: primeiro run publicado no main** — o `scorecard-action`
+  (v2.6.0) só suporta a branch default (main); rodar no dev dá o erro
+  "Only the default branch main is supported". O badge do OpenSSF só resolve
+  após um run publicado **no main** — portanto é um check **release-gated**:
+  dispara automaticamente no próximo merge dev → main (ou via dispatch no
+  main). O trigger voltou a ser `branches: [main]` com a razão documentada.
+  ADR 2026-12-01.
+
 ## Backlog P3
 
 - [ ] **Changelog assistido** — gerador de *draft* a partir de conventional

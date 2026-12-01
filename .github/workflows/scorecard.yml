@@ -16,9 +16,11 @@ name: OpenSSF Scorecard
 
 on:
   push:
-    # dev included so the badge reflects the working branch between releases,
-    # not only main (the first run must publish before the badge resolves).
-    branches: [main, dev]
+    # scorecard-action only supports the repository's default branch (main);
+    # running on dev errors with 'Only the default branch main is supported'.
+    # The badge therefore resolves only after a run publishes on main — tied
+    # to the release flow (dev -> main), so it is a release-gated check.
+    branches: [main]
   branch_protection_rule:
   schedule:
     # Weekly, Wednesday 09:00 America/Sao_Paulo (12:00 UTC).
