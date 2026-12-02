@@ -85,7 +85,7 @@ Todo arquivo de produção tem um `<nome>.test.js` colocado ao lado; as suítes 
 
 | Componente | Responsabilidade |
 | --- | --- |
-| `package.json` | Declara dependências, scripts, engines e blocos de configuração (`pkgAgeCheck`, `updateCheck`, `updateEngines`, `licensesCheck`, `typosquattingCheck`, `defences`). |
+| `package.json` | Declara apenas dependências, scripts e engines. Os blocos de configuração de defesa vivem em `.sca-defence.config.json` (movidos em 2026-12-02, P2). |
 | `.npmrc` | Impõe `save-exact`, `ignore-scripts`, `min-release-age=7`, `audit-level=high`, etc. — chaves validadas pelo `check-npmrc`. |
 | `.husky/pre-commit` | Dispara varredura de segredos, integridade de hook, superfície npmrc, lint, URLs externas, atualização de manifesto e badge, auditoria de assinaturas, auditoria de vulnerabilidades, checagem transitiva de idade e checagem de licenças antes de cada commit. |
 | `.husky/post-merge` | Avisa quando `node_modules` fica fora de sincronia após `git pull` ou `git merge`. |
@@ -115,7 +115,7 @@ Todo arquivo de produção tem um `<nome>.test.js` colocado ao lado; as suítes 
 | `tools/run-audit-with-retry.js` | Wrapper de `npm audit` com retry de falhas transitórias. |
 | `tools/install-defences.js` | Copia as defesas para outro projeto Node.js e escreve o `.defence-manifest.json`; um teste de completude garante que todo arquivo de `tools/` seja adotado ou explicitamente excluído. |
 | `tools/verify-defences.js` | Verifica os arquivos copiados contra o `.defence-manifest.json`. |
-| `tools/lib/config.js` | Carregador centralizado de configuração (package.json + overrides opcionais). |
+| `tools/lib/config.js` | Carregador centralizado de configuração (defaults <- fallback legado do package.json <- `.sca-defence.config.json` primário <- `.defence.config.json` override). |
 | `tools/lib/concurrency.js` | Executor compartilhado de concorrência limitada usado pelas ferramentas paralelas de registry. |
 | `tools/lib/registry-cache.js` | Cache em disco de respostas do registry, compartilhado pelas ferramentas que consultam o npm. |
 | `tools/lib/retry-fetch.js` | Camada compartilhada de fetch com suporte a gzip, limites de tamanho e retry/backoff. |

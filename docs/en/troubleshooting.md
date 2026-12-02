@@ -146,7 +146,7 @@ npm run defence:update
 
 ### Cause
 
-A dependency uses a license that is not in the allow-list configured in `package.json` (`pkgAgeCheck` / `licensesCheck`).
+A dependency uses a license that is not in the allow-list configured in `.sca-defence.config.json` (`licensesCheck`) or the legacy `package.json` fallback.
 
 ### Fix
 
