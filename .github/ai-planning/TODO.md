@@ -90,10 +90,14 @@ Decisão do mantenedor (2026-12-01).
 
 ## Referências conceituais (abstração, sem novas dependências)
 
-- [ ] **P2 — OpenSpec: ciclo de vida da spec** — abstrair o workflow
-  propose→apply→verify→archive para o nosso spec de 3 campos (hoje a spec
-  para no "escrever"; o ciclo fecha o loop). Documentar, não instalar.
-- [ ] **P3 — CAISI AI Agent Containment + STE100 em references.md** —
+- [ ] **P2 — OpenSpec: ciclo de vida da spec** — referência adicionada em
+  `references.md` (EN/PT, 2026-12-02). **Resta:** estender a convenção do
+  spec de 3 campos com o fechamento do loop — verify (a implementação bate
+  com a spec) e archive (spec concluída é arquivada). Documentar, não
+  instalar.
+- [x] **P3 — CAISI AI Agent Containment + STE100 em references.md** —
+  **concluído 2026-12-02** (EN/PT, com notas de abstração: containment valida
+  a fronteira APPA/hooks; STE100 inspira a convenção de escrita controlada).
   containment de agentes (valida nossa fronteira APPA/hooks) e escrita
   técnica controlada (menos ambiguidade em instructions). Referência EN/PT;
   convenção de escrita controlada nas instructions como follow-up.
@@ -188,9 +192,9 @@ Da proposta M365 + análise — os itens de valor real novo, não redundantes:
   (PR #82): seção nos ai-guidelines EN/PT (releases de produtividade de
   sessão, zero breaking; sandbox profiles ligados ao P3 sandbox OS; model
   routers ligados à convenção AI-Model:).
-- [ ] **P3 — TokenEconomizer em references.md** — plugin de controle de
-  custo black-box para coding agents (Microsoft). Complementa nossa seção
-  "Eficiência de créditos". Referência EN/PT; não é dependência do repo.
+- [x] **P3 — TokenEconomizer em references.md** — **concluído
+  2026-12-02** (EN/PT): controle de custo black-box para coding agents,
+  complementa a "eficiência de créditos". Ferramenta de IDE, não dependência.
 
 ## Para o próximo release (dev → main)
 
