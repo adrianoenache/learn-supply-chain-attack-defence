@@ -63,11 +63,15 @@ Decisão do mantenedor (2026-12-01).
   referências atualizadas (skills, agents, instructions, hooks de runtime,
   docs EN/PT, árvores do architecture). Lição registrada: cache de md-links
   mascarou links quebrados que o CI pega a frio.
-- [ ] **P2 — package.json → `.sca-defence.config.json`** — mover as 10
-  chaves custom (pkgAgeCheck, updateCheck, defences, licensesCheck, …) para
-  o novo arquivo; `tools/lib/config.js` lê do novo arquivo com fallback para
-  package.json (retrocompatibilidade). Reduz package.json ~113 linhas.
-  Nome com prefixo do projeto para não colidir em outros projetos.
+- [x] **P2 — package.json → `.sca-defence.config.json`** — **concluído
+  2026-12-02**: as 10 chaves custom movidas; package.json 201 → 91 linhas
+  (só name/scripts/engines/deps). `config.js` lê defaults ← package.json
+  (fallback legado) ← `.sca-defence.config.json` (primário) ←
+  `.defence.config.json` (override reservado). O instalador lê a fonte do
+  novo arquivo (com fallback) e o copia para o adotante (FILES_TO_COPY +
+  manifest). Docs EN/PT (architecture, troubleshooting) atualizadas.
+  Descoberta: `.defence.config.json` nunca existiu como arquivo — era um
+  path reservado para override opcional.
 - [x] **P2 — Revisão VS Code 1.147 + 1.148 (conjunta)** — **concluída
   2026-12-01**: seção nos ai-guidelines EN/PT. Releases de produtividade de
   sessão, zero breaking changes; sandbox profiles (1.148) ligados ao P3

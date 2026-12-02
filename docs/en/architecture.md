@@ -85,7 +85,7 @@ Every production file ships with a colocated `<name>.test.js`; the suites in
 
 | Component | Responsibility |
 | --- | --- |
-| `package.json` | Declares dependencies, scripts, engines, and configuration blocks (`pkgAgeCheck`, `updateCheck`, `updateEngines`, `licensesCheck`, `typosquattingCheck`, `defences`). |
+| `package.json` | Declares dependencies, scripts, and engines only. Defence configuration blocks live in `.sca-defence.config.json` (moved out 2026-12-02, P2). |
 | `.npmrc` | Enforces `save-exact`, `ignore-scripts`, `min-release-age=7`, `audit-level=high`, etc. — keys validated by `check-npmrc`. |
 | `.husky/pre-commit` | Triggers secrets scan, hook integrity, npmrc surface check, lint, external URLs, manifest refresh, badge refresh, signature audit, vulnerability audit, transitive age check, and license check before each commit. |
 | `.husky/post-merge` | Warns when `node_modules` is out of sync after `git pull` or `git merge`. |
@@ -115,7 +115,7 @@ Every production file ships with a colocated `<name>.test.js`; the suites in
 | `tools/run-audit-with-retry.js` | `npm audit` wrapper with transient-failure retry. |
 | `tools/install-defences.js` | Copies defences into another Node.js project and writes `.defence-manifest.json`; a completeness test guarantees every `tools/` file is adopted or explicitly excluded. |
 | `tools/verify-defences.js` | Verifies copied files against `.defence-manifest.json`. |
-| `tools/lib/config.js` | Centralized configuration loader (package.json + optional overrides). |
+| `tools/lib/config.js` | Centralized configuration loader (defaults <- package.json legacy fallback <- `.sca-defence.config.json` primary <- `.defence.config.json` override). |
 | `tools/lib/concurrency.js` | Shared bounded-concurrency runner used by registry-parallel tools. |
 | `tools/lib/registry-cache.js` | Disk-backed registry response cache shared by tools that query npm. |
 | `tools/lib/retry-fetch.js` | Shared fetch layer with gzip support, response-size limits, and retry/backoff. |

@@ -1,10 +1,14 @@
 {
   "version": 1,
-  "installedAt": "2026-12-02T20:42:00.006Z",
+  "installedAt": "2026-12-02T20:58:47.798Z",
   "files": [
     {
       "path": ".npmrc",
       "hash": "e8c212a6367340bf8859e0ca079103baa8a0866b579bdac94741b1a16196bce1"
+    },
+    {
+      "path": ".sca-defence.config.json",
+      "hash": "b67267d77838e07ab26d3f634c6901cf754ed27bf0cf9c5c53d5e899128e2afb"
     },
     {
       "path": ".husky/pre-commit",
@@ -164,7 +168,7 @@
     },
     {
       "path": "tools/install-defences.js",
-      "hash": "33705cead0a965f622339b25a465ea802b00d09d2cdb665a8ad1221015dbd925"
+      "hash": "02881c7125f70fbade7ceb37931974a5d02b2b20ff8894e9f93b40861e3b7c8a"
     },
     {
       "path": "tools/monitor-install.js",
@@ -232,7 +236,7 @@
     },
     {
       "path": "tools/lib/config.js",
-      "hash": "e6726168aa829c3228dde6c486d00fe998b83101b1ea307d7aac17d226d00fa8"
+      "hash": "249c9c456d1d9294110ea56fb2f56bb7a191f4ecfc1e90e20c1274ce47af9c4a"
     },
     {
       "path": "tools/lib/config.test.js",

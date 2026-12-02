@@ -22,6 +22,13 @@ const path = require('node:path')
 const REPO_ROOT = path.resolve(__dirname, '../..')
 const PKG_PATH = path.resolve(REPO_ROOT, 'package.json')
 const OVERRIDE_PATH = path.resolve(REPO_ROOT, '.defence.config.json')
+const PRIMARY_CONFIG_PATH = path.resolve(REPO_ROOT, '.sca-defence.config.json')
+// The primary home for the project's defence configuration. Moved out of
+// package.json (2026-12-02, P2) so the toolset's config does not pollute or
+// collide with an adopter's package.json — it is project-prefixed
+// (`.sca-defence`) so installing into another project never conflicts.
+// Precedence: defaults <- package.json (legacy fallback) <-
+// .sca-defence.config.json (primary) <- .defence.config.json (override).
 
 // Default license lists, kept here so package.json can omit them and still
 // produce deterministic behaviour. Values in package.json take precedence.
@@ -87,17 +94,20 @@ const DEFAULT_SCORING_RULES = {
 let fsImpl = fs
 let pkgPathImpl = PKG_PATH
 let overridePathImpl = OVERRIDE_PATH
+let primaryConfigPathImpl = PRIMARY_CONFIG_PATH
 
 function setImpls(impls) {
   if (impls.fs) fsImpl = impls.fs
   if (impls.pkgPath) pkgPathImpl = impls.pkgPath
   if (impls.overridePath) overridePathImpl = impls.overridePath
+  if (impls.primaryConfigPath) primaryConfigPathImpl = impls.primaryConfigPath
 }
 
 function resetImpls() {
   fsImpl = fs
   pkgPathImpl = PKG_PATH
   overridePathImpl = OVERRIDE_PATH
+  primaryConfigPathImpl = PRIMARY_CONFIG_PATH
 }
 
 function readJsonSafe(filePath) {
@@ -319,8 +329,11 @@ function parseNpmrcSettings(pkgRoot) {
 function loadConfig() {
   const pkg = readJsonSafe(pkgPathImpl) ?? {}
   const defaults = buildDefaults(pkg)
+  // Primary config (moved out of package.json) overrides the package.json
+  // values; the reserved .defence.config.json remains the final override.
+  const primary = readJsonSafe(primaryConfigPathImpl) ?? {}
   const override = readJsonSafe(overridePathImpl) ?? {}
-  return deepMerge(defaults, override)
+  return deepMerge(deepMerge(defaults, primary), override)
 }
 
 module.exports = {
