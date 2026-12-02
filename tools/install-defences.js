@@ -40,6 +40,7 @@ const SOURCE_DIR = path.resolve(__dirname, '..')
 
 const FILES_TO_COPY = [
   '.npmrc',
+  '.sca-defence.config.json',
   '.husky/pre-commit',
   '.husky/post-merge',
   'biome.json',
@@ -430,14 +431,18 @@ function updatePackageJson(pkgPath, content, dryRun) {
   }
 
   // Merge the defence configuration blocks the adopted tools expect, keeping
-  // any block the adopter already defined.
-  const sourcePkg = JSON.parse(
-    fs.readFileSync(path.join(SOURCE_DIR, 'package.json'), 'utf8'),
-  )
+  // any block the adopter already defined. Since 2026-12-02 the canonical
+  // home of these blocks is `.sca-defence.config.json` (moved out of
+  // package.json); we read the source's file and fall back to its
+  // package.json for backward compatibility with older layouts.
+  const scaConfigPath = path.join(SOURCE_DIR, '.sca-defence.config.json')
+  const sourceCfg = fs.existsSync(scaConfigPath)
+    ? JSON.parse(fs.readFileSync(scaConfigPath, 'utf8'))
+    : JSON.parse(fs.readFileSync(path.join(SOURCE_DIR, 'package.json'), 'utf8'))
   const mergedBlocks = []
   for (const block of CONFIG_BLOCKS_TO_MERGE) {
-    if (sourcePkg[block] !== undefined && updated[block] === undefined) {
-      updated[block] = sourcePkg[block]
+    if (sourceCfg[block] !== undefined && updated[block] === undefined) {
+      updated[block] = sourceCfg[block]
       mergedBlocks.push(block)
     }
   }
