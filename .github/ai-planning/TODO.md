@@ -198,6 +198,22 @@ Da proposta M365 + análise — os itens de valor real novo, não redundantes:
   main). O trigger voltou a ser `branches: [main]` com a razão documentada.
   ADR 2026-12-01.
 
+## Avaliações futuras (linguagem/runtime — não iniciar agora)
+
+- [ ] **ESM (CommonJS → ES Modules)** — avaliar migração como decisão
+  **independente** da virada Node 26 (pode ser antes ou depois). ESM é o
+  default do ecossistema e mais analisável estaticamente (ajuda dead-code e
+  complexidade). Custo: 54 arquivos, código de defesa bem testado.
+  ADR 2026-12-02.
+- [ ] **TypeScript** — **não adotado agora** (ADR 2026-12-02): o
+  zero-dependency / sem build step é um pilar do projeto. Revisitar se o
+  projeto virar uma lib distribuída (APIs públicas tipadas passariam a
+  pagar o custo).
+- [ ] **Projeto irmão para Rust/cargo** — a metodologia porta 100% (camadas,
+  gates-que-provam, AI governance/infra); as ferramentas seriam reescritas
+  para crates.io/cargo (cargo audit, cargo deny, Cargo.lock, cargo sbom).
+  Documentado como direção futura, não iniciado.
+
 ## Backlog P3
 
 - [ ] **Changelog assistido** — gerador de *draft* a partir de conventional
