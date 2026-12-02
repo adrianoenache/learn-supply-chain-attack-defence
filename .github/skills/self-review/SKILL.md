@@ -43,6 +43,18 @@ Prevent repeated mistakes and continuously improve the AI customization files.
    - Correction applied.
    - Instruction/agent updated (if any).
 
+   **Log it at the moment the mistake is fixed, not at end of day.** The
+   2026-12-01 incident proved that deferring to session end loses entries —
+   the day had two recurrences that were only logged after the maintainer
+   asked.
+
+   **Recurrence rule (mandatory):** before writing a NEW entry, check whether
+   the same rule was already broken. If yes, this is a recurrence — UPDATE the
+   existing entry (add the date and the recurrence count) instead of a
+   duplicate, and mark it as a graduation candidate to
+   `.github/copilot-instructions.md`. A recurrence is stronger evidence than a
+   first-time mistake.
+
 6. **Review the log periodically.** At the end of each phase or before a release, scan
    `.github/ai-lessons-learned.md` for clusters of similar mistakes and update the top-level
    instructions accordingly.
