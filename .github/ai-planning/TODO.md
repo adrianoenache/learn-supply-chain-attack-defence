@@ -57,10 +57,12 @@ Decisão do mantenedor (2026-12-01).
 
 ## Organização de arquivos (alvo v1.2.x)
 
-- [ ] **P2 — `.github/ai-planning/`** — mover `PLAN.md`, `plan-history.md`
-  (de `.github/`) + `TODO.md`, `DECISIONS.md`, `PROJECT_STATUS_REPORT.md`
-  (da raiz) para `.github/ai-planning/`. Atualizar todas as referências
-  (skills, instructions, docs EN/PT) + `defence:check-md-links`.
+- [x] **P2 — `.github/ai-planning/`** — **concluído 2026-12-01** (PR #83):
+  PLAN.md, plan-history.md, TODO.md, DECISIONS.md, PROJECT_STATUS_REPORT.md
+  e `ai-reviews/` consolidados em `.github/ai-planning/`; todas as
+  referências atualizadas (skills, agents, instructions, hooks de runtime,
+  docs EN/PT, árvores do architecture). Lição registrada: cache de md-links
+  mascarou links quebrados que o CI pega a frio.
 - [ ] **P2 — package.json → `.sca-defence.config.json`** — mover as 10
   chaves custom (pkgAgeCheck, updateCheck, defences, licensesCheck, …) para
   o novo arquivo; `tools/lib/config.js` lê do novo arquivo com fallback para
@@ -174,13 +176,14 @@ Da proposta M365 + análise — os itens de valor real novo, não redundantes:
   checkout, upload-artifact; `permissions: read-all` no topo + mínimo por
   job; `publish_results: true` para o dashboard público). Badge OpenSSF no
   README (badge 302→svg + viewer 200 validados; 119 URLs externas checadas).
-- [ ] **P2 — AI Usage Declaration no PR template** — seção declarando uso de
-  IA / revisão humana / testes adicionados (`.github/pull_request_template.md`).
-  Alinhado ao tema do projeto (transparência sobre código gerado por IA).
-- [ ] **P2 — Revisão VS Code 1.147** — seção curta nos ai-guidelines EN/PT:
-  Send Later, Drafts, browser integration, model routers, assisted
-  permissions customizáveis — todos UX do Agents window, zero impacto na
-  camada de customização.
+- [x] **P2 — AI Usage Declaration no PR template** — **concluído 2026-12-01**
+  (AI-5.2, PR #70): seção **AI Attribution** no PR template (modelo usado,
+  revisão humana, testes, referência opcional a `ai-reviews/`) + trailer
+  `AI-Model:` em commits.
+- [x] **P2 — Revisão VS Code 1.147 + 1.148** — **concluída 2026-12-01**
+  (PR #82): seção nos ai-guidelines EN/PT (releases de produtividade de
+  sessão, zero breaking; sandbox profiles ligados ao P3 sandbox OS; model
+  routers ligados à convenção AI-Model:).
 - [ ] **P3 — TokenEconomizer em references.md** — plugin de controle de
   custo black-box para coding agents (Microsoft). Complementa nossa seção
   "Eficiência de créditos". Referência EN/PT; não é dependência do repo.
