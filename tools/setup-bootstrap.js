@@ -40,6 +40,7 @@ const installMonitorReport = require(
 const LOCK_FILE = path.resolve(process.cwd(), 'package-lock.json')
 const PRE_COMMIT_PATH = path.resolve(process.cwd(), '.husky/pre-commit')
 const PACKAGE_JSON_PATH = path.resolve(process.cwd(), 'package.json')
+const SCA_CONFIG_PATH = path.resolve(process.cwd(), '.sca-defence.config.json')
 
 // Dependency-injection hook for tests so loadConfig can return a controlled value.
 let loadConfigImpl = loadConfig
@@ -97,12 +98,24 @@ function recordPreCommitHash() {
   }
 
   const hash = sha256File(PRE_COMMIT_PATH)
-  const pkg = readPackageJson()
-  pkg.defences = pkg.defences ?? {}
-  pkg.defences.huskyPreCommitHash = hash
-  // Keep legacy top-level field in sync for backwards compatibility.
-  pkg.huskyPreCommitHash = hash
-  writePackageJson(pkg)
+  // Since 2026-12-02 the canonical home of defences.huskyPreCommitHash is
+  // .sca-defence.config.json — the layered config gives it precedence over
+  // package.json, so writing the hash to package.json there would leave a
+  // shadowed, drifting copy behind.
+  if (fs.existsSync(SCA_CONFIG_PATH)) {
+    const cfg = JSON.parse(fs.readFileSync(SCA_CONFIG_PATH, 'utf8'))
+    cfg.defences = cfg.defences ?? {}
+    cfg.defences.huskyPreCommitHash = hash
+    fs.writeFileSync(SCA_CONFIG_PATH, `${JSON.stringify(cfg, null, 2)}\n`)
+  } else {
+    // Legacy fallback for layouts that predate the config file.
+    const pkg = readPackageJson()
+    pkg.defences = pkg.defences ?? {}
+    pkg.defences.huskyPreCommitHash = hash
+    // Keep legacy top-level field in sync for backwards compatibility.
+    pkg.huskyPreCommitHash = hash
+    writePackageJson(pkg)
+  }
   console.log(
     formatItem('pass', `recorded pre-commit hook hash: ${hash}`, {
       color: supportsColor(),
