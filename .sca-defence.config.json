@@ -56,6 +56,9 @@
     "cacheTtlHours": 24,
     "cacheFile": ".md-links-cache.json"
   },
+  "updateBadge": {
+    "required": true
+  },
   "checkExternalUrls": {
     "ignoredDirs": [
       "node_modules",
