@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "installedAt": "2026-12-04T22:52:46.574Z",
+  "installedAt": "2026-12-04T23:07:24.296Z",
   "files": [
     {
       "path": ".npmrc",
@@ -21,6 +21,10 @@
     {
       "path": "biome.json",
       "hash": "7cf693e7876de1c0e963f9599790d36f7f5447d711851f0016e80a80a6c6d248"
+    },
+    {
+      "path": "tools/package.json",
+      "hash": "8005a3491db7d92f36ac66369861589f9c47123d3a7c71e643fc2c06168cd45a"
     },
     {
       "path": "tools/add-package.js",
@@ -168,7 +172,7 @@
     },
     {
       "path": "tools/install-defences.js",
-      "hash": "9250c561b0d81c7fb7e01d7973bd67d388de55f267097327ecf093096980e8bc"
+      "hash": "0408abde4e431b35f5477d0d0f89aaec3fac554b560e16dd5a7e9196eac66c72"
     },
     {
       "path": "tools/monitor-install.js",
@@ -180,7 +184,7 @@
     },
     {
       "path": "tools/install-defences.test.js",
-      "hash": "6bd8f0417a997c5797575ac634427b33205f6ffa76b867688b331332c978ba4a"
+      "hash": "5db4fb84e5ed3dd9793e1a7bf24556b0c435256d24e8f4581ebb7d7bc8d97a42"
     },
     {
       "path": "tools/integration.test.js",

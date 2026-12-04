@@ -4,7 +4,7 @@
 
 ## O que faz
 
-- Copia `.npmrc`, `.sca-defence.config.json`, hooks Husky, configuração do Biome, ferramentas, bibliotecas, testes e benchmarks.
+- Copia `.npmrc`, `.sca-defence.config.json`, hooks Husky, configuração do Biome, ferramentas, bibliotecas, testes e benchmarks — além de um marcador de escopo CommonJS (`tools/package.json`), para que as ferramentas adotadas continuem funcionando quando o `package.json` raiz do adotante usa `"type": "module"` (padrão Astro/Next/Vite).
 - Adiciona scripts npm prefixados com `defence:` ao `package.json` do projeto alvo (aborta diante de nomes de script conflitantes — renomeie o script do alvo para `<nome>:legacy` e rode novamente).
 - Adiciona `husky` e `@biomejs/biome` em `devDependencies`, acompanhando os pins **atuais** deste projeto no momento da instalação.
 - Migra os blocos de configuração de defesa (`pkgAgeCheck`, `updateCheck`, `licensesCheck`, …) já definidos pelo adotante no `package.json` para o `.sca-defence.config.json` copiado — os blocos do adotante sempre prevalecem.

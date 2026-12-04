@@ -4,7 +4,7 @@
 
 ## What it does
 
-- Copies `.npmrc`, `.sca-defence.config.json`, Husky hooks, Biome config, tools, libraries, tests, and benchmarks.
+- Copies `.npmrc`, `.sca-defence.config.json`, Husky hooks, Biome config, tools, libraries, tests, and benchmarks — plus a `tools/package.json` CommonJS scope marker, so the adopted tools keep working when the adopter's root package.json sets `"type": "module"` (Astro/Next/Vite default).
 - Adds defense-prefixed npm scripts to the target `package.json` (aborts on conflicting script names — rename the target's script to `<name>:legacy` and re-run).
 - Adds `husky` and `@biomejs/biome` to devDependencies, tracking this project's **current** pins at install time.
 - Migrates defence configuration blocks (`pkgAgeCheck`, `updateCheck`, `licensesCheck`, …) the adopter already defined in `package.json` into the copied `.sca-defence.config.json` — the adopter's own blocks always win.
