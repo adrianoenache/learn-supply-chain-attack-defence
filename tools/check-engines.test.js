@@ -18,9 +18,13 @@ let exitCode = null
 // Read project engine requirements from package.json so tests stay in sync
 // with the real configuration. Hardcoded fixtures below (e.g. '>=99.0.0')
 // are intentionally fixed boundary values used to exercise failure paths.
+// The operator is stripped with the full supported set — adopters may pin
+// engines exactly ("=24.23.0", ADR 2026-12-04), and stripping only ">="
+// broke the adopted suite in such projects (Fase M.2 dogfooding).
+const rangeVersion = (range) => range.replace(/^(>=|<=|>|<|=|~|\^)\s*/, '')
 const sampleNodeRange = projectEngines.node
 const sampleNpmRange = projectEngines.npm
-const sampleNpmVersion = projectEngines.npm.replace(/^>=/, '')
+const sampleNpmVersion = rangeVersion(projectEngines.npm)
 
 function readScriptExports() {
   delete require.cache[require.resolve(SCRIPT_PATH)]
@@ -62,8 +66,8 @@ describe('check-engines', () => {
 
   test('satisfies helper supports >=, >, =, <=, <, ~ and ^', () => {
     const { satisfies } = readScriptExports()
-    const nodeTarget = sampleNodeRange.replace(/^>=/, '')
-    const npmTarget = sampleNpmRange.replace(/^>=/, '')
+    const nodeTarget = rangeVersion(sampleNodeRange)
+    const npmTarget = rangeVersion(sampleNpmRange)
 
     // Neighbor versions are derived from the live engine pins instead of
     // hardcoded: fixtures tied to a specific pin silently break on every
