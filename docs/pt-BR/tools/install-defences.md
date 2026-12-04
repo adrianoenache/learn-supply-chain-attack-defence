@@ -4,11 +4,11 @@
 
 ## O que faz
 
-- Copia `.npmrc`, hooks Husky, configuração do Biome, ferramentas, bibliotecas, testes e benchmarks.
+- Copia `.npmrc`, `.sca-defence.config.json`, hooks Husky, configuração do Biome, ferramentas, bibliotecas, testes e benchmarks.
 - Adiciona scripts npm prefixados com `defence:` ao `package.json` do projeto alvo (aborta diante de nomes de script conflitantes — renomeie o script do alvo para `<nome>:legacy` e rode novamente).
 - Adiciona `husky` e `@biomejs/biome` em `devDependencies`, acompanhando os pins **atuais** deste projeto no momento da instalação.
-- Mescla os blocos de configuração de defesa (`pkgAgeCheck`, `updateCheck`, `licensesCheck`, …) no `package.json` alvo quando ausentes — blocos já definidos pelo adotante sempre prevalecem.
-- Grava `defences.huskyPreCommitHash` para o hook presente após a cópia, para que o gate `check-hooks` adotado passe desde o primeiro dia.
+- Migra os blocos de configuração de defesa (`pkgAgeCheck`, `updateCheck`, `licensesCheck`, …) já definidos pelo adotante no `package.json` para o `.sca-defence.config.json` copiado — os blocos do adotante sempre prevalecem.
+- Registra `defences.huskyPreCommitHash` no `.sca-defence.config.json` adotado para o hook presente após a cópia, para que o gate `check-hooks` adotado passe desde o primeiro dia.
 - Mescla as entradas de estado/cache de defesa no `.gitignore` do alvo (criado quando ausente), para que o estado das ferramentas nunca seja commitado.
 - Grava `.defence-manifest.json` com hashes SHA-256 de cada arquivo copiado.
 - Recusa sobrescrever arquivos existentes a menos que `--force` seja passado.

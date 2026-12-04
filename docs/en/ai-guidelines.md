@@ -55,7 +55,7 @@ Every AI-generated suggestion must be reviewed by a human before it is committed
 - New test cases and coverage impact.
 
 If `.husky/pre-commit` is modified, the agent must also update
-`defences.huskyPreCommitHash` in `package.json` and run
+`defences.huskyPreCommitHash` in `.sca-defence.config.json` and run
 `npm run defence:verify-defences:fix` before the human review.
 
 ## AI Attribution (Copilot Fusion)
