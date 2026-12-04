@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "installedAt": "2026-12-05T00:04:19.792Z",
+  "installedAt": "2026-12-05T00:04:29.477Z",
   "files": [
     {
       "path": ".npmrc",
@@ -72,11 +72,11 @@
     },
     {
       "path": "tools/check-licenses.js",
-      "hash": "9342971ed21af6b3a2aa5252b14ca23a42cf4fad8a8d39af2f1f1e0ffd341496"
+      "hash": "e13e67e37a5fbd50fcff450a93274471e8986a51d362a9e93358f74f33425ad7"
     },
     {
       "path": "tools/check-licenses.test.js",
-      "hash": "bd58a80019683ca74617301d0b363c2194e68d89fb05f79c8400586db751f4e4"
+      "hash": "e8aaccc1ff236543e91c79857ef6cf9acc97fe6b8cf87305f8dadff9903b4a74"
     },
     {
       "path": "tools/check-lockfile-integrity.js",
