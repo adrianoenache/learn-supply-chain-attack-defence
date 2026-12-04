@@ -304,6 +304,28 @@ describe('install-defences', () => {
     }
   })
 
+  test('adopted tools stay CommonJS under a target with "type": "module"', () => {
+    // Regression for the Fase M.2 dogfooding crash (2026-12-04): without the
+    // tools/package.json scope marker, an adopter root with "type": "module"
+    // (Astro/Next/Vite default) makes Node parse the copied .js tools as ESM
+    // and they die on the first require()/module reference.
+    const target = makeTempTarget({ type: 'module' })
+    try {
+      assert.equal(main([target]), 0)
+      const res = spawnSync(
+        process.execPath,
+        [
+          '-e',
+          `require(${JSON.stringify(path.join(target, 'tools', 'lib', 'semver.js'))})`,
+        ],
+        { encoding: 'utf8' },
+      )
+      assert.equal(res.status, 0, res.stderr)
+    } finally {
+      cleanup(target)
+    }
+  })
+
   test('install aborts when target files exist and force is not set', () => {
     const target = makeTempTarget()
     fs.writeFileSync(path.join(target, '.npmrc'), 'existing=true\n')

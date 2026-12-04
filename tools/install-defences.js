@@ -44,6 +44,13 @@ const FILES_TO_COPY = [
   '.husky/pre-commit',
   '.husky/post-merge',
   'biome.json',
+  // Scope marker: the tools are deliberately CommonJS, and the nearest
+  // package.json wins — this shields them from an adopter root package.json
+  // with "type": "module" (Astro/Next/Vite defaults), under which plain .js
+  // files are parsed as ESM and every `require` crashes (Fase M.2 dogfooding,
+  // 2026-12-04: the adopted suite died at the first require() in an Astro
+  // 7.4 project).
+  'tools/package.json',
   'tools/add-package.js',
   'tools/add-package.test.js',
   'tools/analyze-lifecycle-scripts.js',
