@@ -229,7 +229,7 @@ npm run defence:bootstrap
 
 ### Cause
 
-`.husky/pre-commit` was modified and no longer matches the hash stored in `package.json` under `defences.huskyPreCommitHash`.
+`.husky/pre-commit` was modified and no longer matches the hash stored under `defences.huskyPreCommitHash` (canonical home: `.sca-defence.config.json`).
 
 ### Fix
 
@@ -240,7 +240,7 @@ npm run defence:bootstrap
 git diff HEAD -- .husky/pre-commit
 ```
 
-3. If the change was intentional, follow the `pre-commit-hash-sync` procedure: recompute the SHA-256 of the hook, update `defences.huskyPreCommitHash` in `package.json`, run `npm run defence:verify-defences:fix` to refresh the manifest, and commit all three files together. `defence:check-hooks` only *verifies* — it never updates the hash.
+3. If the change was intentional, follow the `pre-commit-hash-sync` procedure: recompute the SHA-256 of the hook, update `defences.huskyPreCommitHash` in `.sca-defence.config.json`, run `npm run defence:verify-defences:fix` to refresh the manifest, and commit all three files together. `defence:check-hooks` only *verifies* — it never updates the hash.
 4. If the change was accidental, restore the original file:
 
 ```bash

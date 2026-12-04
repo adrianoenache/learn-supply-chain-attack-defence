@@ -238,9 +238,13 @@ function resolveDevDependencies() {
   }
 }
 
-// Configuration blocks merged into the target package.json when absent. The
-// adopter's existing blocks always win — policy is theirs to tune. Without
-// this merge, adopted tools fall back to defaults that differ from the
+// Configuration blocks the adopted tools expect. Their canonical home since
+// 2026-12-02 is `.sca-defence.config.json` (copied wholesale by
+// FILES_TO_COPY); blocks the adopter already defined in package.json are
+// migrated into that file — the adopter's own blocks always win, policy is
+// theirs to tune. Merging blocks into package.json only remains as a
+// fallback for source layouts that predate the config file. Without this
+// migration, adopted tools fall back to defaults that differ from the
 // documented behavior (found in Fase M.1: check-md-links used the wrong
 // cache anchoring, making its own suite fail in the target project).
 const CONFIG_BLOCKS_TO_MERGE = [
@@ -404,7 +408,10 @@ function writeManifest(targetDir, dryRun) {
   return manifest
 }
 
-function updatePackageJson(pkgPath, content, dryRun) {
+// Merges the defence scripts and devDependency pins into the target
+// package.json content. The caller writes the file after updateTargetConfig()
+// had its say — the legacy fallback path also mutates this object.
+function buildUpdatedPackageJson(content) {
   const originalScripts = content.scripts || {}
   const conflicts = Object.keys(SCRIPTS_TO_ADD).filter(
     (key) =>
@@ -418,23 +425,59 @@ function updatePackageJson(pkgPath, content, dryRun) {
     )
   }
 
-  const newScripts = { ...originalScripts, ...SCRIPTS_TO_ADD }
-  const newDevDeps = {
-    ...(content.devDependencies || {}),
-    ...resolveDevDependencies(),
-  }
-
-  const updated = {
+  return {
     ...content,
-    scripts: newScripts,
-    devDependencies: newDevDeps,
+    scripts: { ...originalScripts, ...SCRIPTS_TO_ADD },
+    devDependencies: {
+      ...(content.devDependencies || {}),
+      ...resolveDevDependencies(),
+    },
+  }
+}
+
+// Finalizes the target's defence configuration after the copy phase.
+//
+// Canonical path (`.sca-defence.config.json` present — it is in
+// FILES_TO_COPY): blocks the adopter already defined in package.json are
+// migrated into the copied config file, and the hash of the pre-commit hook
+// now present in the target is recorded there. The integrity gate
+// (check-hooks) resolves `defences.huskyPreCommitHash` through the layered
+// config, where `.sca-defence.config.json` outranks package.json — writing
+// the hash to package.json (the pre-2026-12-02 behavior) would leave a
+// shadowed, drifting copy behind (found in Fase M.2 recon).
+//
+// Legacy fallback (source layout without the config file): the source's
+// blocks the adopter lacks and the hook hash go into package.json instead.
+function updateTargetConfig(targetDir, updated, dryRun) {
+  const targetConfigPath = path.join(targetDir, '.sca-defence.config.json')
+  const hookPath = path.join(targetDir, '.husky', 'pre-commit')
+  const hookHash = fs.existsSync(hookPath) ? sha256File(hookPath) : null
+
+  if (fs.existsSync(targetConfigPath)) {
+    const cfg = JSON.parse(fs.readFileSync(targetConfigPath, 'utf8'))
+    const migratedBlocks = []
+    for (const block of CONFIG_BLOCKS_TO_MERGE) {
+      if (updated[block] !== undefined) {
+        cfg[block] = updated[block]
+        migratedBlocks.push(block)
+      }
+    }
+    if (hookHash) {
+      cfg.defences = { ...(cfg.defences ?? {}), huskyPreCommitHash: hookHash }
+    }
+    if (dryRun) {
+      console.log(
+        `  [dry-run] Would migrate ${migratedBlocks.length} adopter config block(s) into .sca-defence.config.json and record the hook hash there`,
+      )
+      return
+    }
+    fs.writeFileSync(targetConfigPath, `${JSON.stringify(cfg, null, 2)}\n`)
+    console.log(
+      `  Updated .sca-defence.config.json (${migratedBlocks.length} adopter block(s) migrated, hook hash recorded).`,
+    )
+    return
   }
 
-  // Merge the defence configuration blocks the adopted tools expect, keeping
-  // any block the adopter already defined. Since 2026-12-02 the canonical
-  // home of these blocks is `.sca-defence.config.json` (moved out of
-  // package.json); we read the source's file and fall back to its
-  // package.json for backward compatibility with older layouts.
   const scaConfigPath = path.join(SOURCE_DIR, '.sca-defence.config.json')
   const sourceCfg = fs.existsSync(scaConfigPath)
     ? JSON.parse(fs.readFileSync(scaConfigPath, 'utf8'))
@@ -446,28 +489,17 @@ function updatePackageJson(pkgPath, content, dryRun) {
       mergedBlocks.push(block)
     }
   }
-
-  // The integrity gate (check-hooks) needs the hash of whatever pre-commit
-  // hook is present in the target after the copy phase.
-  const hookPath = path.join(path.dirname(pkgPath), '.husky', 'pre-commit')
-  if (fs.existsSync(hookPath)) {
+  if (hookHash) {
     updated.defences = {
       ...(updated.defences ?? {}),
-      huskyPreCommitHash: sha256File(hookPath),
+      huskyPreCommitHash: hookHash,
     }
   }
-
   if (dryRun) {
     console.log(
-      `  [dry-run] Would update scripts, devDependencies, ${mergedBlocks.length} config block(s), and the hook hash in package.json`,
+      `  [dry-run] Would merge ${mergedBlocks.length} config block(s) and the hook hash into package.json (legacy layout)`,
     )
-    return
   }
-
-  fs.writeFileSync(pkgPath, `${JSON.stringify(updated, null, 2)}\n`)
-  console.log(
-    '  Updated package.json with defence scripts, devDependencies, config blocks, and the hook hash.',
-  )
 }
 
 // Merges the defence state/cache entries into the target's .gitignore so
@@ -524,8 +556,21 @@ function main(argv) {
     copyFile(src, dest, force, dryRun)
   }
 
+  const updated = buildUpdatedPackageJson(content)
+  updateTargetConfig(targetDir, updated, dryRun)
+  if (dryRun) {
+    console.log(
+      '  [dry-run] Would update scripts and devDependencies in package.json',
+    )
+  } else {
+    fs.writeFileSync(pkgPath, `${JSON.stringify(updated, null, 2)}\n`)
+    console.log(
+      '  Updated package.json with defence scripts and devDependencies.',
+    )
+  }
+  // The manifest hashes the copied files, so it is written only after
+  // updateTargetConfig() gave .sca-defence.config.json its final content.
   writeManifest(targetDir, dryRun)
-  updatePackageJson(pkgPath, content, dryRun)
   updateGitignore(targetDir, dryRun)
 
   console.log(

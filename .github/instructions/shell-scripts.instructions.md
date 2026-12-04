@@ -50,10 +50,10 @@ Every script must begin with a comment block that explains:
 If you edit `.husky/pre-commit`:
 
 1. Recompute its SHA-256 hash.
-2. Update `defences.huskyPreCommitHash` in `package.json`.
+2. Update `defences.huskyPreCommitHash` in `.sca-defence.config.json`.
 3. Run `npm run defence:verify-defences:fix` to update `.defence-manifest.json`.
-4. Commit `.husky/pre-commit`, `package.json`, and `.defence-manifest.json`
-   together.
+4. Commit `.husky/pre-commit`, `.sca-defence.config.json`, and
+   `.defence-manifest.json` together.
 5. Run `node ./tools/check-hooks.js` to verify integrity before committing.
 
 See `.github/skills/pre-commit-hash-sync/SKILL.md` for the detailed procedure.

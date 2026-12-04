@@ -235,10 +235,23 @@ describe('install-defences', () => {
         pkg.devDependencies['@biomejs/biome'],
         sourcePkg.devDependencies['@biomejs/biome'],
       )
-      // Config blocks and the hook hash land in the target package.json.
-      assert.ok(pkg.pkgAgeCheck, 'pkgAgeCheck merged')
+      // Since 2026-12-02 the canonical config home is the copied
+      // .sca-defence.config.json: the hook hash lands there and no config
+      // blocks are merged into package.json (avoiding dual-source drift).
       assert.equal(
-        pkg.defences?.huskyPreCommitHash,
+        pkg.pkgAgeCheck,
+        undefined,
+        'no config blocks merged into package.json',
+      )
+      const targetCfg = JSON.parse(
+        fs.readFileSync(path.join(target, '.sca-defence.config.json'), 'utf8'),
+      )
+      assert.ok(
+        targetCfg.pkgAgeCheck,
+        'default policy present in .sca-defence.config.json',
+      )
+      assert.equal(
+        targetCfg.defences?.huskyPreCommitHash,
         crypto
           .createHash('sha256')
           .update(fs.readFileSync(path.join(target, '.husky', 'pre-commit')))
@@ -248,6 +261,44 @@ describe('install-defences', () => {
       const gitignore = fs.readFileSync(path.join(target, '.gitignore'), 'utf8')
       assert.ok(gitignore.includes('.defence-update-check.json'))
       assert.ok(gitignore.includes('.cache/'))
+    } finally {
+      cleanup(target)
+    }
+  })
+
+  test('adopter config blocks win and migrate into .sca-defence.config.json', () => {
+    // The documented invariant "the adopter's own blocks always win" must
+    // hold in the canonical config file, not in a shadowed package.json copy.
+    const target = makeTempTarget({ pkgAgeCheck: { minAgeDays: 30 } })
+    try {
+      assert.equal(main([target]), 0)
+      const cfg = JSON.parse(
+        fs.readFileSync(path.join(target, '.sca-defence.config.json'), 'utf8'),
+      )
+      assert.equal(cfg.pkgAgeCheck.minAgeDays, 30)
+    } finally {
+      cleanup(target)
+    }
+  })
+
+  test('manifest hash matches the final .sca-defence.config.json content', () => {
+    // Guards the write order: updateTargetConfig() rewrites the config file,
+    // so a manifest written before it would be stale from the start and fail
+    // the adopter's first verify-defences run.
+    const target = makeTempTarget({ pkgAgeCheck: { minAgeDays: 30 } })
+    try {
+      assert.equal(main([target]), 0)
+      const manifest = JSON.parse(
+        fs.readFileSync(path.join(target, '.defence-manifest.json'), 'utf8'),
+      )
+      const entry = manifest.files.find(
+        (f) => f.path === '.sca-defence.config.json',
+      )
+      const actual = crypto
+        .createHash('sha256')
+        .update(fs.readFileSync(path.join(target, '.sca-defence.config.json')))
+        .digest('hex')
+      assert.equal(entry.hash, actual)
     } finally {
       cleanup(target)
     }

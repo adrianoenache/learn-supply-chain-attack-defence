@@ -55,7 +55,7 @@ Toda sugestão gerada pela AI deve ser revisada por um humano antes de ser commi
 - Novos casos de teste e impacto na cobertura.
 
 Se `.husky/pre-commit` for modificado, o agente também deve atualizar
-`defences.huskyPreCommitHash` em `package.json` e executar
+`defences.huskyPreCommitHash` em `.sca-defence.config.json` e executar
 `npm run defence:verify-defences:fix` antes da revisão humana.
 
 ## Atribuição de AI (Copilot Fusion)

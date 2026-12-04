@@ -861,3 +861,11 @@ Keep entries concise; link to the phase/commit for detail.
 - **Consequences:** package.json is back to npm essentials (91 lines); the
   config file is tracked in the adoption manifest; adopters get a clean,
   non-colliding config file from the installer.
+- **Amendment 2026-12-04:** the extraction left stale references behind
+  (lesson logged the same day). Follow-up corrections: `install-defences.js`
+  and `setup-bootstrap.js` record `defences.huskyPreCommitHash` in the
+  config file (package.json only when no config file exists); the installer
+  migrates adopter-defined blocks from package.json INTO the copied config
+  file (adopter wins, canonical location) instead of merging defaults into
+  package.json; the manifest is written after that migration so its hashes
+  match the final content.

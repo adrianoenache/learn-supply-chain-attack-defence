@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "installedAt": "2026-12-02T21:07:27.149Z",
+  "installedAt": "2026-12-04T22:52:46.574Z",
   "files": [
     {
       "path": ".npmrc",
-      "hash": "e8c212a6367340bf8859e0ca079103baa8a0866b579bdac94741b1a16196bce1"
+      "hash": "f893c66edb4d29859970ba062cfc66f07848a27183ef38c33da8ca8db9794633"
     },
     {
       "path": ".sca-defence.config.json",
@@ -56,11 +56,11 @@
     },
     {
       "path": "tools/check-hooks.js",
-      "hash": "0ec83808eacc5b21515445a0e3bfc44da026b9a246079410a057c39de3287f78"
+      "hash": "31b5a1c51e86a794d9139a4e1a4f6538e17cda7c565dd7930c21cffcd40fd0d3"
     },
     {
       "path": "tools/check-hooks.test.js",
-      "hash": "f791f307adedaef161fc3c94102b2da6431efe5e0e92192f377dbfbf4b75816e"
+      "hash": "976977878f113e0d9fd762fac41f5de8f137221c86ee55c7fd0ad6c2fb7a12d6"
     },
     {
       "path": "tools/check-licenses.js",
@@ -168,7 +168,7 @@
     },
     {
       "path": "tools/install-defences.js",
-      "hash": "02881c7125f70fbade7ceb37931974a5d02b2b20ff8894e9f93b40861e3b7c8a"
+      "hash": "9250c561b0d81c7fb7e01d7973bd67d388de55f267097327ecf093096980e8bc"
     },
     {
       "path": "tools/monitor-install.js",
@@ -180,7 +180,7 @@
     },
     {
       "path": "tools/install-defences.test.js",
-      "hash": "97a5a4854f1d44b1d3eb2f553b7011474e4c1f4ab0db2bfd8d5c4c4fbda9ac33"
+      "hash": "6bd8f0417a997c5797575ac634427b33205f6ffa76b867688b331332c978ba4a"
     },
     {
       "path": "tools/integration.test.js",
@@ -196,11 +196,11 @@
     },
     {
       "path": "tools/setup-bootstrap.js",
-      "hash": "889fcb801353ecee1bb6dc167ee6d1ca4069e7728686129c664fa0d18860b3b5"
+      "hash": "30a8122a753295d0ccd8f1c015124badb6013dddc7c8bc9527c9b394ce34c1aa"
     },
     {
       "path": "tools/setup-bootstrap.test.js",
-      "hash": "2e15ce1e33ded49222933bded4374ce19b03d6f4a784dae885572ca0a07df275"
+      "hash": "2fb542910b55ec0b96fcb19f527b99946f1dfecb09fe17a7d9aabb2e985c4983"
     },
     {
       "path": "tools/update-badge.js",

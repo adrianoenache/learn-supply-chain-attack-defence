@@ -1,10 +1,10 @@
 # check-hooks
 
-`check-hooks.js` verifies that `.husky/pre-commit` matches the SHA-256 hash stored in `package.json`. It detects accidental or malicious modifications to the commit gate.
+`check-hooks.js` verifies that `.husky/pre-commit` matches the SHA-256 hash stored in `.sca-defence.config.json`. It detects accidental or malicious modifications to the commit gate.
 
 ## What it does
 
-- Reads the configured `huskyPreCommitHash` from `package.json`.
+- Reads the configured `huskyPreCommitHash` from the layered config (canonical home: `.sca-defence.config.json`).
 - Computes the SHA-256 hash of `.husky/pre-commit`.
 - Reports whether they match and exits non-zero on mismatch.
 
@@ -12,7 +12,7 @@ Implemented in [tools/check-hooks.js](../../../tools/check-hooks.js).
 
 ## Configuration
 
-Store the expected hash in `package.json`:
+Store the expected hash in `.sca-defence.config.json`:
 
 ```json
 {
@@ -22,7 +22,7 @@ Store the expected hash in `package.json`:
 }
 ```
 
-After a deliberate hook change, follow the `pre-commit-hash-sync` skill: recompute the SHA-256 of the hook, update `defences.huskyPreCommitHash` in `package.json`, run `npm run defence:verify-defences:fix` to refresh the manifest, and commit all three files together. Running `verify-defences:fix` alone is not enough — it only updates the manifest, not the `package.json` hash.
+After a deliberate hook change, follow the `pre-commit-hash-sync` skill: recompute the SHA-256 of the hook, update `defences.huskyPreCommitHash` in `.sca-defence.config.json`, run `npm run defence:verify-defences:fix` to refresh the manifest, and commit all three files together. Running `verify-defences:fix` alone is not enough — it only updates the manifest, not the hash in `.sca-defence.config.json`.
 
 ## Usage
 

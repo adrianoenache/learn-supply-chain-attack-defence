@@ -2,7 +2,9 @@
 'use strict'
 
 // Verifies that the Husky pre-commit hook matches the expected SHA-256 hash
-// stored in package.json under `defences.huskyPreCommitHash`.
+// stored under `defences.huskyPreCommitHash` (canonical home:
+// `.sca-defence.config.json`; the layered config still accepts the legacy
+// package.json locations).
 //
 // Usage:
 //   node ./tools/check-hooks.js           — verify hook integrity
@@ -96,7 +98,7 @@ function main(argv = process.argv.slice(2)) {
       console.log(
         renderSummary({
           failed: 1,
-          next: 'if the hook change was intentional, update defences.huskyPreCommitHash in package.json and run npm run defence:verify-defences:fix',
+          next: 'if the hook change was intentional, update defences.huskyPreCommitHash in .sca-defence.config.json and run npm run defence:verify-defences:fix',
           color,
         }),
       )
