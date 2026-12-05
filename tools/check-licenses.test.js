@@ -104,11 +104,18 @@ describe('classifySingleLicense', () => {
 
   test('applies the family policy to SPDX variants (prohibited side)', async () => {
     // Fase M.2 dogfooding: sharp-libvips declared LGPL-3.0-or-later and fell
-    // into "unknown" instead of matching the LGPL-3.0 policy entry.
-    assert.equal(
-      classifySingleLicense('LGPL-3.0-or-later').status,
-      'prohibited',
-    )
+    // into "unknown" instead of matching the LGPL-3.0 policy entry. The
+    // policy lists are pinned so the assertion does not depend on the host's
+    // config (the Astro blueprint allows LGPL-3.0 by local exception).
+    setImpls({ allowed: ['MIT'], prohibited: ['LGPL-3.0'] })
+    try {
+      assert.equal(
+        classifySingleLicense('LGPL-3.0-or-later').status,
+        'prohibited',
+      )
+    } finally {
+      resetImpls()
+    }
   })
 
   test('flags unknown license', async () => {

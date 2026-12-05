@@ -45,17 +45,29 @@ let exitImpl = process.exit
 // dogfooding: the Astro blueprint's pre-commit went red on BlueOak/CC0
 // warnings that policy explicitly chose to tolerate).
 let failOnUnknownImpl = licenseConfig.failOnUnknown
+// The policy lists are loaded once at module scope; tests can re-pin them so
+// assertions about policy behavior do not depend on the host's config (the
+// host-coupled-test class from the Fase M.1 lessons — the Astro blueprint,
+// which allows LGPL-3.0 by local exception, turned a toolkit test red in its
+// CI on 2026-12-05).
+let allowedImpl = ALLOWED
+let prohibitedImpl = PROHIBITED
 
 function setImpls(impls) {
   if (impls.fs) fsImpl = impls.fs
   if (impls.exit) exitImpl = impls.exit
   if (impls.failOnUnknown !== undefined) failOnUnknownImpl = impls.failOnUnknown
+  if (impls.allowed) allowedImpl = new Set(impls.allowed.map(normalizeLicense))
+  if (impls.prohibited)
+    prohibitedImpl = new Set(impls.prohibited.map(normalizeLicense))
 }
 
 function resetImpls() {
   fsImpl = fs
   exitImpl = process.exit
   failOnUnknownImpl = licenseConfig.failOnUnknown
+  allowedImpl = ALLOWED
+  prohibitedImpl = PROHIBITED
 }
 
 // ---------------------------------------------------------------------------
@@ -147,11 +159,11 @@ function classifyLicense(expression) {
 function classifySingleLicense(expression) {
   const normalized = normalizeLicense(expression)
 
-  if (PROHIBITED.has(normalized)) {
+  if (prohibitedImpl.has(normalized)) {
     return { status: 'prohibited', reason: normalized }
   }
 
-  if (ALLOWED.has(normalized)) {
+  if (allowedImpl.has(normalized)) {
     return { status: 'allowed', reason: normalized }
   }
 
