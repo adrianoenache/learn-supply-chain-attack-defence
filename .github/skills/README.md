@@ -13,7 +13,7 @@
   `github.copilot.chat.skillTool.enabled` setting is on (VS Code >= 1.140);
   executes inline otherwise.
 
-## Skills (21)
+## Skills (24)
 
 | Skill | Invocation | Forked | Description |
 | --- | --- | --- | --- |
@@ -29,6 +29,9 @@
 | [`generate-test`](generate-test/SKILL.md) | Manual (`/` menu only) | — | Generate node:test unit or integration tests for a defense script following project conventions (DI mocking, explicit timeouts, >= 95% line coverage). Use when asked to write tests for a tool or shared library file. |
 | [`pre-commit-hash-sync`](pre-commit-hash-sync/SKILL.md) | Automatic (menu + model) | — | Synchronize the .husky/pre-commit integrity hashes stored in .sca-defence.config.json and .defence-manifest.json. Use whenever .husky/pre-commit is edited, renamed, or otherwise changed. |
 | [`project-status-evaluation`](project-status-evaluation/SKILL.md) | Manual (`/` menu only) | ✅ | Evaluate project readiness for the v1.0.0 release by collecting real metrics (tests, coverage, lint, link checks) and checking for open P0 items. Use when asked for a status evaluation or a release-readiness verdict. |
+| [`record-decision`](record-decision/SKILL.md) | Automatic (menu + model) | — | Record an architecture or process decision as a sharded ADR (decisions/<AAAA-MM>/<data>-<slug>.md + index line in DECISIONS.md). Use whenever a "we chose X over Y because Z" moment happens. |
+| [`record-lesson`](record-lesson/SKILL.md) | Automatic (menu + model) | — | Record a recurring AI mistake as a sharded lesson (.github/ai-lessons/<AAAA-MM>/<data>-<slug>.md + index line in ai-lessons-learned.md). Use at the moment of the fix — never deferred to end of day. |
+| [`record-plan-history`](record-plan-history/SKILL.md) | Automatic (menu + model) | — | Archive a completed phase or release into the sharded plan history (plan-history/<fase>/<AAAA-MM>/<data>.md + index line). Use whenever a phase closes — not only at release time. |
 | [`release-checklist`](release-checklist/SKILL.md) | Automatic (menu + model) | — | Execute the release checklist consistently and produce the version tag and GitHub Release notes. Use only when .github/ai-planning/TODO.md has no open P0/P1 items, all tests pass, and all documentation is synchronized. |
 | [`repository-organization-audit`](repository-organization-audit/SKILL.md) | Automatic (menu + model) | ✅ | Audit the project structure for consistency, orphaned files, duplicated helpers, and applyTo pattern hygiene. Use to keep the repository predictable and easy to navigate as it grows. |
 | [`script-contract-verification`](script-contract-verification/SKILL.md) | Automatic (menu + model) | — | Verify that a defense script honors its command contract, covering CLI flags, exit codes, output formats, silent and dry-run modes, and side effects. Use when creating or modifying scripts under tools/. |

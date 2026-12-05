@@ -56,8 +56,8 @@ the shared main checkout; `git fetch --all --prune` before branching from
 
 ## Session Continuity and Plan Recovery
 
-Session memory can be lost between chat sections. Planning files live in `AIP/`; the authoritative plan is `AIP/PLAN.md`; session copies are disposable. Decisions and rationale live in `AIP/DECISIONS.md`; recurring AI mistakes live in `.github/ai-lessons-learned.md`.
+Session memory can be lost between chat sections. Planning files live in `AIP/`; the authoritative plan is `AIP/PLAN.md`; session copies are disposable. ADRs/lessons are sharded (index + shard files; see `.github/instructions/sharded-records.instructions.md`).
 
 - Read `AIP/PLAN.md` at session start and before any plan-related action; on divergence, `AIP/PLAN.md` wins.
 - After updating `AIP/PLAN.md`, refresh the session copy and run the gates (`lint`, `test`, md-links if markdown changed).
-- At session end, distill what must survive: decisions to `AIP/DECISIONS.md`, mistakes to `.github/ai-lessons-learned.md`, plan state to `AIP/PLAN.md`/`AIP/TODO.md`.
+- At session end, distill what must survive: decisions via `record-decision`, mistakes via `record-lesson`, plan state to `AIP/PLAN.md`/`AIP/TODO.md`.

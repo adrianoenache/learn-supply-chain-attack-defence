@@ -3,7 +3,7 @@
 ![Node.js](https://img.shields.io/badge/Node.js-%3E%3D%2024.23.0-339933?logo=node.js&logoColor=white)
 ![npm](https://img.shields.io/badge/npm-%3E%3D%2011.21.3-CB3837?logo=npm&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Tests](https://img.shields.io/badge/Tests-1078%2F1078%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/Tests-1111%2F1111%20passing-brightgreen)
 ![CI](https://github.com/adrianoenache/learn-supply-chain-attack-defence/actions/workflows/ci.yml/badge.svg?branch=main)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/adrianoenache/learn-supply-chain-attack-defence/badge)](https://securityscorecards.dev/viewer/?uri=github.com/adrianoenache/learn-supply-chain-attack-defence)
 
