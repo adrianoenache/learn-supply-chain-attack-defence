@@ -246,6 +246,12 @@ function buildDefaults(pkg) {
         pkg.checkMdLinks?.cacheFile ??
         path.resolve(REPO_ROOT, '.md-links-cache.json'),
     },
+    updateBadge: {
+      // The README test-count badge is this repository's own convention.
+      // Default false so adopters without a badge line get a skip instead
+      // of a failing gate; this project sets it to true.
+      required: pkg.updateBadge?.required ?? false,
+    },
     lifecycleScriptAnalysis: {
       enabled: pkg.lifecycleScriptAnalysis?.enabled ?? true,
       failOn: pkg.lifecycleScriptAnalysis?.failOn ?? 'high',

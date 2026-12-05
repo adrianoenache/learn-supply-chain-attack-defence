@@ -8,7 +8,8 @@
 //
 // Usage:
 //   npm run defence:license-check              — table report, exits 0
-//   npm run defence:license-check -- --fail    — exits 1 on prohibited/unknown
+//   npm run defence:license-check -- --fail    — exits 1 on prohibited/missing
+//     (unknown licenses only fail when licensesCheck.failOnUnknown=true)
 //   npm run defence:license-check -- --format=json
 //   npm run defence:license-check -- --format=markdown
 //   npm run defence:license-check -- --quiet     — exit only, no report (--silent is a kept alias)
@@ -31,7 +32,6 @@ const licenseConfig = config.licensesCheck
 
 const ALLOWED = new Set(licenseConfig.allowed.map(normalizeLicense))
 const PROHIBITED = new Set(licenseConfig.prohibited.map(normalizeLicense))
-const FAIL_ON_UNKNOWN = licenseConfig.failOnUnknown
 
 // ---------------------------------------------------------------------------
 // Dependency injection hooks — exposed for tests.
@@ -39,15 +39,23 @@ const FAIL_ON_UNKNOWN = licenseConfig.failOnUnknown
 
 let fsImpl = fs
 let exitImpl = process.exit
+// Read at call time through this indirection so tests can vary the policy;
+// previously the module-level constant made failOnUnknown dead config —
+// --fail failed on unknown licenses even with failOnUnknown=false (Fase M.2
+// dogfooding: the Astro blueprint's pre-commit went red on BlueOak/CC0
+// warnings that policy explicitly chose to tolerate).
+let failOnUnknownImpl = licenseConfig.failOnUnknown
 
 function setImpls(impls) {
   if (impls.fs) fsImpl = impls.fs
   if (impls.exit) exitImpl = impls.exit
+  if (impls.failOnUnknown !== undefined) failOnUnknownImpl = impls.failOnUnknown
 }
 
 function resetImpls() {
   fsImpl = fs
   exitImpl = process.exit
+  failOnUnknownImpl = licenseConfig.failOnUnknown
 }
 
 // ---------------------------------------------------------------------------
@@ -85,7 +93,7 @@ function normalizeLicense(expression) {
 function classifyLicense(expression) {
   if (expression === null || expression === undefined || expression === '') {
     return {
-      status: FAIL_ON_UNKNOWN || false ? 'prohibited' : 'flagged',
+      status: failOnUnknownImpl ? 'prohibited' : 'flagged',
       reason: 'missing license',
     }
   }
@@ -135,7 +143,7 @@ function classifySingleLicense(expression) {
   }
 
   return {
-    status: FAIL_ON_UNKNOWN ? 'prohibited' : 'flagged',
+    status: failOnUnknownImpl ? 'prohibited' : 'flagged',
     reason: 'unknown license',
   }
 }
@@ -393,14 +401,15 @@ function main(argv = process.argv.slice(2)) {
       profileMetrics.cacheHits = packages.length
 
       const hasProhibited = report.prohibited.length > 0
-      const hasUnknown = report.flagged.some((item) =>
-        item.reason?.startsWith('unknown'),
-      )
+      // Unknown licenses classified as 'prohibited' (failOnUnknown=true)
+      // are already covered by hasProhibited; flagged-unknown entries are
+      // warnings by policy and must not fail the gate. Missing licenses
+      // (no legal grant at all) keep failing under --fail.
       const hasMissing = report.flagged.some((item) =>
         item.reason?.startsWith('missing'),
       )
 
-      if (isFail && (hasProhibited || hasUnknown || hasMissing)) {
+      if (isFail && (hasProhibited || hasMissing)) {
         return 1
       }
 

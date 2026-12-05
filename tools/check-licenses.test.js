@@ -242,16 +242,36 @@ describe('main with mock lockfile', () => {
     }
   })
 
-  test('returns 1 with --fail when unknown license exists', async () => {
+  test('returns 1 with --fail when unknown license exists and failOnUnknown=true', async () => {
     setImpls({
       fs: mockFsForLockfile({
         packages: {
           'node_modules/unknown-pkg': { version: '1.0.0', license: 'Custom' },
         },
       }),
+      failOnUnknown: true,
     })
     try {
       assert.equal(await main(['--fail', '--silent']), 1)
+    } finally {
+      resetImpls()
+    }
+  })
+
+  test('returns 0 with --fail when unknown license exists and failOnUnknown=false', async () => {
+    // Adopter path (Fase M.2 dogfooding): policy tolerates unrecognized
+    // licenses (BlueOak-1.0.0, CC0-1.0, SPDX -or-later variants) as warnings;
+    // the gate must not fail on them.
+    setImpls({
+      fs: mockFsForLockfile({
+        packages: {
+          'node_modules/unknown-pkg': { version: '1.0.0', license: 'Custom' },
+        },
+      }),
+      failOnUnknown: false,
+    })
+    try {
+      assert.equal(await main(['--fail', '--silent']), 0)
     } finally {
       resetImpls()
     }

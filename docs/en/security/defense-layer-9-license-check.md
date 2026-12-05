@@ -64,7 +64,7 @@ If `licensesCheck` is absent, the script falls back to the built-in defaults sho
 # Human-readable table (default)
 npm run defence:license-check
 
-# Exit 1 on prohibited or unknown licenses
+# Exit 1 on prohibited or missing licenses (unknown too, when failOnUnknown=true)
 npm run defence:license-check:fail
 
 # JSON output for CI / automation

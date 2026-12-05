@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "installedAt": "2026-12-05T00:00:20.321Z",
+  "installedAt": "2026-12-05T00:04:29.477Z",
   "files": [
     {
       "path": ".npmrc",
@@ -8,7 +8,7 @@
     },
     {
       "path": ".sca-defence.config.json",
-      "hash": "b67267d77838e07ab26d3f634c6901cf754ed27bf0cf9c5c53d5e899128e2afb"
+      "hash": "50ac41986f7e3a4769f8d34ee763e3e593ea2b8d383a87d9ade5c1a09f3b419b"
     },
     {
       "path": ".github/known-dead-urls.md",
@@ -72,11 +72,11 @@
     },
     {
       "path": "tools/check-licenses.js",
-      "hash": "9342971ed21af6b3a2aa5252b14ca23a42cf4fad8a8d39af2f1f1e0ffd341496"
+      "hash": "e13e67e37a5fbd50fcff450a93274471e8986a51d362a9e93358f74f33425ad7"
     },
     {
       "path": "tools/check-licenses.test.js",
-      "hash": "bd58a80019683ca74617301d0b363c2194e68d89fb05f79c8400586db751f4e4"
+      "hash": "e8aaccc1ff236543e91c79857ef6cf9acc97fe6b8cf87305f8dadff9903b4a74"
     },
     {
       "path": "tools/check-lockfile-integrity.js",
@@ -212,11 +212,11 @@
     },
     {
       "path": "tools/update-badge.js",
-      "hash": "35713eae513fee0a0df5d7b7b14da187a8b7bbb5c7c84351d1635ea2661cfc27"
+      "hash": "66b0e0f11102c0f69b90f461a5f0b9f191293fb1f31c9870b822865959dde990"
     },
     {
       "path": "tools/update-badge.test.js",
-      "hash": "ee192a08645e985e8cb6bed21c30e960846bbf2f471a3e1cce739aeaa72d7795"
+      "hash": "d3caf1d1b5cac094ac631931b163680258d6a8588a3e083889448f06bb6a32c0"
     },
     {
       "path": "tools/update-engines.js",
@@ -244,7 +244,7 @@
     },
     {
       "path": "tools/lib/config.js",
-      "hash": "249c9c456d1d9294110ea56fb2f56bb7a191f4ecfc1e90e20c1274ce47af9c4a"
+      "hash": "418bc41d363c1042f5ca28fd5489349a8235095db8936b3592e68d1a65d55aa0"
     },
     {
       "path": "tools/lib/config.test.js",

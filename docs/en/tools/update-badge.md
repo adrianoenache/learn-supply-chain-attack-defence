@@ -36,3 +36,7 @@ npm run defence:update-badge:dry-run
 
 - Documentation maintenance gate.
 - Enforced by `.husky/pre-commit` to keep the badge accurate.
+- Adopter projects usually have no badge line in `README.md`: the tool then
+  skips with exit 0 instead of failing the gate. Set `updateBadge.required`
+  to `true` in `.sca-defence.config.json` to enforce the badge (this
+  repository does).

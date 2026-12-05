@@ -64,7 +64,7 @@ Se `licensesCheck` estiver ausente, o script usa os valores padrão embutidos mo
 # Tabela legível para humanos (padrão)
 npm run defence:license-check
 
-# Sai com código 1 em licenças proibidas ou desconhecidas
+# Sai com código 1 em licenças proibidas ou ausentes (desconhecidas também, quando failOnUnknown=true)
 npm run defence:license-check:fail
 
 # Saída JSON para CI / automação
