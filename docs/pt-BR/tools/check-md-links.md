@@ -13,7 +13,7 @@ Implementado em [tools/check-md-links.js](../../../tools/check-md-links.js).
 
 ## Configuração
 
-Configurações de cache no `package.json` sob `checkMdLinks`:
+Configurações de cache em `.sca-defence.config.json` sob `checkMdLinks` (legado: `package.json`):
 
 ```json
 {
@@ -24,6 +24,17 @@ Configurações de cache no `package.json` sob `checkMdLinks`:
   }
 }
 ```
+
+**`ignoredDirs` casa NOMES de diretório, não caminhos** — `src/pages` nunca
+casa; use o nome puro (`pages`), que poda todo diretório com esse nome na
+árvore.
+
+**Geradores de site (Astro, Next, …):** markdown em `src/pages/` e
+`src/content/` usa links de ROTA (`../blog`), não caminhos de filesystem — o
+verificador não consegue resolvê-los. Convenção: adicione esses nomes de
+diretório a `ignoredDirs` (o blueprint Astro ignora `pages` e `content`) e
+mantenha a documentação escrita à mão (`docs/`, `README.md`) totalmente
+verificada.
 
 ## Uso
 

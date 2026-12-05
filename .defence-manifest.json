@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "installedAt": "2026-12-05T16:31:08.361Z",
+  "installedAt": "2026-12-05T16:07:48.923Z",
   "files": [
     {
       "path": ".npmrc",
@@ -36,11 +36,11 @@
     },
     {
       "path": "tools/add-package.js",
-      "hash": "398870f158a15186b4ed7ff5386a1b3c6d668086c51fa1b1e4534261b70b8913"
+      "hash": "77badf3c6af050bc52b0c70eab95d1be9cd718069bccc0609c948751d8286cd1"
     },
     {
       "path": "tools/add-package.test.js",
-      "hash": "4baa1f6f673184a644a65866bd18ef88f6f3d251d1f364dc1d40edf18fac4cf1"
+      "hash": "f6be2146afedc16498d7ab48f80f9e23f709c5bfcf00000d09d5aa2ea14be33d"
     },
     {
       "path": "tools/analyze-lifecycle-scripts.js",
@@ -76,11 +76,11 @@
     },
     {
       "path": "tools/check-licenses.js",
-      "hash": "d691c359f90e97d7fb623d9e1d32e2ad1c10b66ea2c9766acab32a1e62441965"
+      "hash": "e13e67e37a5fbd50fcff450a93274471e8986a51d362a9e93358f74f33425ad7"
     },
     {
       "path": "tools/check-licenses.test.js",
-      "hash": "2d352f2df0e90bbabddab9e5823db9cac4b21f3373c042cc3124e7fd7921fd9c"
+      "hash": "e8aaccc1ff236543e91c79857ef6cf9acc97fe6b8cf87305f8dadff9903b4a74"
     },
     {
       "path": "tools/check-lockfile-integrity.js",
@@ -180,7 +180,7 @@
     },
     {
       "path": "tools/install-defences.js",
-      "hash": "4b58013ddd6ee257b3f46240c2ec18cd9c03fef543bd889eb3b163c67bc6686d"
+      "hash": "b1ff95da4683531e0a9972edc82809ccdae1a2810a0bf8a440c8d4ea893cc961"
     },
     {
       "path": "tools/monitor-install.js",
@@ -192,7 +192,7 @@
     },
     {
       "path": "tools/install-defences.test.js",
-      "hash": "887f2e0dfdf3d51d4d1fc79015a5c4242e4de8b2ea25ac2bb95dc3ad84fce6b5"
+      "hash": "7209c2da3beebfc0c1535eb7e2b48ee6e36be110494da643b79679827c5365e0"
     },
     {
       "path": "tools/integration.test.js",
