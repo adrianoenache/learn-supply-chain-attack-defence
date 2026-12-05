@@ -15,7 +15,7 @@
 - Recusa sobrescrever arquivos existentes que divergem, a menos que `--force` seja passado.
 - Cria backups antes de sobrescrever.
 
-Implementado em [tools/install-defences.js](../../../tools/install-defences.js). O relatório de adoção em projeto real está em [Relatório de dogfooding (Fase M.1)](../dogfooding-m1-report.md).
+Implementado em [tools/install-defences.js](../../../tools/install-defences.js). Os relatórios de adoção em projetos reais estão em [Relatório de dogfooding (Fase M.1)](../dogfooding-m1-report.md) e [Relatório de dogfooding (Fase M.2)](../dogfooding-m2-report.md).
 
 ## Uso
 

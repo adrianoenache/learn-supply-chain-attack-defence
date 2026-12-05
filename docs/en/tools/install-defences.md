@@ -15,7 +15,7 @@
 - Refuses to overwrite existing files that differ unless `--force` is passed.
 - Creates backups before overwriting.
 
-Implemented in [tools/install-defences.js](../../../tools/install-defences.js). The real-world adoption report lives in [Dogfooding report (Fase M.1)](../dogfooding-m1-report.md).
+Implemented in [tools/install-defences.js](../../../tools/install-defences.js). The real-world adoption reports live in [Dogfooding report (Fase M.1)](../dogfooding-m1-report.md) and [Dogfooding report (Fase M.2)](../dogfooding-m2-report.md).
 
 ## Usage
 
