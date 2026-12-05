@@ -11,7 +11,8 @@
 - Registra `defences.huskyPreCommitHash` no `.sca-defence.config.json` adotado para o hook presente após a cópia, para que o gate `check-hooks` adotado passe desde o primeiro dia.
 - Mescla as entradas de estado/cache de defesa no `.gitignore` do alvo (criado quando ausente), para que o estado das ferramentas nunca seja commitado.
 - Grava `.defence-manifest.json` com hashes SHA-256 de cada arquivo copiado.
-- Recusa sobrescrever arquivos existentes a menos que `--force` seja passado.
+- Pula arquivos já byte-idênticos à fonte (sem `--force`, sem backup).
+- Recusa sobrescrever arquivos existentes que divergem, a menos que `--force` seja passado.
 - Cria backups antes de sobrescrever.
 
 Implementado em [tools/install-defences.js](../../../tools/install-defences.js). O relatório de adoção em projeto real está em [Relatório de dogfooding (Fase M.1)](../dogfooding-m1-report.md).

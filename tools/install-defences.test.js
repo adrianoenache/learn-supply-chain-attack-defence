@@ -336,6 +336,29 @@ describe('install-defences', () => {
     }
   })
 
+  test('install skips byte-identical existing files without --force', () => {
+    // A target that prepared itself (copied .npmrc by hand) must not be
+    // punished with a hard abort — Fase M.2 dogfooding: the Astro blueprint
+    // carries this project's .npmrc verbatim.
+    const target = makeTempTarget()
+    const sourceNpmrc = fs.readFileSync(
+      path.join(__dirname, '..', '.npmrc'),
+      'utf8',
+    )
+    fs.writeFileSync(path.join(target, '.npmrc'), sourceNpmrc)
+    try {
+      assert.equal(main([target]), 0)
+      assert.equal(
+        fs.readdirSync(target).filter((f) => f.startsWith('.npmrc.backup-'))
+          .length,
+        0,
+        'identical files must not produce backups',
+      )
+    } finally {
+      cleanup(target)
+    }
+  })
+
   test('install aborts when target files exist and force is not set', () => {
     const target = makeTempTarget()
     fs.writeFileSync(path.join(target, '.npmrc'), 'existing=true\n')

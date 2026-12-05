@@ -11,7 +11,8 @@
 - Records `defences.huskyPreCommitHash` in the adopted `.sca-defence.config.json` for the hook present after copying, so the adopted `check-hooks` gate passes from day one.
 - Merges the defence state/cache entries into the target's `.gitignore` (created when absent), so tool state is never committed.
 - Writes `.defence-manifest.json` with SHA-256 hashes of every copied file.
-- Refuses to overwrite existing files unless `--force` is passed.
+- Skips files that are already byte-identical to the source (no `--force`, no backup needed).
+- Refuses to overwrite existing files that differ unless `--force` is passed.
 - Creates backups before overwriting.
 
 Implemented in [tools/install-defences.js](../../../tools/install-defences.js). The real-world adoption report lives in [Dogfooding report (Fase M.1)](../dogfooding-m1-report.md).
