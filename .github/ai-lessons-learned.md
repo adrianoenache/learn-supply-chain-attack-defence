@@ -97,6 +97,10 @@ Each entry must be concise and actionable:
   about. Each time the fix was `lint:fix` + recommit — pure friction.
 - **Correction applied:** run `npm run lint:fix` (and `lint`) on any file I
   created or edited BEFORE staging it, not after the pre-commit fails.
+- **Recurrence 2026-12-05:** P2.4 commit (`check-licenses` SPDX variants)
+  attempted before `lint:fix`; pre-commit formatter blocked it again.
+  Per the rule above (candidate to graduate on the next recurrence), this
+  is now promoted to `.github/copilot-instructions.md`.
 - **Instruction/agent updated:** recurring pattern — second recurrence, so it
   is now noted as a candidate to graduate to `.github/copilot-instructions.md`
   if it recurs once more.

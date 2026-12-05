@@ -14,6 +14,8 @@ After editing or creating any code file, run before declaring the task complete 
 - `npm test`
 - `npm run defence:check-md-links` (if markdown files changed)
 
+Run `npm run lint:fix` on created/edited files BEFORE staging them — the pre-commit formatter blocks otherwise (recurred 3×; lessons 2026-12-01/2026-12-05).
+
 ## Dependency Policy
 
 Never add a dependency with `npm install <pkg>` directly; always use `npm run defence:add -- pkg@x.y.z`, which enforces the age, signature, vulnerability, and license gates.
@@ -40,11 +42,11 @@ User-facing changes update both `docs/en/` and `docs/pt-BR/`, with terminology f
 
 ## No Secrets
 
-Never generate or embed secrets, tokens, or credentials; use obviously fake, documented placeholders.
+Never generate or embed secrets, tokens, or credentials; use documented fake placeholders.
 
 ## Commit Granularity
 
-One commit = one intent: never mix code, documentation, and plan bookkeeping (PLAN/TODO/DECISIONS) in a single commit. Split large or multi-domain staged diffs into per-intent commits before committing; the `warn-oversized-commit` hook advises at commit time (thresholds in `AIP/DECISIONS.md`).
+One commit = one intent: never mix code, documentation, and plan bookkeeping (PLAN/TODO/DECISIONS); split multi-domain diffs into per-intent commits (`warn-oversized-commit` advises; thresholds in `AIP/DECISIONS.md`).
 
 ## Release Isolation
 
@@ -54,7 +56,7 @@ the shared main checkout; `git fetch --all --prune` before branching from
 
 ## Session Continuity and Plan Recovery
 
-Session memory can be lost between chat sections. Planning files live in `AIP` = `AIP/`; the authoritative plan is `AIP/PLAN.md`; session copies are disposable. Decisions and rationale live in `AIP/DECISIONS.md`; recurring AI mistakes live in `.github/ai-lessons-learned.md`.
+Session memory can be lost between chat sections. Planning files live in `AIP/`; the authoritative plan is `AIP/PLAN.md`; session copies are disposable. Decisions and rationale live in `AIP/DECISIONS.md`; recurring AI mistakes live in `.github/ai-lessons-learned.md`.
 
 - Read `AIP/PLAN.md` at session start and before any plan-related action; on divergence, `AIP/PLAN.md` wins.
 - After updating `AIP/PLAN.md`, refresh the session copy and run the gates (`lint`, `test`, md-links if markdown changed).
