@@ -21,7 +21,8 @@ Prevent repeated mistakes and continuously improve the AI customization files.
    - The relevant `.github/instructions/*.md` file for the domain
      (security, testing, docs, shell scripts, educational code quality,
      file organization, project evaluation)
-   - `.github/ai-lessons-learned.md` for previously logged mistakes
+   - `.github/ai-lessons-learned.md` (the index) and matching shard files under
+     `.github/ai-lessons/` for previously logged mistakes
 
 2. **Determine the severity.**
    - **Critical:** weakened or removed a security gate, introduced a secret, or proposed adding a dependency without the secure pipeline.
@@ -36,7 +37,9 @@ Prevent repeated mistakes and continuously improve the AI customization files.
    - Add a rule to the relevant `.github/instructions/*.md` if it is domain-specific.
    - Update the matching `.github/agents/*.agent.md` if it concerns that agent's scope.
 
-5. **Log the lesson.** Append a concise entry to `.github/ai-lessons-learned.md`:
+5. **Log the lesson.** Follow the `record-lesson` skill: a shard file under
+   `.github/ai-lessons/<AAAA-MM>/` plus one index line in
+   `.github/ai-lessons-learned.md`:
    - Date.
    - Rule violated.
    - Affected file(s).
@@ -56,13 +59,13 @@ Prevent repeated mistakes and continuously improve the AI customization files.
    first-time mistake.
 
 6. **Review the log periodically.** At the end of each phase or before a release, scan
-   `.github/ai-lessons-learned.md` for clusters of similar mistakes and update the top-level
+   `.github/ai-lessons/` shard files for clusters of similar mistakes and update the top-level
    instructions accordingly.
 
 ## Completion Criteria
 
 - The immediate issue is fixed and validated.
-- The root cause is documented in `.github/ai-lessons-learned.md`.
+- The root cause is documented as a shard file, indexed in `.github/ai-lessons-learned.md`.
 - Recurring issues have a corresponding update in instructions or agents.
 
 ## Output

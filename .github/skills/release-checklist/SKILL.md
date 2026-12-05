@@ -23,7 +23,7 @@ the repository (it is a scratch artifact, not a deliverable).
    the gates and their evidence. Create an isolated worktree (the session's
    isolation feature or `git worktree add`) and run `git fetch --all --prune`
    BEFORE cutting the release branch from `origin/dev`. Rule added on
-   2026-11-05 — see `.github/ai-planning/DECISIONS.md`.
+   2026-11-05 — see the ADR index in `.github/ai-planning/DECISIONS.md`.
 
 2. **Confirm .github/ai-planning/TODO.md is release-ready.** No open P0/P1 items should remain.
 

@@ -4,22 +4,22 @@
 > project plan. AI assistants must read it at the start of every session or
 > when the user asks to resume/review the plan. Do not rely on session memory.
 >
-> Last updated: 2026-12-04
+> Last updated: 2026-12-05
 
 ## TL;DR
 
-**Estado:** v1.1.1 publicada (2026-11-12). 12 camadas de defesa, 1065
-testes, ~96% cobertura, 93 arquivos de defesa verificados, zero P0/P1
-abertos. **Fase M.2 em andamento:** dogfooding real no blueprint Astro 7.4
-do mantenedor (adotado 2026-12-04; suite 633/633, CI próprio com 9 jobs,
-site no ar no GitHub Pages). O dogfooding rendeu 7 correções no toolkit
-(PRs #91–#97: marcador CommonJS para adotantes `type=module`, hash do hook
-no `.sca-defence.config.json`, known-dead-urls + check-secrets-ignore
-adotados, `failOnUnknown` ressuscitado, badge skip para adotantes).
+**Estado:** v1.1.1 publicada (2026-11-12). 12 camadas de defesa, 1111
+testes, ~96% cobertura, 95 arquivos de defesa verificados, zero P0/P1
+abertos. **Fase M.2 entregue (2026-12-05):** dogfooding no Astro blueprint
+(9 achados corrigidos, PRs #91–#104) + relatório (#105) +
+`create-defended-project.js` provado E2E no lscad-test-new-project-from-scratch
+(#106; CI de 7 jobs verde no primeiro run). **M.3 em refinamento:** review
+completo da infra de AI antes de exportar — registros longos viraram
+índice+shards (plan-history, DECISIONS, lessons) com skills de registro.
 
-**Próximo marco — Fase M (v1.2.0):** backlog do dogfooding (ver TODO.md),
-relatório M.2, `create-defended-project.js` (M.2) e scaffolding de infra
-AI (M.3). P3s restantes são deferidos com justificativa (ver TODO.md).
+**Próximo marco — Fase M (v1.2.0):** M.3 (scaffold-ai-infra + discovery),
+depois release v1.2.0. P3s restantes são deferidos com justificativa
+(ver TODO.md).
 
 **Pronto para divulgação:** o projeto está pronto desde a v1.0.0; o backlog
 não é bloqueio (o que existe funciona, é verificado e se auto-corrige).

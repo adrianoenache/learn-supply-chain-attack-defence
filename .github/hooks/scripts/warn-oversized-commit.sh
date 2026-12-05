@@ -15,7 +15,7 @@
 # Output: '{}' to proceed silently, or an additionalContext advisory.
 #
 # Thresholds (overridable via env, primarily so tests stay small; the
-# defaults are policy and are justified in .github/ai-planning/DECISIONS.md, ADR 2026-11-03):
+# defaults are policy and are justified in .github/ai-planning/decisions/ (ADR 2026-11-03):
 #   WARN_COMMIT_MAX_FILES   (default 8)   — staged file count
 #   WARN_COMMIT_MAX_LINES   (default 400) — added + deleted lines
 #   WARN_COMMIT_MAX_DOMAINS (default 2)   — distinct path domains, where

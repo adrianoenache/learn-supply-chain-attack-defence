@@ -21,8 +21,9 @@ action.
    stored or offer to create it.
 2. Read `.github/ai-planning/TODO.md` to confirm which items are open.
 3. Read `.github/ai-planning/PROJECT_STATUS_REPORT.md` to understand the latest assessment.
-4. Read `.github/ai-planning/DECISIONS.md` to recover *why* past choices were made (not just what
-   was done).
+4. Read `.github/ai-planning/DECISIONS.md` — the ADR index (newest first) — and open
+   only the shard files under `decisions/` relevant to the current work, to recover
+   *why* past choices were made (not just what was done).
 5. Summarize the current phase, open blockers, and next steps for the user.
 6. Only then proceed with implementation.
 
@@ -31,11 +32,13 @@ action.
 When a work session ends (or the user asks to wrap up), review what happened
 and persist what deserves to survive the session:
 
-1. **Decisions** — any "we chose X over Y because Z" goes to `.github/ai-planning/DECISIONS.md`
-   using the ADR format defined there (date, decision, context, rejected
-   alternative, consequences).
-2. **Mistakes and corrections** — recurring errors or rule violations go to
-   `.github/ai-lessons-learned.md` (see the `self-review` skill). **This step
+1. **Decisions** — any "we chose X over Y because Z" goes to a new shard under
+   `.github/ai-planning/decisions/<AAAA-MM>/` plus one index line in
+   `DECISIONS.md`, using the `record-decision` skill (template + ADR format).
+2. **Mistakes and corrections** — recurring errors or rule violations go to a new
+   shard under `.github/ai-lessons/<AAAA-MM>/` plus one index line in
+   `.github/ai-lessons-learned.md`, using the `record-lesson` skill (see also
+   `self-review`). **This step
    is a required checkpoint, not a recommendation:** state explicitly
    "lessons recorded: yes / none this session" when wrapping up. If a mistake
    happened and was not yet logged at the moment it was fixed (the 2026-12-01
