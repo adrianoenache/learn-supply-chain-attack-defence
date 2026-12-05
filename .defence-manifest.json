@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "installedAt": "2026-12-05T16:06:45.399Z",
+  "installedAt": "2026-12-05T16:30:18.362Z",
   "files": [
     {
       "path": ".npmrc",
@@ -36,11 +36,11 @@
     },
     {
       "path": "tools/add-package.js",
-      "hash": "77badf3c6af050bc52b0c70eab95d1be9cd718069bccc0609c948751d8286cd1"
+      "hash": "398870f158a15186b4ed7ff5386a1b3c6d668086c51fa1b1e4534261b70b8913"
     },
     {
       "path": "tools/add-package.test.js",
-      "hash": "f6be2146afedc16498d7ab48f80f9e23f709c5bfcf00000d09d5aa2ea14be33d"
+      "hash": "4baa1f6f673184a644a65866bd18ef88f6f3d251d1f364dc1d40edf18fac4cf1"
     },
     {
       "path": "tools/analyze-lifecycle-scripts.js",
@@ -180,7 +180,7 @@
     },
     {
       "path": "tools/install-defences.js",
-      "hash": "b1ff95da4683531e0a9972edc82809ccdae1a2810a0bf8a440c8d4ea893cc961"
+      "hash": "4b58013ddd6ee257b3f46240c2ec18cd9c03fef543bd889eb3b163c67bc6686d"
     },
     {
       "path": "tools/monitor-install.js",
@@ -192,7 +192,7 @@
     },
     {
       "path": "tools/install-defences.test.js",
-      "hash": "7209c2da3beebfc0c1535eb7e2b48ee6e36be110494da643b79679827c5365e0"
+      "hash": "887f2e0dfdf3d51d4d1fc79015a5c4242e4de8b2ea25ac2bb95dc3ad84fce6b5"
     },
     {
       "path": "tools/integration.test.js",
