@@ -83,6 +83,14 @@ describe('normalizeLicense', () => {
   test('lowercases and trims', async () => {
     assert.equal(normalizeLicense('  MIT  '), 'mit')
   })
+
+  test('normalizes SPDX -or-later / -only variants to the listed family', async () => {
+    // The policy lists carry the family name (e.g. LGPL-3.0); packages
+    // increasingly declare the explicit SPDX variants (sharp/libvips do).
+    assert.equal(normalizeLicense('LGPL-3.0-or-later'), 'lgpl-3.0')
+    assert.equal(normalizeLicense('LGPL-3.0-only'), 'lgpl-3.0')
+    assert.equal(normalizeLicense('Apache-2.0'), 'apache-2.0')
+  })
 })
 
 describe('classifySingleLicense', () => {
@@ -92,6 +100,15 @@ describe('classifySingleLicense', () => {
 
   test('prohibits GPL-3.0', async () => {
     assert.equal(classifySingleLicense('GPL-3.0').status, 'prohibited')
+  })
+
+  test('applies the family policy to SPDX variants (prohibited side)', async () => {
+    // Fase M.2 dogfooding: sharp-libvips declared LGPL-3.0-or-later and fell
+    // into "unknown" instead of matching the LGPL-3.0 policy entry.
+    assert.equal(
+      classifySingleLicense('LGPL-3.0-or-later').status,
+      'prohibited',
+    )
   })
 
   test('flags unknown license', async () => {
