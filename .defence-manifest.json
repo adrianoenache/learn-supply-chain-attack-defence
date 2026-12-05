@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "installedAt": "2026-12-05T01:10:06.495Z",
+  "installedAt": "2026-12-05T16:00:07.977Z",
   "files": [
     {
       "path": ".npmrc",
@@ -36,11 +36,11 @@
     },
     {
       "path": "tools/add-package.js",
-      "hash": "77badf3c6af050bc52b0c70eab95d1be9cd718069bccc0609c948751d8286cd1"
+      "hash": "398870f158a15186b4ed7ff5386a1b3c6d668086c51fa1b1e4534261b70b8913"
     },
     {
       "path": "tools/add-package.test.js",
-      "hash": "f6be2146afedc16498d7ab48f80f9e23f709c5bfcf00000d09d5aa2ea14be33d"
+      "hash": "4baa1f6f673184a644a65866bd18ef88f6f3d251d1f364dc1d40edf18fac4cf1"
     },
     {
       "path": "tools/analyze-lifecycle-scripts.js",
