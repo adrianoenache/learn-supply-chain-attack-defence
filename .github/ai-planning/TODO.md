@@ -26,23 +26,8 @@ independentes + deploy no Pages). Achados já corrigidos: PRs #91–#97.
 
 ### Achados do dogfooding M.2 (2026-12-04) — backlog
 
-- [ ] **(P2)** Mensagens de `add-package`/`check-licenses` apontam para
-  `package.json` (stale — é `.sca-defence.config.json`) e sugerem
-  `npm uninstall <pkg-recém-adicionado>` mesmo quando o ofensor é outro
-  pacote (caso lightningcss).
-- [ ] **(P2)** `install-defences.js` aborta diante de arquivo existente
-  byte-idêntico à fonte (caso `.npmrc` do Astro); deveria pular com aviso
-  em vez de exigir `--force` + backup inútil.
-- [ ] **(P2)** `.defence-profile.json` falta em `GITIGNORE_ENTRIES` (está no
-  `.gitignore` deste repo, mas não é propagado a adotantes).
-- [ ] **(P2)** `check-licenses`: normalizar variantes SPDX
-  (`LGPL-3.0-or-later` não casa com `LGPL-3.0`; cai como "unknown").
-- [ ] **(P2)** `check-md-links`: `ignoredDirs` casa só NOME de diretório
-  (não caminho) — documentar ou suportar paths; e links de ROTA de site
-  generators (Astro `src/pages`, `src/content`) precisam de convenção
-  documentada (o Astro ignora `pages`/`content` por ora).
-- [ ] **(P2)** Relatório de dogfooding M.2 (`docs/{en,pt-BR}/`), no modelo
-  do `dogfooding-m1-report.md`.
+Todos os achados foram corrigidos (PRs #91–#104) e o relatório foi escrito
+(`docs/{en,pt-BR}/dogfooding-m2-report.md`).
 
 ### Itens principais
 
