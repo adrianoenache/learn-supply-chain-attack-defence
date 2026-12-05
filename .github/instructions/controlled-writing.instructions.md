@@ -15,6 +15,10 @@ misinterpret rules.
 
 ## Rules
 
+0. **Clarity is never sacrificed.** When a budget, template, or format forces
+   a rule to become unclear, the constraint is wrong — recalibrate it (ADR
+   2026-12-05). A shorter rule that an agent misparses costs more than the
+   bytes it saved.
 1. **One meaning per term.** Pick one word per concept and use it everywhere
    (we say "gate", never alternating with "check/portão" in the same file).
    The [glossary](../../docs/en/glossary.md) is the controlled vocabulary.

@@ -40,6 +40,10 @@ Check the current conversation context before calling search or execution tools.
 
 When a change is user-facing, update both `docs/en/` and `docs/pt-BR/` in the same commit. Use the [glossary](../docs/en/glossary.md) for terminology.
 
+## Clarity First
+
+Never sacrifice clarity to fit a budget or a template. When a constraint forces unclear text, recalibrate the constraint — not the text (ADR 2026-12-05).
+
 ## No Secrets
 
 Never generate or embed secrets, tokens, or credentials; use documented fake placeholders.
