@@ -42,7 +42,7 @@ When a change is user-facing, update both `docs/en/` and `docs/pt-BR/` in the sa
 
 ## No Secrets
 
-Never generate or embed secrets, tokens, or credentials; use fake placeholders.
+Never generate or embed secrets, tokens, or credentials; use documented fake placeholders.
 
 ## Commit Granularity
 

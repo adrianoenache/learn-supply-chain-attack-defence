@@ -8,6 +8,7 @@
 
 ---
 
+- **2026-12-05** — Revisão da infra de AI + sharding + STE100 piloto → [`transversal/2026-12/2026-12-05.md`](plan-history/transversal/2026-12/2026-12-05.md)
 - **2026-12-04/05** — Fase M.2: dogfooding Astro + create-defended-project → [`fase-m/2026-12/2026-12-04.md`](plan-history/fase-m/2026-12/2026-12-04.md)
 - **2026-12-01** — Fase AI-5: reviews multi-AI + atribuição → [`fase-ai-5/2026-12/2026-12-01.md`](plan-history/fase-ai-5/2026-12/2026-12-01.md)
 - **2026-12-01** — Fase Q: gates próprios de qualidade → [`fase-q/2026-12/2026-12-01.md`](plan-history/fase-q/2026-12/2026-12-01.md)
