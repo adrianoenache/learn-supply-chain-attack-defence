@@ -20,7 +20,31 @@ que funciona · **Não quebra:** o que deve permanecer intacto.
 
 ## Roadmap — Fase M (alvo v1.2.0)
 
-Aguardando o projeto de teste **Astro 7.4** (em preparação pelo mantenedor).
+Dogfooding **iniciado em 2026-12-04**: defesas instaladas no blueprint Astro
+7.4 do mantenedor (suite adotada 633/633, pre-commit 12/12, CI com 9 jobs
+independentes + deploy no Pages). Achados já corrigidos: PRs #91–#97.
+
+### Achados do dogfooding M.2 (2026-12-04) — backlog
+
+- [ ] **(P2)** Mensagens de `add-package`/`check-licenses` apontam para
+  `package.json` (stale — é `.sca-defence.config.json`) e sugerem
+  `npm uninstall <pkg-recém-adicionado>` mesmo quando o ofensor é outro
+  pacote (caso lightningcss).
+- [ ] **(P2)** `install-defences.js` aborta diante de arquivo existente
+  byte-idêntico à fonte (caso `.npmrc` do Astro); deveria pular com aviso
+  em vez de exigir `--force` + backup inútil.
+- [ ] **(P2)** `.defence-profile.json` falta em `GITIGNORE_ENTRIES` (está no
+  `.gitignore` deste repo, mas não é propagado a adotantes).
+- [ ] **(P2)** `check-licenses`: normalizar variantes SPDX
+  (`LGPL-3.0-or-later` não casa com `LGPL-3.0`; cai como "unknown").
+- [ ] **(P2)** `check-md-links`: `ignoredDirs` casa só NOME de diretório
+  (não caminho) — documentar ou suportar paths; e links de ROTA de site
+  generators (Astro `src/pages`, `src/content`) precisam de convenção
+  documentada (o Astro ignora `pages`/`content` por ora).
+- [ ] **(P2)** Relatório de dogfooding M.2 (`docs/{en,pt-BR}/`), no modelo
+  do `dogfooding-m1-report.md`.
+
+### Itens principais
 
 - [ ] **M.2** `tools/create-defended-project.js`: scaffolding de projeto
   zerado com defesas completas, com opção de infra de AI incluída.
@@ -28,6 +52,12 @@ Aguardando o projeto de teste **Astro 7.4** (em preparação pelo mantenedor).
   zerados ou em andamento; avaliar o marketplace do VS Code como canal de
   distribuição (sinal 1.145: `enabledPlugins` gerenciado impede
   desinstalação).
+
+## Manutenção
+
+- [ ] **(P2)** `actions/setup-node` 7.0.0 → 7.1.0 pendente: a PR de
+  dependabot (#44) foi fechada sem merge em 2026-11-12. Passar pelo fluxo
+  `defence:update-check` → quarentena → `defence:update` quando elegível.
 
 ## Fase AI-5 — Reviews multi-AI + atribuição (alvo v1.2.x)
 
