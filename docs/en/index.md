@@ -72,6 +72,7 @@ This repository is a practical learning environment for understanding and applyi
 - [Release checklist](release-checklist.md)
 - [References](references.md)
 - [Adopting in other projects](adopting-in-other-projects.md)
+- [create-defended-project](tools/create-defended-project.md) — scaffold a new zeroed project with the full defence stack.
 - [Dogfooding report (Fase M.1)](dogfooding-m1-report.md) — what installing into a real pre-existing project surfaced, and the fixes it produced.
 - [Dogfooding report (Fase M.2)](dogfooding-m2-report.md) — adopting into a modern ESM-first Astro project with its own CI/CD: 9 findings, all fixed (PRs #91–#104).
 

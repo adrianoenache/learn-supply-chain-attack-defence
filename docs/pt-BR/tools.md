@@ -64,6 +64,7 @@ Todos os scripts customizados ficam em `tools/` e usam apenas módulos nativos d
 | `generate-sbom.js` | Gera um SBOM CycloneDX 1.4 JSON a partir do `package-lock.json`. | [generate-sbom](tools/generate-sbom.md) |
 | `generate-trust-report.js` | CLI do dashboard de trust score; emite relatórios em tabela, JSON ou Markdown. | [generate-trust-report](tools/generate-trust-report.md) |
 | `install-defences.js` | Copia as defesas para outro projeto Node.js e escreve o manifesto. | [install-defences](tools/install-defences.md) |
+| `create-defended-project.js` | Cria um projeto zerado com a pilha de defesa completa (package.json, ferramentas, manifesto). | [create-defended-project](tools/create-defended-project.md) |
 | `monitor-install.js` | Wrapper de CLI para executar qualquer comando `npm install`/`ci` sob monitoramento de processos. | [monitor-install](tools/monitor-install.md) |
 | `run-audit-with-retry.js` | Wrapper para `npm audit` com retry em erros transitórios de rede. | [run-audit-with-retry](tools/run-audit-with-retry.md) |
 | `setup-bootstrap.js` | Realiza a primeira instalação controlada quando `package-lock.json` está ausente. | [setup-bootstrap](tools/setup-bootstrap.md) |

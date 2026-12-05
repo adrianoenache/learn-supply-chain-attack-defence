@@ -31,8 +31,14 @@ Todos os achados foram corrigidos (PRs #91–#104) e o relatório foi escrito
 
 ### Itens principais
 
-- [ ] **M.2** `tools/create-defended-project.js`: scaffolding de projeto
-  zerado com defesas completas, com opção de infra de AI incluída.
+- [x] **M.2** `tools/create-defended-project.js`: scaffolding de projeto
+  zerado com defesas completas — **entregue 2026-12-05**: package.json com
+  engines exatas + scripts/pins lidos do repo (nada hardcoded), toolset via a
+  mesma `FILES_TO_COPY` do instalador, manifesto com hashes finais, hash do
+  hook no `.sca-defence.config.json`, `--dry-run`/`--force` (templates do
+  GitHub). Dogfooding: `lscad-test-new-project-from-scratch` — suite adotada
+  646/646, pre-commit 12/12, CI de 7 jobs verde no primeiro run. A opção de
+  infra de AI ficou para a M.3.
 - [ ] **M.3** Scaffolding exclusivo da infra de AI (`.github/`) para projetos
   zerados ou em andamento; avaliar o marketplace do VS Code como canal de
   distribuição (sinal 1.145: `enabledPlugins` gerenciado impede

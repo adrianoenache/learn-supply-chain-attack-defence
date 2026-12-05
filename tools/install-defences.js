@@ -103,6 +103,11 @@ const FILES_TO_COPY = [
   'tools/monitor-install.js',
   'tools/monitor-install.test.js',
   'tools/install-defences.test.js',
+  // The zeroed-project scaffolder is adoption surface too: a new project
+  // must be able to scaffold ANOTHER one (and the completeness test would
+  // flag it as drift otherwise).
+  'tools/create-defended-project.js',
+  'tools/create-defended-project.test.js',
   'tools/integration.test.js',
   'tools/run-audit-with-retry.js',
   'tools/run-audit-with-retry.test.js',
@@ -254,6 +259,22 @@ function resolveDevDependencies() {
     husky: devDeps.husky ?? DEV_DEPENDENCIES_TO_ADD.husky,
     '@biomejs/biome':
       devDeps['@biomejs/biome'] ?? DEV_DEPENDENCIES_TO_ADD['@biomejs/biome'],
+  }
+}
+
+// Reads this repository's engine pins for scaffolding new projects. They are
+// written as exact pins ("=" operator): a freshly scaffolded project is fully
+// controlled by its author, so the exact-pin adopter policy applies
+// (ADR 2026-12-04), matching .nvmrc and engine-strict.
+function resolveEnginesExact() {
+  const sourcePkg = JSON.parse(
+    fs.readFileSync(path.join(SOURCE_DIR, 'package.json'), 'utf8'),
+  )
+  const strip = (range) =>
+    String(range ?? '').replace(/^(>=|<=|>|<|=|~|\^)\s*/, '')
+  return {
+    node: `=${strip(sourcePkg.engines?.node ?? '')}`,
+    npm: `=${strip(sourcePkg.engines?.npm ?? '')}`,
   }
 }
 
@@ -648,4 +669,7 @@ module.exports = {
   updateLocalManifest,
   FILES_TO_COPY,
   EXCLUDED_FROM_ADOPTION,
+  SCRIPTS_TO_ADD,
+  resolveDevDependencies,
+  resolveEnginesExact,
 }
