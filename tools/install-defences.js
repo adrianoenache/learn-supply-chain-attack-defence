@@ -348,6 +348,14 @@ function copyFile(src, dest, force, dryRun) {
   const sourceHash = verifySourceIntegrity(src)
 
   if (fs.existsSync(dest)) {
+    // Byte-identical destinations are already adopted — skipping is the
+    // expected path (e.g. a target that copied .npmrc by hand beforehand).
+    // Requiring --force + a backup would punish preparation (Fase M.2
+    // dogfooding: the Astro blueprint carries this project's .npmrc).
+    if (sha256File(dest) === sourceHash) {
+      console.log(`  Skipped ${dest} — already identical to source`)
+      return
+    }
     if (!force) {
       throw new Error(
         `File already exists: ${dest}. Use --force to overwrite (backup will be created).`,
