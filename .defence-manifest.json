@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "installedAt": "2026-12-05T17:04:52.984Z",
+  "installedAt": "2026-12-05T17:35:17.698Z",
   "files": [
     {
       "path": ".npmrc",
@@ -180,7 +180,7 @@
     },
     {
       "path": "tools/install-defences.js",
-      "hash": "4b58013ddd6ee257b3f46240c2ec18cd9c03fef543bd889eb3b163c67bc6686d"
+      "hash": "815501cc268a37cd480d009cac68d660bdedc6b7338b1dc896e2423a02884ef2"
     },
     {
       "path": "tools/monitor-install.js",
@@ -193,6 +193,14 @@
     {
       "path": "tools/install-defences.test.js",
       "hash": "887f2e0dfdf3d51d4d1fc79015a5c4242e4de8b2ea25ac2bb95dc3ad84fce6b5"
+    },
+    {
+      "path": "tools/create-defended-project.js",
+      "hash": "1ea54a8644460193936a969aaac0be057981958d4276c4ddc74e64d55126314f"
+    },
+    {
+      "path": "tools/create-defended-project.test.js",
+      "hash": "5f059d2d5ae73e253fbe1163ee5889a7da7035ca1a44233858a55d17a2ee88c8"
     },
     {
       "path": "tools/integration.test.js",
