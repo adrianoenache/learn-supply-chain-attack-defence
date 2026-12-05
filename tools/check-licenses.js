@@ -87,7 +87,20 @@ function parseCliArgs(argv = process.argv.slice(2)) {
 // ---------------------------------------------------------------------------
 
 function normalizeLicense(expression) {
-  return expression.toString().trim().replace(/\s+/g, ' ').toLowerCase()
+  return (
+    expression
+      .toString()
+      .trim()
+      .replace(/\s+/g, ' ')
+      .toLowerCase()
+      // SPDX suffix normalization: "LGPL-3.0-or-later" and "LGPL-3.0-only" are
+      // variants of the LGPL-3.0 family the policy lists refer to. Keeping
+      // them distinct made every sharp/libvips binary land in "unknown"
+      // (Fase M.2 dogfooding in the Astro blueprint), drowning real findings
+      // in noise. The policy decision stays in the config lists — this only
+      // aligns the identifier family.
+      .replace(/-(or-later|only)\b/g, '')
+  )
 }
 
 function classifyLicense(expression) {
