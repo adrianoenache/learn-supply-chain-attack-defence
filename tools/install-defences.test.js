@@ -261,6 +261,10 @@ describe('install-defences', () => {
       const gitignore = fs.readFileSync(path.join(target, '.gitignore'), 'utf8')
       assert.ok(gitignore.includes('.defence-update-check.json'))
       assert.ok(gitignore.includes('.cache/'))
+      assert.ok(
+        gitignore.includes('.defence-profile.json'),
+        'profiler output must be gitignored in the target',
+      )
       // The known-dead-URLs list ships with the adopted test fixtures.
       assert.ok(
         fs.existsSync(path.join(target, '.github', 'known-dead-urls.md')),

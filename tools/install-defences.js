@@ -292,6 +292,10 @@ const GITIGNORE_ENTRIES = [
   'lifecycle-monitor-report.md',
   'trust-report.md',
   'sbom.json',
+  // Tool-run profiling output (tools/lib/profiler.js); this repository lists
+  // it in its own .gitignore but the installer forgot to propagate it —
+  // Fase M.2 dogfooding left it untracked in the Astro blueprint.
+  '.defence-profile.json',
 ]
 
 function parseArgs(argv) {
