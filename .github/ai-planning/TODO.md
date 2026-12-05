@@ -9,7 +9,10 @@ Priorities: `P0` (critical/blocking) → `P1` (important) → `P2` (improvement)
 
 **Spec de 3 campos (P0/P1):** itens P0/P1 carregam no corpo a spec mínima
 antes da execução — **Faz:** o que a mudança faz · **Prova:** como sabemos
-que funciona · **Não quebra:** o que deve permanecer intacto.
+que funciona · **Não quebra:** o que deve permanecer intacto. **Ciclo de
+vida** (`.github/instructions/spec-lifecycle.instructions.md`): a PR responde
+a **Prova** com evidência real (comandos + resultados), e a spec concluída
+é arquivada — sai daqui; o registro durável é o shard no plan-history.
 
 > **Regra de higiene (2026-11-12):** uma seção datada ("Próximos passos de
 > <data>", "Fila de <data>") morre quando seu último item fecha — ela nunca
@@ -49,6 +52,15 @@ Todos os achados foram corrigidos (PRs #91–#104) e o relatório foi escrito
 - [ ] **(P2)** `actions/setup-node` 7.0.0 → 7.1.0 pendente: a PR de
   dependabot (#44) foi fechada sem merge em 2026-11-12. Passar pelo fluxo
   `defence:update-check` → quarentena → `defence:update` quando elegível.
+- [ ] **(P2)** Revisão editorial STE100 da documentação bilíngue: a convenção
+  `controlled-writing.instructions.md` (2026-12-05) é obrigatória para texto
+  voltado à AI; aplicar o mesmo espírito (termos únicos, frases curtas,
+  imperativos) aos docs para humanos (`docs/{en,pt-BR}/`), em passes por
+  seção, sem quebrar os pares EN/PT. Avaliar primeiro numa página piloto e
+  medir o ganho antes de varrer tudo.
+- [ ] **(P3)** Análise de otimização do CHANGELOG.md: fora do formato
+  shardado (padrão de ecossistema), mas avaliar se cabe um padrão mais
+  estrito de escrita (seções fixas, uma linha por mudança, link para PR).
 
 ## Fase AI-5 — Reviews multi-AI + atribuição (alvo v1.2.x)
 
@@ -111,11 +123,10 @@ Decisão do mantenedor (2026-12-01).
 
 ## Referências conceituais (abstração, sem novas dependências)
 
-- [ ] **P2 — OpenSpec: ciclo de vida da spec** — referência adicionada em
-  `references.md` (EN/PT, 2026-12-02). **Resta:** estender a convenção do
-  spec de 3 campos com o fechamento do loop — verify (a implementação bate
-  com a spec) e archive (spec concluída é arquivada). Documentar, não
-  instalar.
+- [x] **P2 — OpenSpec: ciclo de vida da spec** — **concluído 2026-12-05**:
+  convenção `spec-lifecycle.instructions.md` fecha o loop (a PR responde
+  Prova com evidência; spec concluída é arquivada no plan-history). Sem
+  instalação — convenção documentada, como decidido.
 - [x] **P3 — CAISI AI Agent Containment + STE100 em references.md** —
   **concluído 2026-12-02** (EN/PT, com notas de abstração: containment valida
   a fronteira APPA/hooks; STE100 inspira a convenção de escrita controlada).
