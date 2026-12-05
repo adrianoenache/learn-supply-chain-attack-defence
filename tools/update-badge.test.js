@@ -314,6 +314,12 @@ describe('update-badge', () => {
         throw new Error(`exit ${code}`)
       },
       readmePath: README_PATH,
+      // Pin the policy explicitly: without loadConfig the test reads the
+      // HOST's .sca-defence.config.json, so it failed in adopters (where
+      // updateBadge.required defaults to false) while passing here — the
+      // host-coupled-test class from the Fase M.1 lessons, found again in
+      // the Fase M.2 Astro dogfooding.
+      loadConfig: () => ({ updateBadge: { required: true } }),
     })
 
     try {

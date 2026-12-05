@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "installedAt": "2026-12-05T00:07:18.474Z",
+  "installedAt": "2026-12-05T00:33:45.973Z",
   "files": [
     {
       "path": ".npmrc",
@@ -216,7 +216,7 @@
     },
     {
       "path": "tools/update-badge.test.js",
-      "hash": "d3caf1d1b5cac094ac631931b163680258d6a8588a3e083889448f06bb6a32c0"
+      "hash": "ab62a8690407774d2c82f509b24fcd71b2a1736b828fbac2f2e192f98a1fad12"
     },
     {
       "path": "tools/update-engines.js",
