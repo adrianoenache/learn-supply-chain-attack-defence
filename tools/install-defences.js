@@ -41,6 +41,12 @@ const SOURCE_DIR = path.resolve(__dirname, '..')
 const FILES_TO_COPY = [
   '.npmrc',
   '.sca-defence.config.json',
+  // False-positive list for the intentionally secret-like fixtures inside
+  // the adopted test files (AWS/GitHub/npm example tokens). Without it,
+  // the adopted secret scan flags our own test fixtures — found in the
+  // Fase M.2 dogfooding: the Astro blueprint's CI Secret Scan job went red
+  // on tools/check-secrets.test.js (2026-12-04).
+  '.check-secrets-ignore',
   // The adopted test files contain intentionally dead fixture URLs
   // (evil.example.com, example.invalid) that the external-URL gate would
   // flag in every adopter; the known-dead list is part of the adopted

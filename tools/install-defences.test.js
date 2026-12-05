@@ -266,6 +266,11 @@ describe('install-defences', () => {
         fs.existsSync(path.join(target, '.github', 'known-dead-urls.md')),
         'known-dead-urls.md copied for the adopted test fixtures',
       )
+      // The secret-scanner ignore list ships with the adopted test fixtures.
+      assert.ok(
+        fs.existsSync(path.join(target, '.check-secrets-ignore')),
+        '.check-secrets-ignore copied for the adopted test fixtures',
+      )
     } finally {
       cleanup(target)
     }
