@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "installedAt": "2026-12-04T23:49:58.557Z",
+  "installedAt": "2026-12-05T00:00:20.321Z",
   "files": [
     {
       "path": ".npmrc",
@@ -9,6 +9,10 @@
     {
       "path": ".sca-defence.config.json",
       "hash": "b67267d77838e07ab26d3f634c6901cf754ed27bf0cf9c5c53d5e899128e2afb"
+    },
+    {
+      "path": ".github/known-dead-urls.md",
+      "hash": "0f452862419a871eaec312ecd2bc1bb6fa0284f34e46a77f5dfc11ecd838e25a"
     },
     {
       "path": ".husky/pre-commit",
@@ -172,7 +176,7 @@
     },
     {
       "path": "tools/install-defences.js",
-      "hash": "0408abde4e431b35f5477d0d0f89aaec3fac554b560e16dd5a7e9196eac66c72"
+      "hash": "59fd094bcb867d065f262bf3c4c38d1abcb435fc5692f33baa6d28c4f9ab8ca6"
     },
     {
       "path": "tools/monitor-install.js",
@@ -184,7 +188,7 @@
     },
     {
       "path": "tools/install-defences.test.js",
-      "hash": "5db4fb84e5ed3dd9793e1a7bf24556b0c435256d24e8f4581ebb7d7bc8d97a42"
+      "hash": "1a98976f17eefa445c8aac1e0f19b1cfb6c200ff843f02d3be7b9d31581c6128"
     },
     {
       "path": "tools/integration.test.js",

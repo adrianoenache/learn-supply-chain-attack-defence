@@ -41,6 +41,12 @@ const SOURCE_DIR = path.resolve(__dirname, '..')
 const FILES_TO_COPY = [
   '.npmrc',
   '.sca-defence.config.json',
+  // The adopted test files contain intentionally dead fixture URLs
+  // (evil.example.com, example.invalid) that the external-URL gate would
+  // flag in every adopter; the known-dead list is part of the adopted
+  // surface so the gate can tell fixtures from real rot (Fase M.2
+  // dogfooding, 2026-12-04: the adopted pre-commit failed on them).
+  '.github/known-dead-urls.md',
   '.husky/pre-commit',
   '.husky/post-merge',
   'biome.json',
