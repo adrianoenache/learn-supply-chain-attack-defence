@@ -25,7 +25,8 @@ Lessons live under `.github/ai-lessons/` — they are learning, not planning.
 1. **Recurrence?** If the mistake matches an existing lesson, edit THAT file:
    add a `- **Recurrence YYYY-MM-DD:** …` bullet. Do not create a new file.
    After the third recurrence, promote the habit to
-   `.github/copilot-instructions.md` (respecting the 3 KB budget) or the
+   `.github/copilot-instructions.md` (respecting the always-on budget: ≤3 KB
+   preferred, 4 KB hard ceiling) or the
    matching `.github/instructions/` file.
 2. **New lesson:** create the file from the template below and add ONE index
    line at the top of the list in `.github/ai-lessons-learned.md`:
