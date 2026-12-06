@@ -26,6 +26,11 @@ commit", every finished task ends with:
    (`git ls-remote origin <branch>`) before you hand out the compare link —
    a failed push piped through `tail` looks like success (2026-11-12
    incident: a PR link was delivered for a branch that was never pushed).
+   **Rebase and re-validate before every merge when the queue moved** — after
+   any sibling PR merges, rebase open PRs onto the new `dev`, regenerate
+   `.defence-manifest.json` LAST (lesson 2026-12-05), and re-run the gates.
+   This project hashes its own files, so the conflict risk is structural,
+   not incidental.
 
 For routine deliverables, do not stop at "should I commit?" — commit.
 
