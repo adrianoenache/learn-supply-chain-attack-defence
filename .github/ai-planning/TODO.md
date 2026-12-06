@@ -49,6 +49,13 @@ Todos os achados foram corrigidos (PRs #91–#104) e o relatório foi escrito
 
 ## Manutenção
 
+- [ ] **(P2, recorrente — pré-release)** Revisão integral da infra de AI antes
+  de cada release: ler linha a linha todos os arquivos de `.github/`
+  (instructions, skills, agents, hooks) e reportar veredito por arquivo.
+  Origem: o review completo de 2026-12-06 pegou 10 achados invisíveis às
+  varreduras por padrão (drift semântico, snippets quebrados em docs,
+  referências stale, números congelados). Executar com a regra
+  "Review Requests" do copilot-instructions.
 - [ ] **(P2)** `actions/setup-node` 7.0.0 → 7.1.0 pendente: a PR de
   dependabot (#44) foi fechada sem merge em 2026-11-12. Passar pelo fluxo
   `defence:update-check` → quarentena → `defence:update` quando elegível.
