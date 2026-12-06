@@ -11,8 +11,8 @@ Orchestrates the project's five AI code-review axes into one pass with a
 single consolidated report. Each axis has a dedicated skill or tool; this
 skill defines the order, the hand-offs, and the output format.
 
-If no target was specified with the invocation, ask the user which files,
-directory, or diff to review before proceeding.
+When the invocation did not name a target, ask the user which files,
+directory, or diff to review before you proceed.
 
 ## Axes and order
 
