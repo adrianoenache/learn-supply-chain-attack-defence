@@ -6,7 +6,7 @@ argument-hint: "[behavior change description]"
 
 # Bilingual Documentation Update Skill
 
-Use this skill whenever user-facing behavior changes and documentation needs to be updated in both English and Portuguese.
+Use this skill whenever user-facing behavior changes. Update the documentation in both English and Portuguese.
 
 ## Goal
 
@@ -14,11 +14,11 @@ Keep `docs/en/` and `docs/pt-BR/` synchronized, accurate, and cross-linked.
 
 ## Procedure
 
-1. **Identify the behavior change.** Use the change description provided with the
-   invocation; if none was provided, ask the user which behavior change should be
-   documented. Determine which docs need updating: README, security layer pages,
+1. **Identify the behavior change.** Use the change description provided with
+   the invocation; when none was provided, ask the user which behavior change to
+   document. Identify which docs need updating: README, security layer pages,
    tools page, quick reference, architecture, setup, testing, git-hooks,
-   dependencies, or adoption guide.
+   dependencies, or the adoption guide.
 
 2. **Update the English version first.** Make the factual changes in `docs/en/...`.
 

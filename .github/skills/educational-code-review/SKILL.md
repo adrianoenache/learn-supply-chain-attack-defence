@@ -7,11 +7,11 @@ argument-hint: "[files to review]"
 # Educational Code Review Skill
 
 Use this skill to review code as a learning resource. The goal is clarity,
-maintainability, and teaching value, not just correctness.
+maintainability, and teaching value — not just correctness.
 
 ## Goal
 
-Ensure code and tests are understandable by someone learning supply-chain defense.
+Make code and tests understandable to someone learning supply-chain defense.
 
 If no files were specified with the invocation, ask the user which files to
 review before proceeding.

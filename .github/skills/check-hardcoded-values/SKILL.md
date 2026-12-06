@@ -6,7 +6,8 @@ disable-model-invocation: true
 ---
 # Check Hardcoded Values
 
-Audit the provided file for hardcoded values that should be configurable or need inline justification.
+Audit the provided file for hardcoded values that should be configurable or
+that need inline justification.
 
 ## Context
 

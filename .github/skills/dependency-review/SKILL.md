@@ -5,15 +5,18 @@ description: Validate that a new or changed dependency meets the project's suppl
 
 # Dependency Review Skill
 
-Use this skill when a new dependency is proposed or when dependency-related code changes.
+Use this skill when a new dependency is proposed, or when dependency-related
+code changes.
 
 ## Goal
 
-Validate that any new dependency meets the project's supply-chain security requirements before it is committed.
+Validate that every new dependency meets the project's supply-chain security
+requirements before it is committed.
 
 ## Procedure
 
-1. **Verify the dependency was added through the secure wrapper.** The correct command is:
+1. **Verify that the dependency was added through the secure wrapper.** The
+   correct command is:
 
    ```bash
    npm run defence:add -- <name>@<version>

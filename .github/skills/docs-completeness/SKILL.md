@@ -6,12 +6,12 @@ context: fork
 
 # Docs Completeness Skill
 
-Use this skill to verify that documentation is complete, bilingual, and internally
-consistent.
+Use this skill to verify that the documentation is complete, bilingual, and
+internally consistent.
 
 ## Goal
 
-Ensure every user-facing change is discoverable in both English and Portuguese (BR).
+Make every user-facing change discoverable in both English and Portuguese (BR).
 
 ## Procedure
 
