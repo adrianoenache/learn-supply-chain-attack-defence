@@ -7,21 +7,21 @@ Applies to: `tools/**`, `tools/lib/**`, `docs/**`, `.github/**`
 ## Tools
 
 - Place new defense scripts in `tools/` with the naming pattern `<action>.js`.
-- Add the corresponding test file next to the tool: `<action>.test.js`.
+- Add the test file next to the tool: `<action>.test.js`.
 - Register new scripts in `package.json` under the `defence:*` prefix.
 
 ## Shared Libraries
 
 - Place reusable helpers in `tools/lib/`.
 - Use domain-specific filenames: `concurrency.js`, `formatters.js`, `cli.js`, etc.
-- Keep shared modules focused on a single responsibility.
+- Keep each shared module focused on a single responsibility.
 
 ## Documentation
 
-- Maintain identical structure between `docs/en/` and `docs/pt-BR/`.
-- Add new pages to both `index.md` files and to the quick-reference if the page
-  describes a commonly used command or concept.
-- Do not create a separate `docs/ai/` directory; AI guidance for humans belongs in
+- Keep the structure of `docs/en/` and `docs/pt-BR/` identical.
+- Add new pages to both `index.md` files; when the page describes a commonly
+  used command or concept, add it to the quick-reference too.
+- Do not create a separate `docs/ai/` directory. Put AI guidance for humans in
   `docs/en/ai-guidelines.md` and `docs/pt-BR/ai-guidelines.md`.
 
 ## AI Customizations
@@ -39,6 +39,7 @@ Applies to: `tools/**`, `tools/lib/**`, `docs/**`, `.github/**`
 
 ## Manifest and Indexes
 
-- New files must be discoverable from an index, manifest, or documentation page.
+- Make every new file discoverable from an index, a manifest, or a
+  documentation page.
 - When copied defense files change, regenerate `.defence-manifest.json` with
   `npm run defence:verify-defences:fix`.
