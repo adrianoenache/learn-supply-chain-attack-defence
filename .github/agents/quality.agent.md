@@ -54,7 +54,7 @@ lint/format conventions, native test patterns, hardcoded-values policy, and cove
 ## Review Checklist
 
 - [ ] `npm run lint` passes after the change.
-- [ ] `npm test` passes (299/299 expected).
+- [ ] `npm test` passes (compare the count with the README badge).
 - [ ] New or modified tests use `node:test` + `node:assert/strict`.
 - [ ] Subprocess tests have timeouts.
 - [ ] No new unconfigured magic numbers without inline justification.

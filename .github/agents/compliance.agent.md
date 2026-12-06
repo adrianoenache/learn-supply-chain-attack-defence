@@ -51,8 +51,9 @@ a licensing, SBOM, adoption-integrity, and versioning perspective.
 5. **Engine requirements** (`engines.node` and `engines.npm`) must be consistent across
    `package.json`, CI, and setup documentation.
 
-6. **Release checklist** must be followed before any tag. The release v1.0.0 is the last action,
-   only after .github/ai-planning/TODO.md is 100% complete, all tests pass, and docs are synchronized.
+6. **Release checklist** must be followed before any tag. A release is the last
+   action of a cycle, only after .github/ai-planning/TODO.md has no open P0/P1
+   items, all tests pass, and docs are synchronized.
 
 ## Review Checklist
 
