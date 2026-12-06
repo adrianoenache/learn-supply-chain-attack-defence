@@ -23,6 +23,8 @@ Keep entries concise; link to the phase/commit for detail.
 > Novo ADR: arquivo próprio (template na skill `record-decision`) + uma linha
 > aqui, sempre no topo da lista.
 
+- **2026-12-06** — Scheduled full reviews cover code and human docs, not only AI infra → [`2026-12/2026-12-06-review-cadence-code-and-docs.md`](decisions/2026-12/2026-12-06-review-cadence-code-and-docs.md)
+
 - **2026-12-05** — Clarity is never sacrificed; when it is, the constraint is wrong → [`2026-12/2026-12-05-clarity-is-never-sacrificed.md`](decisions/2026-12/2026-12-05-clarity-is-never-sacrificed.md)
 
 - **2026-10-05** — One-shot prompts become on-demand skills (VS Code 1.140) → [`2026-10/2026-10-05-one-shot-prompts-become-on-demand-skills-vs-code-1-140.md`](decisions/2026-10/2026-10-05-one-shot-prompts-become-on-demand-skills-vs-code-1-140.md)
