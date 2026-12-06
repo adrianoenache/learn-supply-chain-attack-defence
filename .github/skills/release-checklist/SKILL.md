@@ -51,17 +51,14 @@ the repository (it is a scratch artifact, not a deliverable).
 6. **When any defence file changed, regenerate `.defence-manifest.json`:**
 
    ```bash
-   node -e "
-   const { buildManifest, MANIFEST_NAME } = require('./tools/install-defences.js');
-   const fs = require('node:fs');
-   const path = require('node:path');
-   const manifest = buildManifest('.');
-   manifest.installedAt = new Date().toISOString();
-   fs.writeFileSync(path.join('.', MANIFEST_NAME), JSON.stringify(manifest, null, 2) + '\n');
-   console.log('Wrote', MANIFEST_NAME);
-   "
+   npm run defence:verify-defences:fix
    npm run defence:verify-defences
    ```
+
+   (The first command regenerates the manifest from the current tree; the
+   second proves it matches. Do not hand-roll `buildManifest` calls — the
+   installer's exports changed on 2026-12-04 and only the npm script is
+   stable surface.)
 
 7. **Open a pull request to `main`.** Wait for all GitHub Actions jobs to pass.
 
