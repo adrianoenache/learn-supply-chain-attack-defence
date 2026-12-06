@@ -14,6 +14,12 @@ Prevent repeated mistakes and improve the AI customization files continuously.
 
 ## Procedure
 
+0. **Scope the review completely.** When the request is "review X", list every
+   file in X's scope first, read each one line by line, and report a per-file
+   verdict (reviewed-clean, or changed with the reason). A pattern-based pass
+   (grep) may precede the review but is never a substitute for it, and is
+   never reported as a completed review (lesson 2026-12-06).
+
 1. **Identify the violated rule.** Use the AI output provided with the
    invocation; when none was provided, review the most recent AI output in the
    current conversation. Compare the output against:
