@@ -22,6 +22,7 @@ Each entry must be concise and actionable:
 > aqui, sempre no topo da lista (mais recente primeiro). Recorrências editam
 > o arquivo existente da lição, não criam nova.
 
+- **2026-12-06** — A pattern sweep is not a review; a review request means every file, every line → [`2026-12/2026-12-06-pattern-sweep-presented-as-full-review.md`](ai-lessons/2026-12/2026-12-06-pattern-sweep-presented-as-full-review.md)
 - **2026-12-05** — node:test default reporter hides child-process stdout/stderr → [`2026-12/2026-12-05-test-runner-pipes-away-child-output.md`](ai-lessons/2026-12/2026-12-05-test-runner-pipes-away-child-output.md)
 - **2026-12-05** — After a rebase that touches manifest-tracked files, regenerate the manifest LAST → [`2026-12/2026-12-05-after-a-rebase-that-touches-manifest-tracked-files-regenerat.md`](ai-lessons/2026-12/2026-12-05-after-a-rebase-that-touches-manifest-tracked-files-regenerat.md)
 - **2026-12-04** — Bash sessions start in the session cwd: every command for a sibling repo needs an explicit `cd` → [`2026-12/2026-12-04-bash-sessions-start-in-the-session-cwd-every-command-for-a-s.md`](ai-lessons/2026-12/2026-12-04-bash-sessions-start-in-the-session-cwd-every-command-for-a-s.md)

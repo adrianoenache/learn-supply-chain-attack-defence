@@ -40,6 +40,10 @@ Check the current conversation context before calling search or execution tools.
 
 When a change is user-facing, update both `docs/en/` and `docs/pt-BR/` in the same commit. Use the [glossary](../docs/en/glossary.md) for terminology.
 
+## Review Requests
+
+When the user asks for a review, read every file in scope, line by line. Report a per-file verdict: reviewed-clean, or changed with the reason. A pattern-based pass (grep) may precede a review; never present it as a completed review (lesson 2026-12-06).
+
 ## Clarity First
 
 Never sacrifice clarity to fit a budget or a template. When a constraint forces unclear text, recalibrate the constraint — not the text (ADR 2026-12-05).
