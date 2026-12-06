@@ -71,7 +71,7 @@ Performance agent for network resilience, caching, retry logic, concurrency, and
 
 ### project-evaluation
 
-Project-evaluation reviewer. Use this agent when assessing release readiness, updating PROJECT_STATUS_REPORT.md, reviewing TODO.md/.github/ai-planning/PLAN.md, or evaluating whether the project has reached a 10/10 quality score across security, code quality, performance, documentation, and AI-assisted development. Keywords: project evaluation, status report, release readiness, 10/10, quality score, TODO, PLAN, metrics, v1.0.0, conclusion, gates.
+Project-evaluation reviewer. Use this agent when assessing release readiness, updating PROJECT_STATUS_REPORT.md, reviewing TODO.md/.github/ai-planning/PLAN.md, or evaluating whether the project has reached a 10/10 quality score across security, code quality, performance, documentation, and AI-assisted development. Keywords: project evaluation, status report, release readiness, 10/10, quality score, TODO, PLAN, metrics, release, conclusion, gates.
 
 **Applies to:** `.github/ai-planning/PROJECT_STATUS_REPORT.md`, `.github/ai-planning/TODO.md`, `.github/ai-planning/PLAN.md`, `package.json`, `CHANGELOG.md`
 

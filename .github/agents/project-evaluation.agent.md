@@ -6,7 +6,7 @@ description: |
   whether the project has reached a 10/10 quality score across security, code quality,
   performance, documentation, and AI-assisted development.
   Keywords: project evaluation, status report, release readiness, 10/10, quality score,
-  TODO, PLAN, metrics, v1.0.0, conclusion, gates.
+  TODO, PLAN, metrics, release, conclusion, gates.
 applyTo:
   - ".github/ai-planning/PROJECT_STATUS_REPORT.md"
   - ".github/ai-planning/TODO.md"

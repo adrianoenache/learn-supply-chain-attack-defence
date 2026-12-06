@@ -1,6 +1,6 @@
 ---
 name: project-status-evaluation
-description: Evaluate project readiness for the v1.0.0 release by collecting real metrics (tests, coverage, lint, link checks) and checking for open P0 items. Use when asked for a status evaluation or a release-readiness verdict.
+description: Evaluate project readiness for the next release by collecting real metrics (tests, coverage, lint, link checks) and checking for open P0 items. Use when asked for a status evaluation or a release-readiness verdict.
 disable-model-invocation: true
 context: fork
 ---
@@ -11,7 +11,7 @@ Evaluate the current project status against the release readiness criteria.
 ## Context
 
 The project aims for a 10/10 quality score across security, code quality, performance,
-documentation, and AI-assisted development before planning release v1.0.0. The
+documentation, and AI-assisted development before planning a release. The
 authoritative plan is `.github/ai-planning/PLAN.md`.
 
 ## Task
