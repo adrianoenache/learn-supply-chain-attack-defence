@@ -39,16 +39,18 @@ clear, maintainable learning resource for supply-chain defense practitioners.
 3. **Justify every intentional hardcoded value.** Any literal threshold, regex length,
    timeout, or constant must have an inline comment explaining why it is not configurable.
 
-4. **Use descriptive names.** Variables and functions should reveal intent without
-   requiring the reader to reverse-engineer the code.
+4. **Use descriptive names.** Give variables and functions names that reveal
+   intent, without requiring the reader to reverse-engineer the code.
 
-5. **Link to defense layers when relevant.** If a check maps to a documented security
+5. **Link to defense layers when relevant.** When a check maps to a documented
+   security
    layer, reference it in a comment or error message.
 
 6. **Keep educational context.** Prefer explicit, easy-to-follow logic over clever
    one-liners. Add comments for non-obvious steps, especially security-sensitive ones.
 
-7. **Respect bilingual documentation.** If a change affects user-facing behavior,
+7. **Respect bilingual documentation.** When a change affects user-facing
+   behavior,
    update both `docs/en/` and `docs/pt-BR/`.
 
 ## Review Checklist
