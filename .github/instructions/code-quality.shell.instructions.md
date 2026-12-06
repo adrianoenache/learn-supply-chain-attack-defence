@@ -14,14 +14,14 @@ Do not edit inside the markers; add project-specific notes outside them.
 
 The rubric's five axes, specialized for shell:
 
-- **Structure/size** — one clear purpose per script; move reusable helpers to
-  a shared script and `source` it. Keep functions short enough to read in
+- **Structure/size** — one clear purpose per script; move reusable helpers
+  to a shared script and `source` it. Keep functions short enough to read on
   one screen.
 - **Clarity** — quote every variable (`"$VAR"`, never bare `$VAR`); use
   `printf '%s'`, not word-splitting `echo`; no dead code paths.
 - **Correctness/failure** — start with `#!/usr/bin/env bash` and
-  `set -euo pipefail` (or document why one flag is omitted). Every loop and
-  retry has a visible bound. Never swallow errors silently; use explicit
+  `set -euo pipefail` (or document why one flag is omitted). Give every loop
+  and retry a visible bound. Never swallow errors silently; use explicit
   `|| { … }` handling and tell the caller what failed.
 - **Security** — never `echo` secrets, tokens, or keys. Parse JSON with a
   real parser (the Node helper), not `sed`/`awk`. Treat hook input and file

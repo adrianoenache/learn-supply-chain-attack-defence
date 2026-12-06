@@ -9,7 +9,7 @@ description in `PLAN.md` that will drive code changes.
 
 ## The spec (write before executing)
 
-Every P0/P1 item carries the minimal spec in its body:
+Write the minimal spec in the body of every P0/P1 item:
 
 - **Faz:** what the change does.
 - **Prova:** how we know it works (the gate/test/evidence that will show it).
@@ -20,14 +20,14 @@ Every P0/P1 item carries the minimal spec in its body:
 The 3 fields alone leave the loop open: nothing checked the implementation
 against the spec, and completed specs kept accumulating. Two steps close it:
 
-1. **Verify — at delivery.** The PR body must answer **Prova** with real
+1. **Verify — at delivery.** In the PR body, answer **Prova** with real
    evidence: the exact commands run and their results (e.g. "npm test —
-   1078/1078"), not a restatement of intent. If the implementation diverged
-   from **Faz**, say so in the PR and update the TODO item in the same
-   change. A spec whose Prova cannot be answered is not done.
-2. **Archive — at close.** When the item is checked off, its spec dies with
-   it (hygiene rule: completed items leave TODO.md). The durable record is
-   the plan-history shard (`record-plan-history` skill) — what was delivered
+   1078/1078"), not a restatement of intent. When the implementation
+   diverged from **Faz**, say so in the PR and update the TODO item in the
+   same change. A spec whose Prova cannot be answered is not done.
+2. **Archive — at close.** When you check off the item, its spec dies with
+   it (hygiene rule: completed items leave TODO.md). Write the durable record
+   as a plan-history shard (`record-plan-history` skill) — what was delivered
    and why, not the operational spec.
 
 ## Anti-patterns

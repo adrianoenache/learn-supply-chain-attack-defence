@@ -59,7 +59,10 @@ For each technology, write
   `<!-- BEGIN MANAGED: generate-quality-instructions -->` …
   `<!-- END MANAGED -->`.
 - **Body (calibrated, not generic):** start from the rubric's five axes,
-  then specialize for the technology. Examples of specialization:
+  then specialize for the technology. Write the body in the controlled
+  style (`controlled-writing.instructions.md`): imperative verbs, one rule
+  per sentence, condition before action, explicit negatives. Examples of
+  specialization:
   - **TypeScript:** strict typing, no `any` without a justification comment,
     discriminated unions over boolean flags, type imports.
   - **JavaScript (Node):** async error handling (no unhandled rejections),

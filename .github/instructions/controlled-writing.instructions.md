@@ -13,6 +13,19 @@ instructions — see `docs/en/references.md`. The goal is not full STE
 compliance; it is to remove the ambiguity classes that make agents
 misinterpret rules.
 
+## Calibration levels (maintainer decision, 2026-12-06)
+
+Not every audience needs the same strictness. Apply the level by layer:
+
+| Layer | Calibration | Rationale |
+| --- | --- | --- |
+| AI-facing text (this file's `applyTo` scope) | **100% STE** — all rules, no exceptions | The reader is a parser: ambiguity becomes execution errors. |
+| Reference docs for humans (`docs/**/tools/`, security layers, troubleshooting, quick-reference) | **~80%** — all rules, plus minimal connective prose | The reader is a human executing a procedure: precision first, but transitions aid scanning. |
+| Narrative docs (README, getting-started, learning-path, project-overview, dogfooding reports) | **~75%** — the 7 rules hold, plus: first-person plural ("we recommend"), rhetorical transitions, and teaching contrasts ("X, not Y") are allowed | The reader is learning: controlled terms and commands, but motivational "why" needs a human voice. |
+
+At 80%/75%, terms and commands stay controlled; only tone flexes. When in
+doubt about a sentence, prefer the stricter level.
+
 ## Rules
 
 0. **Clarity is never sacrificed.** When a budget, template, or format forces

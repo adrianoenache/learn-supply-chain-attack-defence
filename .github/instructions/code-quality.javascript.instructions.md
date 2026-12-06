@@ -13,27 +13,27 @@ Do not edit inside the markers; add project-specific notes outside them.
 
 The rubric's five axes, specialized for this stack:
 
-- **Structure/size** — one responsibility per module; extract shared logic
-  to `tools/lib/` once a second consumer exists (the project's extraction
-  rule). Functions stay within the complexity budget
-  (`tools/check-complexity.js`, default 80 lines); files within theirs
+- **Structure/size** — one responsibility per module; when a second
+  consumer exists, extract shared logic to `tools/lib/` (the project's
+  extraction rule). Keep functions within the complexity budget
+  (`tools/check-complexity.js`, default 80 lines); keep files within theirs
   (default 400 non-empty lines) or carry `// complexity-ok: <reason>`.
 - **Clarity** — names state intent; no dead exports (the advisory
   `check-dead-code.js` baseline is zero); comments explain *why*, never
   restate the line.
 - **Correctness/failure** — handle async errors explicitly: no unhandled
-  promise rejections, no empty `catch`. Every repeating path has a bound
-  (timeout, iteration cap, or early return). Error messages say what failed,
-  on which resource, and the next command to run.
+  promise rejections, no empty `catch`. Bound every repeating path (timeout,
+  iteration cap, or early return). Error messages say what failed, on which
+  resource, and which command to run next.
 - **Output** — structured reports (status, lists, summaries) go through
   `tools/lib/formatters.js` (the Phase-N contract); interactive prompts,
   dry-run narration, and one-off diagnostics use `console` directly — they
   are conversational I/O, not reports. Libraries never print (Q gate
   `check-lib-prints.js`).
-- **Security** — treat all input as untrusted (files, network payloads, env,
-  LLM output): validate shape before trust, per the APPA boundary. No
-  secrets as literals — documented placeholders only.
-- **Testability** — new behavior ships with a test that fails without it
+- **Security** — treat all input as untrusted (files, network payloads,
+  env, LLM output): validate the shape before you trust it, per the APPA
+  boundary. No secrets as literals — documented fake placeholders only.
+- **Testability** — ship new behavior with a test that fails without it
   (revert-and-retest); prefer dependency injection over monkey-patching;
-  deterministic fixtures with hardcoded values justified inline.
+  keep fixtures deterministic, with hardcoded values justified inline.
 <!-- END MANAGED -->

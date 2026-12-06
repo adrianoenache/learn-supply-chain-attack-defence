@@ -10,7 +10,7 @@ append-mostly record such as audit logs or review archives).
 
 ## The convention
 
-Any file that only grows and is read mostly for its latest entries becomes:
+When a file only grows and is read mostly for its latest entries, split it into:
 
 1. **An index** at the original path — one line per entry (date · title ·
    link), newest first, plus a header explaining the layout. The index is
@@ -32,12 +32,12 @@ Current instances:
 - **Never append an entry body to an index file.** Index lines are one line;
   bodies live in shard files.
 - **Newest first, always** — in every index.
-- **Recurrences edit, they don't append**: a repeated lesson updates its
+- **Recurrences edit; they do not append**: a repeated lesson updates its
   shard file; an amended ADR edits its shard file with an Amendment bullet.
-- **Relative links must resolve** — run `npm run defence:check-md-links`
-  after adding entries.
-- The skill for each record type carries the template and procedure; follow
-  it instead of improvising the format.
+- **Relative links must resolve** — after you add entries, run
+  `npm run defence:check-md-links`.
+- Each record type has a skill with the template and procedure. Follow the
+  skill; do not improvise the format.
 
 ## Why
 
