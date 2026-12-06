@@ -33,7 +33,8 @@ review before proceeding.
    - What the user should do next.
 
 3. **Audit hardcoded values.** For each literal threshold, timeout, or constant:
-   - If it is configurable, read it from `tools/lib/config.js` or `package.json`.
+   - If it is configurable, read it from the layered config
+     (`tools/lib/config.js` → `.sca-defence.config.json`).
    - If it is intentionally hardcoded, verify there is an inline comment explaining why.
 
 4. **Review naming.** Variables and functions should reveal intent. Avoid single-letter
