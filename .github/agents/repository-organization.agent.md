@@ -32,8 +32,8 @@ predictable, discoverable, and consistent across languages and customization lay
 ## Mandatory Rules
 
 1. **Place new tools in `tools/` and shared helpers in `tools/lib/` unless there is a
-   documented exception.** Specialized helpers (concurrency, formatters, CLI parsing)
-   should migrate to the appropriate `tools/lib/<domain>.js` module.
+   documented exception.** Move specialized helpers (concurrency, formatters, CLI
+   parsing) to the appropriate `tools/lib/<domain>.js` module.
 
 2. **Mirror bilingual documentation.** Every file created in `docs/en/` must have a
    corresponding file in `docs/pt-BR/` with aligned headings and examples.
@@ -50,7 +50,8 @@ predictable, discoverable, and consistent across languages and customization lay
    instruction truly applies everywhere. Prefer `"tools/**/*.js"`, `"docs/**/*.md"`,
    etc.
 
-6. **Update the adoption manifest when copied files change.** If a file listed in
+6. **Update the adoption manifest when copied files change.** When a file
+   listed in
    `.defence-manifest.json` is edited, run `npm run defence:verify-defences:fix` and
    commit the regenerated manifest.
 

@@ -73,4 +73,5 @@ For every evaluation:
 
 1. State the overall readiness in 1-2 sentences.
 2. List open blockers, if any, with concrete next steps.
-3. If the project is ready for the next phase, say: "Project-evaluation review passed."
+3. When the project is ready for the next phase, say: "Project-evaluation
+   review passed."
