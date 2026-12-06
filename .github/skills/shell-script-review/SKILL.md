@@ -12,8 +12,7 @@ standards for bash code.
 ## Goal
 
 Prevent brittle, unsafe, or silently-failing shell scripts from being
-committed.
-especially Husky hooks and Copilot hook implementations.
+committed — especially Husky hooks and Copilot hook implementations.
 
 ## Procedure
 
