@@ -86,7 +86,7 @@ fi
 # .husky hooks have their own integrity gate (hash sync). Warn so the agent
 # follows the pre-commit-hash-sync skill instead of leaving drift behind.
 if printf '%s' "$FILE_PATH" | grep -qE '^\.husky/'; then
-  warn "You are editing a Husky hook ('$FILE_PATH'). Follow .github/skills/pre-commit-hash-sync/SKILL.md: recompute the SHA-256, update defences.huskyPreCommitHash in package.json, run npm run defence:verify-defences:fix, and commit all three together."
+  warn "You are editing a Husky hook ('$FILE_PATH'). Follow .github/skills/pre-commit-hash-sync/SKILL.md: recompute the SHA-256, update defences.huskyPreCommitHash in .sca-defence.config.json, run npm run defence:verify-defences:fix, and commit all three together."
 fi
 
 # package.json drives every defense gate; warn so changes stay deliberate.

@@ -29,7 +29,7 @@ if [ -z "$FILE_PATH" ]; then
 fi
 
 if printf '%s' "$FILE_PATH" | grep -qE '^\.husky/pre-commit$'; then
-  MESSAGE="You edited .husky/pre-commit. Run the following before committing: 1) node -e \"const fs=require('fs'),c=require('crypto'); console.log(c.createHash('sha256').update(fs.readFileSync('.husky/pre-commit')).digest('hex'));\" to get the new hash; 2) update defences.huskyPreCommitHash in package.json; 3) run npm run defence:verify-defences:fix; 4) include .husky/pre-commit, package.json, and .defence-manifest.json in the same commit."
+  MESSAGE="You edited .husky/pre-commit. Run the following before committing: 1) node -e \"const fs=require('fs'),c=require('crypto'); console.log(c.createHash('sha256').update(fs.readFileSync('.husky/pre-commit')).digest('hex'));\" to get the new hash; 2) update defences.huskyPreCommitHash in .sca-defence.config.json; 3) run npm run defence:verify-defences:fix; 4) include .husky/pre-commit, .sca-defence.config.json, and .defence-manifest.json in the same commit."
   log_event "$(node -e "console.log(JSON.stringify({ hook: 'sync-pre-commit-hash', event: 'postToolUse', action: 'suggest', reason: '' + String(process.argv[1]).slice(0, 200) }))" "$MESSAGE")"
 node -e "console.log(JSON.stringify({ additionalContext: process.argv[1] }))" "$MESSAGE"
 else
