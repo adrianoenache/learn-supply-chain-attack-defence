@@ -5,11 +5,11 @@ description: Execute the release checklist consistently and produce the version 
 
 # Release Checklist Skill
 
-Use this skill when the project is ready to tag a new version (`vX.Y.Z`). This is the final action, only after `.github/ai-planning/TODO.md` has no open P0/P1 items, all tests pass, and all documentation is synchronized.
+Use this skill when the project is ready to tag a new version (`vX.Y.Z`). Run it as the final action, only after `.github/ai-planning/TODO.md` has no open P0/P1 items, all tests pass, and all documentation is synchronized.
 
 ## Goal
 
-Execute the release checklist consistently and produce the version tag and the GitHub Release notes.
+Execute the release checklist consistently, and produce the version tag and the GitHub Release notes.
 
 ## Procedure
 
@@ -25,7 +25,7 @@ the repository (it is a scratch artifact, not a deliverable).
    BEFORE cutting the release branch from `origin/dev`. Rule added on
    2026-11-05 — see the ADR index in `.github/ai-planning/DECISIONS.md`.
 
-2. **Confirm .github/ai-planning/TODO.md is release-ready.** No open P0/P1 items should remain.
+2. **Confirm that `.github/ai-planning/TODO.md` is release-ready.** No open P0/P1 items may remain.
 
 3. **Run the full local validation matrix:**
 
@@ -44,11 +44,11 @@ the repository (it is a scratch artifact, not a deliverable).
    bash .husky/pre-commit
    ```
 
-4. **Bump the version.** Update `version` in `package.json` and `package-lock.json`.
+4. **Bump the version.** Update `version` in `package.json` and in `package-lock.json`.
 
 5. **Update `CHANGELOG.md`.** Move the `[Unreleased]` content into a new `[X.Y.Z] - YYYY-MM-DD` section.
 
-6. **Regenerate `.defence-manifest.json`** if any defence file changed:
+6. **When any defence file changed, regenerate `.defence-manifest.json`:**
 
    ```bash
    node -e "

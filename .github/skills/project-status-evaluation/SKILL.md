@@ -6,7 +6,7 @@ context: fork
 ---
 # Project Status Evaluation
 
-Evaluate the current project status against the v1.0.0 readiness criteria.
+Evaluate the current project status against the release readiness criteria.
 
 ## Context
 
@@ -16,17 +16,20 @@ authoritative plan is `.github/ai-planning/PLAN.md`.
 
 ## Task
 
-1. Read `.github/ai-planning/PLAN.md` and `.github/ai-planning/TODO.md` to identify current phase and open items.
+1. Read `.github/ai-planning/PLAN.md` and `.github/ai-planning/TODO.md` to
+   identify the current phase and the open items.
 2. Collect current metrics:
    - `npm test` result and test count.
    - `npm run test:coverage` line coverage.
    - `npm run lint` result.
    - `npm run defence:check-md-links` result.
    - `npm run defence:verify-defences` result.
-3. Check for open P0 items in `.github/ai-planning/TODO.md`.
-4. Compare the state to the previous `.github/ai-planning/PROJECT_STATUS_REPORT.md` (if it exists).
+3. Check `.github/ai-planning/TODO.md` for open P0 items.
+4. Compare the state with the previous `.github/ai-planning/PROJECT_STATUS_REPORT.md`
+   (when it exists).
 5. Decide whether the project has reached 10/10 or what remains.
-6. If ready, outline the release v1.0.0 plan (tag, GitHub Release, SBOM asset).
+6. When the project is ready, outline the release plan (tag, GitHub Release,
+   SBOM asset).
 
 ## Constraints
 

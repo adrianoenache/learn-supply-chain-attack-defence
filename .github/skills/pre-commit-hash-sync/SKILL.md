@@ -22,21 +22,21 @@ If these hashes drift from the actual file, `git commit` will fail with:
 
 ## Goal
 
-Keep the pre-commit hook and its recorded hashes in sync so commits do not fail
-after legitimate hook changes.
+Keep the pre-commit hook and its recorded hashes in sync, so that commits do
+not fail after legitimate hook changes.
 
 ## Procedure
 
-1. **Identify the change.** Confirm that `.husky/pre-commit` is one of the files
-   being edited.
+1. **Identify the change.** Confirm that `.husky/pre-commit` is one of the
+   edited files.
 
-2. **Edit the hook legitimately.** Only add or remove commands that are part of
+2. **Edit the hook legitimately.** Add or remove only commands that belong to
    the project's defence gates. Do not bypass `npm audit signatures`,
    `defence:audit`, `defence:pkg-age-check`, `defence:license-check:fail`,
    lint, tests, URL checks, or the manifest verification.
 
-3. **Recompute the SHA-256 hash.** After saving `.husky/pre-commit`, compute its
-   hash:
+3. **Recompute the SHA-256 hash.** After you save `.husky/pre-commit`,
+   compute its hash:
 
    ```bash
    node -e "const fs=require('fs'),c=require('crypto'); console.log(c.createHash('sha256').update(fs.readFileSync('.husky/pre-commit')).digest('hex'));"
@@ -54,12 +54,11 @@ after legitimate hook changes.
 
    This regenerates all hashes in the manifest, including `.husky/pre-commit`.
 
-6. **Stage all three files together.** Ensure `.husky/pre-commit`,
-   `.sca-defence.config.json`, and `.defence-manifest.json` are included in the
-   same commit so the integrity
-   check can never see a partial update.
+6. **Stage all three files together.** Include `.husky/pre-commit`,
+   `.sca-defence.config.json`, and `.defence-manifest.json` in the same
+   commit, so the integrity check never sees a partial update.
 
-7. **Run the integrity check manually.** Before committing, run:
+7. **Run the integrity check manually.** Before you commit, run:
 
    ```bash
    node ./tools/check-hooks.js
