@@ -10,12 +10,12 @@ Use this skill to review a previous AI output against the project's rules and to
 
 ## Goal
 
-Prevent repeated mistakes and continuously improve the AI customization files.
+Prevent repeated mistakes and improve the AI customization files continuously.
 
 ## Procedure
 
-1. **Identify the rule that was violated.** Use the AI output provided with the
-   invocation; if none was provided, review the most recent AI output in the
+1. **Identify the violated rule.** Use the AI output provided with the
+   invocation; when none was provided, review the most recent AI output in the
    current conversation. Compare the output against:
    - `.github/copilot-instructions.md`
    - The relevant `.github/instructions/*.md` file for the domain
@@ -25,17 +25,17 @@ Prevent repeated mistakes and continuously improve the AI customization files.
      `.github/ai-lessons/` for previously logged mistakes
 
 2. **Determine the severity.**
-   - **Critical:** weakened or removed a security gate, introduced a secret, or proposed adding a dependency without the secure pipeline.
-   - **High:** skipped validation commands, left docs unsynchronized, introduced unjustified hardcodes.
-   - **Medium:** formatting, style, or minor inconsistency.
-   - **Low:** suggestion that could be more concise.
+   - **Critical:** the output weakened or removed a security gate, introduced a secret, or proposed adding a dependency without the secure pipeline.
+   - **High:** the output skipped validation commands, left docs unsynchronized, or introduced unjustified hardcodes.
+   - **Medium:** formatting, style, or a minor inconsistency.
+   - **Low:** a suggestion that could be more concise.
 
-3. **Apply the immediate fix.** Correct the output or the affected code/docs and run the required validation commands.
+3. **Apply the immediate fix.** Correct the output or the affected code/docs, and run the required validation commands.
 
-4. **Update the instruction or agent if the mistake is likely to recur.**
-   - Add a clarifying rule to `.github/copilot-instructions.md` if it is domain-agnostic.
-   - Add a rule to the relevant `.github/instructions/*.md` if it is domain-specific.
-   - Update the matching `.github/agents/*.agent.md` if it concerns that agent's scope.
+4. **When the mistake is likely to recur, update the instruction or agent.**
+   - When the rule is domain-agnostic, add a clarifying rule to `.github/copilot-instructions.md`.
+   - When the rule is domain-specific, add it to the relevant `.github/instructions/*.md`.
+   - When the mistake concerns an agent's scope, update the matching `.github/agents/*.agent.md`.
 
 5. **Log the lesson.** Follow the `record-lesson` skill: a shard file under
    `.github/ai-lessons/<AAAA-MM>/` plus one index line in
