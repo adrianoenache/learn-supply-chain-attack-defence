@@ -1,7 +1,7 @@
 # Project Evaluation Instructions
 
 These instructions apply when assessing project readiness, updating status reports,
-or planning the release v1.0.0.
+or planning a release.
 
 Applies to: `.github/ai-planning/PROJECT_STATUS_REPORT.md`, `.github/ai-planning/TODO.md`, `.github/ai-planning/PLAN.md`, `package.json`,
 `CHANGELOG.md`
@@ -9,8 +9,8 @@ Applies to: `.github/ai-planning/PROJECT_STATUS_REPORT.md`, `.github/ai-planning
 ## Source of Truth
 
 - Treat `.github/ai-planning/PLAN.md` as the authoritative plan. Session memory
-  may be lost; do not rely solely on `/memories/session/plan.md`.
-- When the two plans diverge, `.github/ai-planning/PLAN.md` wins.
+  can be lost; do not rely on session copies.
+- When the plan and reality diverge, update the plan in the same change.
 
 ## Metrics
 
@@ -20,6 +20,9 @@ Applies to: `.github/ai-planning/PROJECT_STATUS_REPORT.md`, `.github/ai-planning
   - `npm run lint` result.
   - `npm run defence:check-md-links` result.
   - `npm run defence:verify-defences` result.
+  - `npm run defence:check-engines` result.
+  - `npm run defence:sync-check` result.
+  - `npm run defence:check-hooks` result.
 
 ## Scoring
 
