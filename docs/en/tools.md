@@ -65,6 +65,7 @@ All custom scripts live in `tools/` and use only native Node.js modules. Each to
 | `generate-trust-report.js` | CLI for the trust score dashboard; emits table, JSON, or Markdown reports. | [generate-trust-report](tools/generate-trust-report.md) |
 | `install-defences.js` | Copies the defences into another Node.js project and writes the manifest. | [install-defences](tools/install-defences.md) |
 | `create-defended-project.js` | Scaffolds a new zeroed project with the full defence stack (package.json, toolset, manifest). | [create-defended-project](tools/create-defended-project.md) |
+| `scaffold-ai-infra.js` | Installs the portable AI infrastructure (`.github/`) into any Node.js project, zero defence coupling. | [scaffold-ai-infra](tools/scaffold-ai-infra.md) |
 | `monitor-install.js` | CLI wrapper to run any `npm install`/`ci` command under process monitoring. | [monitor-install](tools/monitor-install.md) |
 | `run-audit-with-retry.js` | Wrapper for `npm audit` with retry on transient registry errors. | [run-audit-with-retry](tools/run-audit-with-retry.md) |
 | `setup-bootstrap.js` | Performs a controlled first install when `package-lock.json` is missing. | [setup-bootstrap](tools/setup-bootstrap.md) |
