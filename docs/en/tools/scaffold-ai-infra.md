@@ -7,7 +7,17 @@
 - `.github/copilot-instructions.md` — a generic always-on file (context before action, validation before done, commit granularity, no secrets, session continuity).
 - **Portable skills** — `context-recovery` and `self-review` (the two that carry zero coupling to the defence toolkit).
 - **Planning skeleton** — `ai-planning/PLAN.md`, `TODO.md`, `DECISIONS.md` templates and the `ai-lessons-learned.md` index.
-- **Parameterized generic hooks** — `enforce-security` (denies credential-bearing network calls, force-push to shared branches, direct `npm install <pkg>`) and `enforce-write-paths` (denies writes to `.env`, `.git`, workspace escapes; warns on `.husky/` and `package.json`), plus the shared hook helpers (`parse-hook-input.js`, `log-hook-event.js`). The hooks run on plain `node` — no defence tools required.
+- **Parameterized generic hooks** — `enforce-security` (denies credential-bearing network calls, force-push to shared branches, direct dependency installs) and `enforce-write-paths` (denies writes to `.env`, `.git`, workspace escapes; warns on `.husky/` and `package.json`), plus the shared hook helpers (`parse-hook-input.js`, `log-hook-event.js`). The hooks run on plain `node` — no defence tools required.
+
+## Layers
+
+The pack is layered by adoption: the **core** lands everywhere; the
+**defence layer** (the 10 gate-orchestrating skills — security-audit,
+dependency-review, docs-update, docs-completeness, validate-urls,
+educational-code-review, project-status-evaluation, pre-commit-hash-sync,
+code-review-pass, release-checklist — and the defence-bound hooks) is added
+when the target already adopted the defence toolkit (auto-detected from a
+`defence:*` script in its package.json) or when `--with-defences` is passed.
 
 Templates live in `tools/templates/ai-infra/` — they are the portable versions, not copies of this repo's own `.github/` files (which reference defence tools).
 
