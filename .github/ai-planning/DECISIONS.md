@@ -23,6 +23,8 @@ Keep entries concise; link to the phase/commit for detail.
 > Novo ADR: arquivo próprio (template na skill `record-decision`) + uma linha
 > aqui, sempre no topo da lista.
 
+- **2026-12-08** — VS Code marketplace as a distribution channel is deferred (tied to the ESM review) → [`2026-12/2026-12-08-vscode-marketplace-deferred.md`](decisions/2026-12/2026-12-08-vscode-marketplace-deferred.md)
+
 - **2026-12-06** — Scheduled full reviews cover code and human docs, not only AI infra → [`2026-12/2026-12-06-review-cadence-code-and-docs.md`](decisions/2026-12/2026-12-06-review-cadence-code-and-docs.md)
 
 - **2026-12-05** — Clarity is never sacrificed; when it is, the constraint is wrong → [`2026-12/2026-12-05-clarity-is-never-sacrificed.md`](decisions/2026-12/2026-12-05-clarity-is-never-sacrificed.md)
