@@ -62,9 +62,9 @@ Todos os achados foram corrigidos (PRs #91–#104) e o relatório foi escrito
   varreduras por padrão (drift semântico, snippets quebrados em docs,
   referências stale, números congelados). Executar com a regra
   "Review Requests" do copilot-instructions.
-- [ ] **(P2)** `actions/setup-node` 7.0.0 → 7.1.0 pendente: a PR de
-  dependabot (#44) foi fechada sem merge em 2026-11-12. Passar pelo fluxo
-  `defence:update-check` → quarentena → `defence:update` quando elegível.
+- [x] **(P2)** `actions/setup-node` atualizado para 7.2.0 via dependabot
+  (PR #129, mergeada 2026-12-07) — o item da PR #44 (7.1.0, fechada sem
+  merge) foi resolvido pelo canal de dependabot, não pelo fluxo manual.
 - [ ] **(P2)** Revisão editorial STE100 da documentação bilíngue: a convenção
   `controlled-writing.instructions.md` (2026-12-05) é obrigatória para texto
   voltado à AI; aplicar o mesmo espírito (termos únicos, frases curtas,
