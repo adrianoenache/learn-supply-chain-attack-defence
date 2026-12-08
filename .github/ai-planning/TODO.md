@@ -50,9 +50,12 @@ Todos os achados foram corrigidos (PRs #91–#104) e o relatório foi escrito
   as 10 skills que orquestram os gates + os hooks ligados às defesas).
   Dogfooding no `lscad-test-new-project-from-scratch` (núcleo + camada de
   defesas: 12 skills, 7 hooks; suite 646/646, pre-commit 12/12).
-  **Resta:** M.3.2
-  `tools/ai-infra-discovery.js` (autoconfiguração por discovery) e a avaliação
-  do marketplace do VS Code como canal de distribuição (sinal 1.145:
+  **M.3.2 entregue 2026-12-08**: `tools/ai-infra-discovery.js` — discovery
+  de tecnologias por evidência + geração calibrada com MANAGED-block +
+  relatório consultivo de lacunas. Dogfooding nos 3 contextos: toolkit
+  (Node+Shell, preserva, 0 gaps), lscad-test (Node+Shell, 2 instructions),
+  Astro (Astro+TS+Node+Shell, 4 instructions). **Resta:** a avaliação do
+  marketplace do VS Code como canal de distribuição (sinal 1.145:
   `enabledPlugins` gerenciado impede desinstalação).
 
 ## Manutenção
