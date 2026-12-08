@@ -44,11 +44,13 @@ Todos os achados foram corrigidos (PRs #91–#104) e o relatório foi escrito
   infra de AI ficou para a M.3.
 - [~] **M.3** Scaffolding exclusivo da infra de AI (`.github/`) para projetos
   zerados ou em andamento — **M.3.1 entregue 2026-12-07**:
-  `tools/scaffold-ai-infra.js` + `tools/templates/ai-infra/` (pacote portável:
-  copilot-instructions genérico, skills context-recovery/self-review,
-  ai-planning esqueleto, hooks genéricos parametrizados). Dogfooding no
-  `lscad-test-new-project-from-scratch` (suite 646/646, pre-commit 12/12,
-  hook genérico deniega `npm install` standalone). **Resta:** M.3.2
+  `tools/scaffold-ai-infra.js` + `tools/templates/ai-infra/` (pacote portável
+  em camadas: núcleo para qualquer projeto Node + camada de defesas
+  auto-detectada por script `defence:*` ou forçada com `--with-defences` —
+  as 10 skills que orquestram os gates + os hooks ligados às defesas).
+  Dogfooding no `lscad-test-new-project-from-scratch` (núcleo + camada de
+  defesas: 12 skills, 7 hooks; suite 646/646, pre-commit 12/12).
+  **Resta:** M.3.2
   `tools/ai-infra-discovery.js` (autoconfiguração por discovery) e a avaliação
   do marketplace do VS Code como canal de distribuição (sinal 1.145:
   `enabledPlugins` gerenciado impede desinstalação).

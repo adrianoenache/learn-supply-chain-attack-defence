@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "installedAt": "2026-12-08T00:44:32.032Z",
+  "installedAt": "2026-12-08T01:17:05.457Z",
   "files": [
     {
       "path": ".npmrc",
@@ -204,11 +204,11 @@
     },
     {
       "path": "tools/scaffold-ai-infra.js",
-      "hash": "1c1555fda92dee8eae2689f7e0640e56bae5b759f162bf96477ff5375de60a36"
+      "hash": "ffb3fd994b9409953bbf62825436914b5f315e64ed378374025b84bf00267f4b"
     },
     {
       "path": "tools/scaffold-ai-infra.test.js",
-      "hash": "f0ccb608bf5b078558f2049cc279dc9a4e06f38d0e6ac038a6a58c9b7113c03b"
+      "hash": "bfa98e9bb0141fd969e991b0b1946553fd43976d330648628ce5f03660c9390e"
     },
     {
       "path": "tools/integration.test.js",
