@@ -54,9 +54,14 @@ Todos os achados foram corrigidos (PRs #91–#104) e o relatório foi escrito
   de tecnologias por evidência + geração calibrada com MANAGED-block +
   relatório consultivo de lacunas. Dogfooding nos 3 contextos: toolkit
   (Node+Shell, preserva, 0 gaps), lscad-test (Node+Shell, 2 instructions),
-  Astro (Astro+TS+Node+Shell, 4 instructions). **Resta:** a avaliação do
-  marketplace do VS Code como canal de distribuição (sinal 1.145:
-  `enabledPlugins` gerenciado impede desinstalação).
+  Astro (Astro+TS+Node+Shell, 4 instructions).   **Resta:** ~~a avaliação do
+  marketplace do VS Code como canal de distribuição~~ — **avaliada e deferida
+  (ADR 2026-12-08)**: o formato Agent Plugins 1.0 é real, mas hooks/agents são
+  client-specific, um plugin não instala gates de supply-chain (o diferencial
+  do projeto), e entrar num marketplace público com um produto CommonJS não
+  compensa enquanto a migração ESM está sob avaliação (ADR 2026-12-02).
+  Revisita quando o formato suportar hooks/agents como padrão E a avaliação
+  ESM estiver resolvida.
 
 ## Manutenção
 
