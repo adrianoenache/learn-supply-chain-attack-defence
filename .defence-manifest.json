@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "installedAt": "2026-12-07T19:19:19.557Z",
+  "installedAt": "2026-12-08T00:41:38.253Z",
   "files": [
     {
       "path": ".npmrc",
@@ -180,7 +180,7 @@
     },
     {
       "path": "tools/install-defences.js",
-      "hash": "42b90d2806e0430dcf533bd0ef74d6f48866aade271de0170e0511f520895f45"
+      "hash": "815501cc268a37cd480d009cac68d660bdedc6b7338b1dc896e2423a02884ef2"
     },
     {
       "path": "tools/monitor-install.js",
@@ -201,14 +201,6 @@
     {
       "path": "tools/create-defended-project.test.js",
       "hash": "5f059d2d5ae73e253fbe1163ee5889a7da7035ca1a44233858a55d17a2ee88c8"
-    },
-    {
-      "path": "tools/scaffold-ai-infra.js",
-      "hash": "1c1555fda92dee8eae2689f7e0640e56bae5b759f162bf96477ff5375de60a36"
-    },
-    {
-      "path": "tools/scaffold-ai-infra.test.js",
-      "hash": "f0ccb608bf5b078558f2049cc279dc9a4e06f38d0e6ac038a6a58c9b7113c03b"
     },
     {
       "path": "tools/integration.test.js",
