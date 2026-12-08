@@ -108,6 +108,11 @@ const FILES_TO_COPY = [
   // flag it as drift otherwise).
   'tools/create-defended-project.js',
   'tools/create-defended-project.test.js',
+  // The AI-infra scaffolder is adoption surface too (Fase M.3); its
+  // templates stay here — they are sources, not adoptee content (adopters
+  // receive the generated .github/ files, not the template tree).
+  'tools/scaffold-ai-infra.js',
+  'tools/scaffold-ai-infra.test.js',
   'tools/integration.test.js',
   'tools/run-audit-with-retry.js',
   'tools/run-audit-with-retry.test.js',
@@ -169,7 +174,14 @@ const FILES_TO_COPY = [
 //   layers; adopters receive no .github infrastructure until the AI
 //   scaffolding feature (Fase M.3, v1.1.0), so the tool would have nothing
 //   to measure there.
-const EXCLUDED_FROM_ADOPTION = ['tools/e2e/', 'tools/measure-ai-context']
+const EXCLUDED_FROM_ADOPTION = [
+  'tools/e2e/',
+  'tools/measure-ai-context',
+  // Template sources for the AI-infra scaffolder: adopters receive the
+  // GENERATED .github/ files (with their own names/paths), never the
+  // template tree.
+  'tools/templates/',
+]
 
 const MANIFEST_NAME = '.defence-manifest.json'
 

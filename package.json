@@ -34,6 +34,7 @@
     "defence:trust-report:fail": "node ./tools/generate-trust-report.js --fail",
     "defence:bootstrap": "node ./tools/setup-bootstrap.js",
     "defence:create-project": "node ./tools/create-defended-project.js",
+    "defence:scaffold-ai-infra": "node ./tools/scaffold-ai-infra.js",
     "defence:check-engines": "node ./tools/check-engines.js",
     "defence:check-lockfile-integrity": "node ./tools/check-lockfile-integrity.js",
     "defence:check-hooks": "node ./tools/check-hooks.js",
