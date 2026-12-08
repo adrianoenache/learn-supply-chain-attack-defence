@@ -1,5 +1,11 @@
 'use strict'
 
+// complexity-ok: cohesive single-domain module (defended dependency add).
+// Large because it is the security gate for adding dependencies (age,
+// integrity, provenance, typosquatting, lifecycle analysis), not because it
+// is disorganized — every function shares the one domain. See the note in
+// check-updates.js on intentional defensive duplication (ADR 2026-12-01, Q.2).
+
 // Safe wrapper for adding dependencies to the project.
 // Ensures the age check (check-package-age.js) runs BEFORE any installation,
 // closing the silent bypass that happens when someone runs `npm install <pkg>`
@@ -817,7 +823,7 @@ async function main(argv = process.argv.slice(2), exitFn = process.exit) {
         console.error(
           'Run `npm audit` for details, or `npm audit fix` to apply automatic fixes.',
         )
-        console.error(`To remove the package: npm uninstall ${name}`)
+        console.error(`If the CVE is in ${name}: npm uninstall ${name}`)
         exitFn(1)
         return
       }
@@ -842,7 +848,7 @@ async function main(argv = process.argv.slice(2), exitFn = process.exit) {
         console.error(
           '\nTransitive package-age check FAILED — a dependency is younger than the minimum age.',
         )
-        console.error(`To remove the package: npm uninstall ${name}`)
+        console.error(`If the young package is ${name}: npm uninstall ${name}`)
         exitFn(1)
         return
       }
@@ -867,9 +873,11 @@ async function main(argv = process.argv.slice(2), exitFn = process.exit) {
         console.error(
           '\nDependency license check FAILED — an incompatible or unknown license was detected.',
         )
-        console.error(`To remove the package: npm uninstall ${name}`)
         console.error(
-          'If the license is acceptable, add it to `licensesCheck.allowed` in package.json.',
+          `If the offending package is ${name}: npm uninstall ${name}`,
+        )
+        console.error(
+          'If the license is acceptable, add it to `licensesCheck.allowed` in .sca-defence.config.json (see the FAIL lines above for the offending package).',
         )
         exitFn(1)
         return

@@ -8,7 +8,7 @@ Quando um comando falhar, siga esta ordem:
 
 1. Leia a mensagem de erro com atenção. A maioria dos scripts imprime o arquivo, pacote ou comando que falhou.
 2. Execute o comando diretamente (sem os scripts npm) para ver a saída bruta.
-3. Verifique se seu ambiente satisfaz [os requisitos de engines](setup.md#o-que-ele-executa) (Node.js `>=24.22.3` e npm `>=11.19.1`).
+3. Verifique se seu ambiente satisfaz [os requisitos de engines](setup.md#o-que-ele-executa) (Node.js `>=24.23.0` e npm `>=11.21.3`).
 4. Execute `bash .husky/pre-commit` somente depois que o comando individual passar.
 
 ---
@@ -18,7 +18,7 @@ Quando um comando falhar, siga esta ordem:
 ### Sintoma
 
 ```text
-Error: Node.js >= 24.22.3 is required (found v22.0.0)
+Error: Node.js >= 24.23.0 is required (found v22.0.0)
 ```
 
 ### Causa
@@ -30,8 +30,8 @@ A versão ativa do Node.js ou do npm é inferior às versões declaradas em `pac
 Instale a versão necessária do Node.js com nvm e reinstale as dependências:
 
 ```bash
-nvm install 24.22.3
-nvm use 24.22.3
+nvm install 24.23.0
+nvm use 24.23.0
 npm run setup
 ```
 
@@ -146,7 +146,7 @@ npm run defence:update
 
 ### Causa
 
-Uma dependência usa uma licença que não está na allow-list configurada em `package.json` (`pkgAgeCheck` / `licensesCheck`).
+Uma dependência usa uma licença que não está na allow-list configurada em `.sca-defence.config.json` (`licensesCheck`) ou no fallback legado do `package.json`.
 
 ### Correção
 
@@ -229,7 +229,7 @@ npm run defence:bootstrap
 
 ### Causa
 
-`.husky/pre-commit` foi modificado e não corresponde mais ao hash armazenado em `package.json` sob `defences.huskyPreCommitHash`.
+`.husky/pre-commit` foi modificado e não corresponde mais ao hash armazenado sob `defences.huskyPreCommitHash` (casa canônica: `.sca-defence.config.json`).
 
 ### Correção
 
@@ -240,7 +240,7 @@ npm run defence:bootstrap
 git diff HEAD -- .husky/pre-commit
 ```
 
-3. Se a mudança foi intencional, siga o procedimento da skill `pre-commit-hash-sync`: recalcule o SHA-256 do hook, atualize `defences.huskyPreCommitHash` no `package.json`, execute `npm run defence:verify-defences:fix` para atualizar o manifesto e commite os três arquivos juntos. O `defence:check-hooks` apenas *verifica* — ele nunca atualiza o hash.
+3. Se a mudança foi intencional, siga o procedimento da skill `pre-commit-hash-sync`: recalcule o SHA-256 do hook, atualize `defences.huskyPreCommitHash` em `.sca-defence.config.json`, execute `npm run defence:verify-defences:fix` para atualizar o manifesto e commite os três arquivos juntos. O `defence:check-hooks` apenas *verifica* — ele nunca atualiza o hash.
 4. Se a mudança foi acidental, restaure o arquivo original:
 
 ```bash

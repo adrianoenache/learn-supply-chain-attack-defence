@@ -7,14 +7,14 @@ Applies to: `.github/hooks/scripts/**/*.sh`, `.husky/**`, `tools/**/*.sh`
 
 ## Shebang and Safety Options
 
-- Every shell script must start with `#!/usr/bin/env bash`.
-- Every script must include `set -euo pipefail` near the top. If a script
-  intentionally omits any of these options, include a comment explaining why.
+- Start every shell script with `#!/usr/bin/env bash`.
+- Put `set -euo pipefail` near the top of every script. When a script
+  intentionally omits one of these options, add a comment that explains why.
   - `-e`: exit immediately when a command fails.
   - `-u`: treat unset variables as an error.
   - `-o pipefail`: propagate the first failing exit code through a pipeline.
-- Husky hooks are especially critical; they must never fail silently or mask
-  errors in intermediate pipeline stages.
+- Never let a Husky hook fail silently or mask errors in intermediate
+  pipeline stages.
 
 ## Header Comments
 
@@ -27,33 +27,34 @@ Every script must begin with a comment block that explains:
 
 ## Variable Handling
 
-- Always quote variables: `"$VAR"` or `"${VAR}"`, never bare `$VAR`.
-- Use `printf '%s' "$VAR"` for safe substring operations; avoid word splitting.
+- Quote every variable: `"$VAR"` or `"${VAR}"` — never bare `$VAR`.
+- For safe substring operations, use `printf '%s' "$VAR"`; do not rely on
+  word splitting.
 - Never `echo` secrets, tokens, API keys, or other sensitive values.
 
 ## JSON Parsing and Escaping
 
-- Prefer Node.js helpers over shell `sed`/`awk` for JSON parsing and escaping.
-- Use the shared `parse-hook-input.js` helper for reading Copilot hook input.
-- For producing JSON output, pipe the message through Node.js `JSON.stringify()`
-  rather than hand-rolled `sed` replacements.
+- For JSON parsing and escaping, use Node.js helpers — not shell `sed`/`awk`.
+- For reading Copilot hook input, use the shared `parse-hook-input.js` helper.
+- For producing JSON output, pipe the message through Node.js
+  `JSON.stringify()` — do not hand-roll `sed` replacements.
 
 ## Error Handling
 
 - Do not rely on bare pipes without `set -o pipefail`.
-- Use explicit `|| { ... }` handling for commands that are expected to fail
-  gracefully.
-- Avoid suppressing errors silently; inform the caller when something goes wrong.
+- For commands that may fail gracefully, use explicit `|| { ... }` handling.
+- Do not suppress errors silently; when something goes wrong, tell the caller
+  what failed.
 
 ## Pre-Commit Hook Integrity
 
-If you edit `.husky/pre-commit`:
+When you edit `.husky/pre-commit`:
 
 1. Recompute its SHA-256 hash.
-2. Update `defences.huskyPreCommitHash` in `package.json`.
+2. Update `defences.huskyPreCommitHash` in `.sca-defence.config.json`.
 3. Run `npm run defence:verify-defences:fix` to update `.defence-manifest.json`.
-4. Commit `.husky/pre-commit`, `package.json`, and `.defence-manifest.json`
-   together.
+4. Commit `.husky/pre-commit`, `.sca-defence.config.json`, and
+   `.defence-manifest.json` together.
 5. Run `node ./tools/check-hooks.js` to verify integrity before committing.
 
 See `.github/skills/pre-commit-hash-sync/SKILL.md` for the detailed procedure.

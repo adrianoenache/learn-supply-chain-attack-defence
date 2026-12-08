@@ -4,7 +4,7 @@ This project relies on a small set of carefully chosen tools. Every tool is nati
 
 ## Runtime
 
-### Node.js >= 24.22.3
+### Node.js >= 24.23.0
 
 The project targets a recent Node.js LTS line to guarantee support for:
 
@@ -12,7 +12,7 @@ The project targets a recent Node.js LTS line to guarantee support for:
 - `min-release-age` enforcement in npm.
 - Modern `fetch` and `AbortController` APIs if needed in the future.
 
-### npm >= 11.19.1
+### npm >= 11.21.3
 
 npm is the package manager. The project uses it both for installation and as a security primitive through commands like `npm audit signatures` and `npm audit --audit-level=high`.
 
@@ -58,11 +58,13 @@ All custom scripts live in `tools/` and use only native Node.js modules. Each to
 | `check-updates.js` | Read-only pre-commit helper that warns about eligible and quarantined updates. | [check-updates](tools/check-updates.md) |
 | `check-npmrc.js` | Validates the npm configuration surface: known keys, lookahead registry, defensive values, and the npm v12 extension mechanism. | [check-npmrc](tools/check-npmrc.md) |
 | `check-dead-code.js` | Advisory dead-code candidate finder (unreferenced exports and orphaned files) for the toolset. | [check-dead-code](tools/check-dead-code.md) |
+| `check-complexity.js` | Code-complexity gate: file/function line budgets with documented justifications, advisory until calibrated. | [check-complexity](tools/check-complexity.md) |
 | `measure-ai-context.js` | Measures bytes/tokens per AI customization layer (always-on, instructions, agents, skills, hooks) from disk. | [measure-ai-context](tools/measure-ai-context.md) |
 | `update-engines.js` | Reports and applies Node.js engine updates/upgrades, gating targets on the official dist index (CI availability by construction). | [update-engines](tools/update-engines.md) |
 | `generate-sbom.js` | Generates a CycloneDX 1.4 JSON SBOM from `package-lock.json`. | [generate-sbom](tools/generate-sbom.md) |
 | `generate-trust-report.js` | CLI for the trust score dashboard; emits table, JSON, or Markdown reports. | [generate-trust-report](tools/generate-trust-report.md) |
 | `install-defences.js` | Copies the defences into another Node.js project and writes the manifest. | [install-defences](tools/install-defences.md) |
+| `create-defended-project.js` | Scaffolds a new zeroed project with the full defence stack (package.json, toolset, manifest). | [create-defended-project](tools/create-defended-project.md) |
 | `monitor-install.js` | CLI wrapper to run any `npm install`/`ci` command under process monitoring. | [monitor-install](tools/monitor-install.md) |
 | `run-audit-with-retry.js` | Wrapper for `npm audit` with retry on transient registry errors. | [run-audit-with-retry](tools/run-audit-with-retry.md) |
 | `setup-bootstrap.js` | Performs a controlled first install when `package-lock.json` is missing. | [setup-bootstrap](tools/setup-bootstrap.md) |

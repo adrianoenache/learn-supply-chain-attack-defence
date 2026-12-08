@@ -4,7 +4,7 @@ Este projeto depende de um pequeno conjunto de ferramentas cuidadosamente escolh
 
 ## Runtime
 
-### Node.js >= 24.22.3
+### Node.js >= 24.23.0
 
 O projeto utiliza uma versão recente da linha LTS do Node.js para garantir suporte a:
 
@@ -12,7 +12,7 @@ O projeto utiliza uma versão recente da linha LTS do Node.js para garantir supo
 - Aplicação do `min-release-age` no npm.
 - APIs modernas como `fetch` e `AbortController`, se necessário no futuro.
 
-### npm >= 11.19.1
+### npm >= 11.21.3
 
 O npm é o gerenciador de pacotes. O projeto o utiliza tanto para instalação quanto como primitivo de segurança por meio de comandos como `npm audit signatures` e `npm audit --audit-level=high`.
 
@@ -58,11 +58,13 @@ Todos os scripts customizados ficam em `tools/` e usam apenas módulos nativos d
 | `check-updates.js` | Auxiliar somente leitura para pré-commit que avisa sobre atualizações elegíveis e em quarentena. | [check-updates](tools/check-updates.md) |
 | `check-npmrc.js` | Valida a superfície de configuração do npm: chaves conhecidas, registro lookahead, valores defensivos e o mecanismo de extensão do npm v12. | [check-npmrc](tools/check-npmrc.md) |
 | `check-dead-code.js` | Localizador consultivo de candidatos a código morto (exports não referenciados e arquivos órfãos) no toolset. | [check-dead-code](tools/check-dead-code.md) |
+| `check-complexity.js` | Gate de complexidade: orçamentos de linhas por arquivo/função com justificativas documentadas, consultivo até calibrar. | [check-complexity](tools/check-complexity.md) |
 | `measure-ai-context.js` | Mede bytes/tokens por camada de customização de AI (always-on, instructions, agents, skills, hooks) a partir do disco. | [measure-ai-context](tools/measure-ai-context.md) |
 | `update-engines.js` | Reporta e aplica atualizações/upgrades de engine Node.js, gateando alvos no índice dist oficial (disponibilidade no CI por construção). | [update-engines](tools/update-engines.md) |
 | `generate-sbom.js` | Gera um SBOM CycloneDX 1.4 JSON a partir do `package-lock.json`. | [generate-sbom](tools/generate-sbom.md) |
 | `generate-trust-report.js` | CLI do dashboard de trust score; emite relatórios em tabela, JSON ou Markdown. | [generate-trust-report](tools/generate-trust-report.md) |
 | `install-defences.js` | Copia as defesas para outro projeto Node.js e escreve o manifesto. | [install-defences](tools/install-defences.md) |
+| `create-defended-project.js` | Cria um projeto zerado com a pilha de defesa completa (package.json, ferramentas, manifesto). | [create-defended-project](tools/create-defended-project.md) |
 | `monitor-install.js` | Wrapper de CLI para executar qualquer comando `npm install`/`ci` sob monitoramento de processos. | [monitor-install](tools/monitor-install.md) |
 | `run-audit-with-retry.js` | Wrapper para `npm audit` com retry em erros transitórios de rede. | [run-audit-with-retry](tools/run-audit-with-retry.md) |
 | `setup-bootstrap.js` | Realiza a primeira instalação controlada quando `package-lock.json` está ausente. | [setup-bootstrap](tools/setup-bootstrap.md) |

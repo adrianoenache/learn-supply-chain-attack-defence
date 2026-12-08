@@ -11,7 +11,8 @@ CLI arguments, exit codes, output formats, side effects, and error behavior.
 
 ## Goal
 
-Ensure the script behaves predictably for users, CI, and other tools that invoke it.
+The script must behave predictably for users, CI, and other tools that invoke
+it.
 
 If no script was specified with the invocation, ask the user which defense
 script to verify before proceeding.

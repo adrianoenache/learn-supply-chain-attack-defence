@@ -8,7 +8,7 @@
 - Normalizes SPDX expressions including `OR` and `AND`.
 - Classifies each license as allowed, prohibited, or unknown.
 - Emits table, JSON, or Markdown reports.
-- Fails on prohibited or unknown licenses when `--fail` is set.
+- Fails on prohibited or missing licenses when `--fail` is set; unknown licenses only fail when `licensesCheck.failOnUnknown` is `true`.
 
 Implemented in [tools/check-licenses.js](../../../tools/check-licenses.js).
 
@@ -35,7 +35,7 @@ npm run defence:license-check
 # Include transitive dependencies
 npm run defence:license-check -- --transitive
 
-# Fail if prohibited or unknown licenses are found
+# Fail if prohibited or missing licenses are found
 npm run defence:license-check -- --fail
 
 # JSON output

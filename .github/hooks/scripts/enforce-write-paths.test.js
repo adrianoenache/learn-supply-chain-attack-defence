@@ -68,6 +68,11 @@ describe('enforce-write-paths.sh', () => {
     })
     const output = JSON.parse(runWithInput(input))
     assert.ok(output.additionalContext.includes('pre-commit-hash-sync'))
+    // The guidance must point to the canonical config file — a stale
+    // "package.json" here misleads adopters into a shadowed slot (the
+    // 2026-12-04 lesson on stale references).
+    assert.ok(output.additionalContext.includes('.sca-defence.config.json'))
+    assert.ok(!output.additionalContext.includes('in package.json'))
   })
 
   test('warns when editing package.json', () => {

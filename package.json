@@ -22,121 +22,8 @@
     "husky"
   ],
   "engines": {
-    "node": ">=24.22.3",
-    "npm": ">=11.19.1"
-  },
-  "pkgAgeCheck": {
-    "minAgeDays": 7
-  },
-  "updateCheck": {
-    "minAgeDays": 7,
-    "remindEveryDays": 1,
-    "alwaysRemind": false,
-    "includeTransitive": false,
-    "registryTimeoutMs": 10000,
-    "cacheTtlHours": 24,
-    "historyMaxEntries": 30,
-    "stuckInQuarantineThreshold": 3,
-    "highReleaseCadenceDays": 7,
-    "maxIntermediateEligible": 10
-  },
-  "typosquattingCheck": {
-    "cacheTtlHours": 24,
-    "maxResponseMB": 1,
-    "timeoutMs": 10000,
-    "retryMaxAttempts": 1,
-    "retryInitialDelayMs": 250,
-    "retryBackoffMultiplier": 2,
-    "retryMaxDelayMs": 1000
-  },
-  "licensesCheck": {
-    "allowed": [
-      "MIT",
-      "Apache-2.0",
-      "BSD-2-Clause",
-      "BSD-3-Clause",
-      "ISC",
-      "0BSD"
-    ],
-    "prohibited": [
-      "GPL-1.0",
-      "GPL-2.0",
-      "GPL-3.0",
-      "AGPL-1.0",
-      "AGPL-3.0",
-      "LGPL-2.0",
-      "LGPL-2.1",
-      "LGPL-3.0",
-      "MPL-1.0",
-      "MPL-1.1",
-      "MPL-2.0",
-      "UNLICENSED"
-    ],
-    "failOnUnknown": false
-  },
-  "checkMdLinks": {
-    "ignoredDirs": [
-      "node_modules",
-      ".git"
-    ],
-    "cacheTtlHours": 24,
-    "cacheFile": ".md-links-cache.json"
-  },
-  "checkExternalUrls": {
-    "ignoredDirs": [
-      "node_modules",
-      ".git",
-      "coverage",
-      ".cache",
-      "tmp"
-    ],
-    "ignoredFiles": [
-      ".external-urls-cache.json",
-      ".defence-profile.json"
-    ],
-    "cacheTtlHours": 24,
-    "cacheFile": ".external-urls-cache.json",
-    "timeoutMs": 15000,
-    "retryMaxAttempts": 2,
-    "retryInitialDelayMs": 500,
-    "retryBackoffMultiplier": 2,
-    "retryMaxDelayMs": 5000,
-    "concurrency": 10
-  },
-  "lifecycleScriptAnalysis": {
-    "enabled": true,
-    "failOn": "high"
-  },
-  "lifecycleMonitoring": {
-    "enabled": true,
-    "reportFile": "lifecycle-monitor-report.md",
-    "failOnLifecycle": false,
-    "maxArgsLength": 200
-  },
-  "trustReport": {
-    "enabled": true,
-    "failOnMinScore": false,
-    "minScore": 60,
-    "concurrency": 10,
-    "registryTimeoutMs": 10000,
-    "cacheTtlHours": 24,
-    "outputFile": "trust-report.md",
-    "scoringWeights": {
-      "age": 20,
-      "cadence": 10,
-      "downloads": 15,
-      "maintainers": 10,
-      "provenance": 15,
-      "typosquatting": 10,
-      "lifecycleRisk": 15,
-      "license": 5
-    }
-  },
-  "defences": {
-    "typosquattingThreshold": 2,
-    "internalPackageNames": [],
-    "provenanceMode": "warn",
-    "huskyPreCommitHash": "2a0015316f304b6b5d5c97dfe8aa7839de4410c209ef10cee47c4623267d087c"
+    "node": ">=24.23.0",
+    "npm": ">=11.21.3"
   },
   "scripts": {
     "defence:add": "node ./tools/add-package.js",
@@ -146,12 +33,16 @@
     "defence:trust-report:json": "node ./tools/generate-trust-report.js --format=json",
     "defence:trust-report:fail": "node ./tools/generate-trust-report.js --fail",
     "defence:bootstrap": "node ./tools/setup-bootstrap.js",
+    "defence:create-project": "node ./tools/create-defended-project.js",
     "defence:check-engines": "node ./tools/check-engines.js",
     "defence:check-lockfile-integrity": "node ./tools/check-lockfile-integrity.js",
     "defence:check-hooks": "node ./tools/check-hooks.js",
     "defence:check-secrets": "node ./tools/check-secrets.js",
     "defence:check-md-links": "node ./tools/check-md-links.js",
     "defence:check-dead-code": "node ./tools/check-dead-code.js",
+    "defence:check-complexity": "node ./tools/check-complexity.js",
+    "defence:check-complexity:fail": "node ./tools/check-complexity.js --fail",
+    "defence:check-lib-prints": "node ./tools/check-lib-prints.js",
     "defence:check-npmrc": "node ./tools/check-npmrc.js",
     "defence:check-external-urls": "node ./tools/check-external-urls.js",
     "defence:check-external-urls:force": "node ./tools/check-external-urls.js --force",
@@ -195,7 +86,7 @@
     "test:e2e": "RUN_E2E_TESTS=true node --test tools/e2e/*.test.js"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.3",
+    "@biomejs/biome": "2.6.9",
     "husky": "9.1.7"
   }
 }

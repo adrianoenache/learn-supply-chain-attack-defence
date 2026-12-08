@@ -14,7 +14,8 @@ This document describes the high-level architecture of the project: how the file
 │   ├── hooks/                        # Copilot lifecycle hooks (+ hooks.sanity.test.js, scripts/)
 │   ├── workflows/ci.yml              # GitHub Actions CI pipeline (12 jobs)
 │   ├── CODEOWNERS                    # Organizational defense: code-owner review on critical paths
-│   ├── PLAN.md                       # Authoritative plan (source of truth for sessions)
+│   ├── ai-planning/                 # Planning knowledge: PLAN.md, TODO.md, DECISIONS.md,
+│   │                                 # PROJECT_STATUS_REPORT.md, plan-history.md, ai-reviews/
 │   ├── ai-lessons-learned.md         # Recurring AI mistakes log
 │   └── ISSUE_TEMPLATE/               # Issue forms, including AI tool gap reports
 ├── .husky/
@@ -31,7 +32,6 @@ This document describes the high-level architecture of the project: how the file
 ├── CONTRIBUTING.md                     # Contributor workflow and commit granularity rule
 ├── DECISIONS.md                        # ADRs — why paths were chosen
 ├── SECURITY.md                         # Security policy
-├── TODO.md                             # Checkbox tracker mirroring PLAN.md
 ├── docs/                               # Multilingual documentation (en, pt-BR)
 └── tools/                              # Defence scripts and tests
     ├── add-package.js                #   controlled npm install wrapper
@@ -85,7 +85,7 @@ Every production file ships with a colocated `<name>.test.js`; the suites in
 
 | Component | Responsibility |
 | --- | --- |
-| `package.json` | Declares dependencies, scripts, engines, and configuration blocks (`pkgAgeCheck`, `updateCheck`, `updateEngines`, `licensesCheck`, `typosquattingCheck`, `defences`). |
+| `package.json` | Declares dependencies, scripts, and engines only. Defence configuration blocks live in `.sca-defence.config.json` (moved out 2026-12-02, P2). |
 | `.npmrc` | Enforces `save-exact`, `ignore-scripts`, `min-release-age=7`, `audit-level=high`, etc. — keys validated by `check-npmrc`. |
 | `.husky/pre-commit` | Triggers secrets scan, hook integrity, npmrc surface check, lint, external URLs, manifest refresh, badge refresh, signature audit, vulnerability audit, transitive age check, and license check before each commit. |
 | `.husky/post-merge` | Warns when `node_modules` is out of sync after `git pull` or `git merge`. |
@@ -115,7 +115,7 @@ Every production file ships with a colocated `<name>.test.js`; the suites in
 | `tools/run-audit-with-retry.js` | `npm audit` wrapper with transient-failure retry. |
 | `tools/install-defences.js` | Copies defences into another Node.js project and writes `.defence-manifest.json`; a completeness test guarantees every `tools/` file is adopted or explicitly excluded. |
 | `tools/verify-defences.js` | Verifies copied files against `.defence-manifest.json`. |
-| `tools/lib/config.js` | Centralized configuration loader (package.json + optional overrides). |
+| `tools/lib/config.js` | Centralized configuration loader (defaults <- package.json legacy fallback <- `.sca-defence.config.json` primary <- `.defence.config.json` override). |
 | `tools/lib/concurrency.js` | Shared bounded-concurrency runner used by registry-parallel tools. |
 | `tools/lib/registry-cache.js` | Disk-backed registry response cache shared by tools that query npm. |
 | `tools/lib/retry-fetch.js` | Shared fetch layer with gzip support, response-size limits, and retry/backoff. |
@@ -147,7 +147,7 @@ on-demand. Where a new rule belongs depends on its scope:
 
 Decision rule of thumb: a *guideline* goes to instructions; a *procedure* goes
 to a skill; a *specialist reviewer* goes to an agent; a *guarantee* goes to a
-hook. Project memory lives in versioned files (`PLAN.md`, `TODO.md`,
+hook. Project memory lives in versioned files under `.github/ai-planning/` (`PLAN.md`, `TODO.md`,
 `DECISIONS.md`, `.github/ai-lessons-learned.md`) — cloud memory features are
 treated as volatile caches (see [AI guidelines](ai-guidelines.md)).
 

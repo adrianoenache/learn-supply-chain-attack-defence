@@ -178,6 +178,50 @@ describe('setup-bootstrap', () => {
     })
   })
 
+  test('main records the hook hash in .sca-defence.config.json when present', async () => {
+    // Since 2026-12-02 the config file outranks package.json in the layered
+    // config, so the hash must land there — a package.json copy would be
+    // shadowed and drift.
+    await withTempProject(async (tmpDir) => {
+      fs.writeFileSync(
+        path.join(tmpDir, '.sca-defence.config.json'),
+        '{"pkgAgeCheck":{"minAgeDays":7}}\n',
+      )
+      const mod = readScriptExports()
+      mod.setLoadConfigImpl(() => makeMockConfig())
+      mod.setSpawnSyncImpl(makeMockSpawn([]))
+      mod.setProcessMonitorImpl(nullProcessMonitor)
+      mod.setInstallMonitorReportImpl(nullInstallMonitorReport)
+      try {
+        const code = mod.main()
+        assert.equal(code, 0)
+        const cfg = JSON.parse(
+          fs.readFileSync(
+            path.join(tmpDir, '.sca-defence.config.json'),
+            'utf8',
+          ),
+        )
+        assert.ok(
+          cfg.defences?.huskyPreCommitHash?.length > 0,
+          'hash should be recorded in .sca-defence.config.json',
+        )
+        const pkg = JSON.parse(
+          fs.readFileSync(path.join(tmpDir, 'package.json'), 'utf8'),
+        )
+        assert.equal(
+          pkg.defences,
+          undefined,
+          'package.json should stay untouched when the config file exists',
+        )
+      } finally {
+        mod.resetSpawnSyncImpl()
+        mod.resetLoadConfigImpl()
+        mod.resetProcessMonitorImpl()
+        mod.resetInstallMonitorReportImpl()
+      }
+    })
+  })
+
   test('main throws when a bootstrap command fails', async () => {
     await withTempProject(async () => {
       const mod = readScriptExports()

@@ -30,14 +30,15 @@ fi
 AGENT_FILE="$SCRIPT_DIR/../../agents/${AGENT_NAME}.agent.md"
 LEVEL="educational"
 
-# Determine intervention level for runSubagent calls.
-# 1. Missing agent file -> block.
-# 2. High-risk prompt and agent lacks run_in_terminal -> block.
+# Determine intervention level for runSubagent calls. Every outcome is an
+# advisory `additionalContext` message — this hook never blocks the tool call;
+# the "block" level is a strongly-worded advisory by design (the model may
+# still proceed, and the maintainer reviews the observability log).
+# 1. Missing agent file -> block advisory.
+# 2. High-risk prompt and agent lacks run_in_terminal -> block advisory.
 # 3. High-risk prompt and agent has run_in_terminal -> warning.
 # 4. Prompt mentions tool verification -> educational.
 # 5. Otherwise -> warning.
-
-LEVEL="educational"
 
 if [ ! -f "$AGENT_FILE" ]; then
   LEVEL="block"
