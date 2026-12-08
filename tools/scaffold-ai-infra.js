@@ -30,10 +30,18 @@ const { supportsColor, formatItem, renderSummary } = require(
 )
 
 const TEMPLATES_DIR = path.resolve(__dirname, 'templates', 'ai-infra')
+const DEFENCE_TEMPLATES_DIR = path.resolve(
+  __dirname,
+  'templates',
+  'ai-infra-defence',
+)
 
-// The scaffolded surface, relative to the template root. Everything under
-// tools/templates/ai-infra/ is copied; keep this list in sync (the test
-// walks the tree and fails on drift — the gates-prove-they-check rule).
+// The scaffolded surface, relative to each template root. Keep both lists in
+// sync with their trees (the test walks both and fails on drift — the
+// gates-prove-they-check rule).
+//
+// Core pack: zero coupling to the defence toolkit — works in any Node.js
+// project.
 const SCAFFOLDED_FILES = [
   '.github/copilot-instructions.md',
   '.github/ai-lessons-learned.md',
@@ -50,19 +58,47 @@ const SCAFFOLDED_FILES = [
   '.github/hooks/scripts/log-hook-event.js',
 ]
 
+// Defence layer: skills and hooks that orchestrate the defence gates —
+// they reference `defence:*` scripts and `tools/`, so they only work where
+// the defence toolkit is installed. Scaffolded when the target already
+// adopted the defences (package.json has a `defence:*` script) or when
+// --with-defences is passed explicitly.
+const DEFENCE_LAYER_FILES = [
+  '.github/skills/security-audit/SKILL.md',
+  '.github/skills/dependency-review/SKILL.md',
+  '.github/skills/docs-update/SKILL.md',
+  '.github/skills/docs-completeness/SKILL.md',
+  '.github/skills/validate-urls/SKILL.md',
+  '.github/skills/educational-code-review/SKILL.md',
+  '.github/skills/project-status-evaluation/SKILL.md',
+  '.github/skills/pre-commit-hash-sync/SKILL.md',
+  '.github/skills/code-review-pass/SKILL.md',
+  '.github/skills/release-checklist/SKILL.md',
+  '.github/skills/release-checklist/checklist-template.md',
+  '.github/hooks/auto-lint-test.json',
+  '.github/hooks/sync-pre-commit-hash.json',
+  '.github/hooks/validate-urls.json',
+  '.github/hooks/enforce-shell-script-standards.json',
+  '.github/hooks/scripts/suggest-validation.sh',
+  '.github/hooks/scripts/sync-pre-commit-hash.sh',
+  '.github/hooks/scripts/validate-urls.sh',
+  '.github/hooks/scripts/enforce-shell-script-standards.sh',
+]
+
 function parseArgs(argv) {
   const target = argv.find((a) => !a.startsWith('-'))
   return {
     target,
     dryRun: argv.includes('--dry-run'),
     force: argv.includes('--force'),
+    withDefences: argv.includes('--with-defences'),
   }
 }
 
 function showUsage() {
   console.log('Usage:')
   console.log(
-    '  node ./tools/scaffold-ai-infra.js <path-to-target-project> [--dry-run] [--force]',
+    '  node ./tools/scaffold-ai-infra.js <path-to-target-project> [--dry-run] [--force] [--with-defences]',
   )
   console.log()
   console.log('Options:')
@@ -70,6 +106,23 @@ function showUsage() {
   console.log(
     '  --force    Overwrite existing files (a backup is created first).',
   )
+  console.log(
+    '  --with-defences  Also scaffold the defence-coupled skills/hooks. Auto-detected when the target already has defence:* scripts.',
+  )
+}
+
+// The defence layer applies when the target adopted the defence toolkit —
+// detected by a defence:* script in its package.json, or forced with
+// --with-defences (e.g. scaffolding before install-defences ran).
+function hasDefenceTooling(targetDir) {
+  try {
+    const pkg = JSON.parse(
+      fs.readFileSync(path.join(targetDir, 'package.json'), 'utf8'),
+    )
+    return Object.keys(pkg.scripts ?? {}).some((s) => s.startsWith('defence:'))
+  } catch {
+    return false
+  }
 }
 
 function sha256File(filePath) {
@@ -80,7 +133,7 @@ function sha256File(filePath) {
 }
 
 function main(argv = process.argv.slice(2)) {
-  const { target, dryRun, force } = parseArgs(argv)
+  const { target, dryRun, force, withDefences } = parseArgs(argv)
   const color = supportsColor()
 
   if (!target) {
@@ -108,39 +161,50 @@ function main(argv = process.argv.slice(2)) {
 
   let written = 0
   let skipped = 0
-  for (const relativePath of SCAFFOLDED_FILES) {
-    const src = path.join(TEMPLATES_DIR, relativePath)
-    const dest = path.join(targetDir, relativePath)
-    if (!fs.existsSync(src)) {
-      throw new Error(
-        `Template missing: ${src} — the scaffolded list and the template tree drifted apart.`,
-      )
-    }
-    if (fs.existsSync(dest)) {
-      if (sha256File(src) === sha256File(dest)) {
-        console.log(`  Skipped ${relativePath} — already identical`)
-        skipped++
-        continue
-      }
-      if (!force) {
+  const layers = [
+    { dir: TEMPLATES_DIR, files: SCAFFOLDED_FILES },
+    ...(withDefences || hasDefenceTooling(targetDir)
+      ? [{ dir: DEFENCE_TEMPLATES_DIR, files: DEFENCE_LAYER_FILES }]
+      : []),
+  ]
+  if (layers.length > 1) {
+    console.log('  Defence tooling detected — including the defence layer.')
+  }
+  for (const layer of layers) {
+    for (const relativePath of layer.files) {
+      const src = path.join(layer.dir, relativePath)
+      const dest = path.join(targetDir, relativePath)
+      if (!fs.existsSync(src)) {
         throw new Error(
-          `File already exists: ${dest}. Use --force to overwrite (backup will be created).`,
+          `Template missing: ${src} — the scaffolded list and the template tree drifted apart.`,
         )
       }
-      if (!dryRun) {
-        const backup = `${dest}.backup-${Date.now()}`
-        fs.copyFileSync(dest, backup)
-        console.log(`  Backed up existing file to ${backup}`)
+      if (fs.existsSync(dest)) {
+        if (sha256File(src) === sha256File(dest)) {
+          console.log(`  Skipped ${relativePath} — already identical`)
+          skipped++
+          continue
+        }
+        if (!force) {
+          throw new Error(
+            `File already exists: ${dest}. Use --force to overwrite (backup will be created).`,
+          )
+        }
+        if (!dryRun) {
+          const backup = `${dest}.backup-${Date.now()}`
+          fs.copyFileSync(dest, backup)
+          console.log(`  Backed up existing file to ${backup}`)
+        }
       }
+      if (dryRun) {
+        console.log(`  [dry-run] Would write ${relativePath}`)
+        continue
+      }
+      fs.mkdirSync(path.dirname(dest), { recursive: true })
+      fs.copyFileSync(src, dest)
+      console.log(`  Wrote ${relativePath}`)
+      written++
     }
-    if (dryRun) {
-      console.log(`  [dry-run] Would write ${relativePath}`)
-      continue
-    }
-    fs.mkdirSync(path.dirname(dest), { recursive: true })
-    fs.copyFileSync(src, dest)
-    console.log(`  Wrote ${relativePath}`)
-    written++
   }
 
   console.log(
@@ -167,4 +231,4 @@ if (require.main === module) {
   process.exit(main())
 }
 
-module.exports = { parseArgs, main, SCAFFOLDED_FILES }
+module.exports = { parseArgs, main, SCAFFOLDED_FILES, DEFENCE_LAYER_FILES }
