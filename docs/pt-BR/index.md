@@ -74,6 +74,7 @@ Este repositório é um ambiente prático de aprendizado para entender e aplicar
 - [Adotando em outros projetos](adopting-in-other-projects.md)
 - [create-defended-project](tools/create-defended-project.md) — cria um projeto zerado com a pilha de defesa completa.
 - [scaffold-ai-infra](tools/scaffold-ai-infra.md) — instala a infraestrutura de AI portável (`.github/`) em qualquer projeto Node.js.
+- [ai-infra-discovery](tools/ai-infra-discovery.md) — descobre o stack de um projeto e calibra suas instructions de infra de AI.
 - [Relatório de dogfooding (Fase M.1)](dogfooding-m1-report.md) — o que a instalação num projeto real pré-existente revelou e as correções que gerou.
 - [Relatório de dogfooding (Fase M.2)](dogfooding-m2-report.md) — adoção num projeto Astro moderno ESM-first com CI/CD próprio: 9 achados, todos corrigidos (PRs #91–#104).
 

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "installedAt": "2026-12-08T01:27:31.372Z",
+  "installedAt": "2026-12-08T15:34:55.896Z",
   "files": [
     {
       "path": ".npmrc",
@@ -180,7 +180,7 @@
     },
     {
       "path": "tools/install-defences.js",
-      "hash": "42b90d2806e0430dcf533bd0ef74d6f48866aade271de0170e0511f520895f45"
+      "hash": "3a60e56f25583fa666687022485d2cb67d762fd31962e69d4eb557ae70aebbc1"
     },
     {
       "path": "tools/monitor-install.js",
@@ -209,6 +209,14 @@
     {
       "path": "tools/scaffold-ai-infra.test.js",
       "hash": "bfa98e9bb0141fd969e991b0b1946553fd43976d330648628ce5f03660c9390e"
+    },
+    {
+      "path": "tools/ai-infra-discovery.js",
+      "hash": "292f56b199502334a604108d314df80ef4a56d0f1849e89f0c2c09468122f86b"
+    },
+    {
+      "path": "tools/ai-infra-discovery.test.js",
+      "hash": "7e4794aec7d3848883bdeb5d4c69a76a138da3dd6aafcc6abb739b653a7b007a"
     },
     {
       "path": "tools/integration.test.js",

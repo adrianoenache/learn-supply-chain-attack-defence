@@ -113,6 +113,10 @@ const FILES_TO_COPY = [
   // receive the generated .github/ files, not the template tree).
   'tools/scaffold-ai-infra.js',
   'tools/scaffold-ai-infra.test.js',
+  // The AI-infra discovery tool (M.3.2) is adoption surface too: a project
+  // that adopts the pack must be able to re-run discovery as its stack grows.
+  'tools/ai-infra-discovery.js',
+  'tools/ai-infra-discovery.test.js',
   'tools/integration.test.js',
   'tools/run-audit-with-retry.js',
   'tools/run-audit-with-retry.test.js',

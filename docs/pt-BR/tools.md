@@ -66,6 +66,7 @@ Todos os scripts customizados ficam em `tools/` e usam apenas módulos nativos d
 | `install-defences.js` | Copia as defesas para outro projeto Node.js e escreve o manifesto. | [install-defences](tools/install-defences.md) |
 | `create-defended-project.js` | Cria um projeto zerado com a pilha de defesa completa (package.json, ferramentas, manifesto). | [create-defended-project](tools/create-defended-project.md) |
 | `scaffold-ai-infra.js` | Instala a infraestrutura de AI portável (`.github/`) em qualquer projeto Node.js, sem acoplamento com as defesas. | [scaffold-ai-infra](tools/scaffold-ai-infra.md) |
+| `ai-infra-discovery.js` | Descobre as tecnologias de um projeto, gera instructions de qualidade calibradas e reporta lacunas de infra de AI (consultivo). | [ai-infra-discovery](tools/ai-infra-discovery.md) |
 | `monitor-install.js` | Wrapper de CLI para executar qualquer comando `npm install`/`ci` sob monitoramento de processos. | [monitor-install](tools/monitor-install.md) |
 | `run-audit-with-retry.js` | Wrapper para `npm audit` com retry em erros transitórios de rede. | [run-audit-with-retry](tools/run-audit-with-retry.md) |
 | `setup-bootstrap.js` | Realiza a primeira instalação controlada quando `package-lock.json` está ausente. | [setup-bootstrap](tools/setup-bootstrap.md) |
