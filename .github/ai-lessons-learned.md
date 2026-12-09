@@ -22,6 +22,7 @@ Each entry must be concise and actionable:
 > aqui, sempre no topo da lista (mais recente primeiro). Recorrências editam
 > o arquivo existente da lição, não criam nova.
 
+- **2026-12-09** — Removing the old Node version from nvm kills live session hooks → [`2026-12/2026-12-09-removing-old-node-from-nvm-kills-live-session-hooks.md`](ai-lessons/2026-12/2026-12-09-removing-old-node-from-nvm-kills-live-session-hooks.md)
 - **2026-12-07** — The enforce-security hook pattern-matches prose that mentions the pattern → [`2026-12/2026-12-07-hook-pattern-matches-prose-that-mentions-it.md`](ai-lessons/2026-12/2026-12-07-hook-pattern-matches-prose-that-mentions-it.md)
 - **2026-12-06** — A pattern sweep is not a review; a review request means every file, every line → [`2026-12/2026-12-06-pattern-sweep-presented-as-full-review.md`](ai-lessons/2026-12/2026-12-06-pattern-sweep-presented-as-full-review.md)
 - **2026-12-05** — node:test default reporter hides child-process stdout/stderr → [`2026-12/2026-12-05-test-runner-pipes-away-child-output.md`](ai-lessons/2026-12/2026-12-05-test-runner-pipes-away-child-output.md)
