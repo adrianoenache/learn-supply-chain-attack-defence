@@ -81,6 +81,15 @@ Todos os achados foram corrigidos (PRs #91–#104) e o relatório foi escrito
   imperativos) aos docs para humanos (`docs/{en,pt-BR}/`), em passes por
   seção, sem quebrar os pares EN/PT. Avaliar primeiro numa página piloto e
   medir o ganho antes de varrer tudo.
+- [x] **(P2)** Revisão VS Code 1.149 + 1.149.1 + 1.150 — **concluída
+  2026-12-09**: seção nos ai-guidelines EN/PT. 1.149.1 = 5 fixes de
+  segurança (4 em superfícies de agente — validam o modelo de contenção
+  hooks-enforce); 1.149 = editor de model routers + detecção de segredos
+  no `/security-review` (preview); 1.150 = **sessões multi-root** com caveat
+  (instructions só carregam da pasta default — relevante ao dogfooding
+  multi-repo), sandbox profiles default-on + reparo Linux. Zero mudanças
+  estruturais na infra `.github/`. Lembrete registrado: Local harness
+  removido em 2027-02.
 - [ ] **(P3)** Análise de otimização do CHANGELOG.md: fora do formato
   shardado (padrão de ecossistema), mas avaliar se cabe um padrão mais
   estrito de escrita (seções fixas, uma linha por mudança, link para PR).
