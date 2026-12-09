@@ -321,6 +321,45 @@ Relevant additions, none requiring changes here:
 - **Improved chat performance (1.148)** — responses begin ~30% faster; no
   action.
 
+### VS Code 1.149, 1.149.1, and 1.150: agent security fixes, multi-root sessions
+
+Verified against the 1.149.0 and 1.150.0 release notes and the 1.149.1
+milestone (2026-12-09). **No structural change** to this repository's AI
+customization layer — agents, skills, hooks, and instructions keep working
+as-is. Relevant additions:
+
+- **1.149.1 security fixes (action: keep VS Code updated)** — five closed
+  issues, four of them on agent surfaces: security-feature bypass via
+  task-label collisions in the "Create and Run Task" tool, RCE via unsafe
+  terminal completion labels, RCE via untrusted shell environment in
+  terminal suggestions, and agent network-policy bypass through reserved
+  localhost subdomains. They independently validate this project's
+  containment model: instructions teach, hooks enforce (see the
+  prompt-injection defense model below).
+- **Model router editor (1.149) + routers on remote hosts (1.150,
+  Experimental)** — create and manage model routers without writing YAML,
+  and share them with remote agent hosts. Same direction as Copilot Fusion
+  (AI-5); our `AI-Model:` commit trailer still records which model did the
+  work.
+- **Secret detection in `/security-review` (1.149, Preview)** — opt-in scan
+  for unstructured credentials (passwords) in agentic security reviews, off
+  by default. Complements our deterministic `check-secrets.js` gate.
+- **Multi-root workspace sessions (1.150, Experimental) — caveat** — one
+  Agents-window session can span several folders and repositories, but
+  custom instructions (`AGENTS.md`, `.github/copilot-instructions.md`) load
+  **only from the default folder**. For cross-repo work (our dogfooding
+  across the toolkit and its adopters), start the session from the
+  repository whose instructions must apply.
+- **Sandbox profiles default-on + Linux repair (1.150)** — profiles are now
+  enabled by default, and a guided repair flow installs missing sandbox
+  dependencies (bubblewrap, slirp4netns) from the chat banner. More weight
+  behind the P3 "optional sandbox" direction (OS-level isolation).
+- **Also in 1.150** — resume agent sessions after VS Code restarts,
+  continue sessions on the web or phone, attach debug-session context to
+  chat, SHA-256 repository support, finalized `workspace.isAgentManaged`
+  API. Reminder: the Local harness is deprecated and will be removed in
+  2027-02.
+
 ### Prompt-injection defense model (AI-3.2)
 
 The threat: a malicious document, registry payload, or tool output convinces the model to run a dangerous action ("ignore previous instructions and …"). The project assumes the model *can* be fully compromised and places the boundary elsewhere:

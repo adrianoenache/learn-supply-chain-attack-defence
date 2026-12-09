@@ -4,26 +4,35 @@
 > project plan. AI assistants must read it at the start of every session or
 > when the user asks to resume/review the plan. Do not rely on session memory.
 >
-> Last updated: 2026-12-05
+> Last updated: 2026-12-09
 
 ## TL;DR
 
-**Estado:** v1.1.1 publicada (2026-11-12). 12 camadas de defesa, 1111
-testes, ~96% cobertura, 95 arquivos de defesa verificados, zero P0/P1
-abertos. **Fase M.2 entregue (2026-12-05):** dogfooding no Astro blueprint
-(9 achados corrigidos, PRs #91–#104) + relatório (#105) +
-`create-defended-project.js` provado E2E no lscad-test-new-project-from-scratch
-(#106; CI de 7 jobs verde no primeiro run). **M.3 em refinamento:** review
-completo da infra de AI antes de exportar — registros longos viraram
-índice+shards (plan-history, DECISIONS, lessons) com skills de registro.
+**Estado:** v1.1.1 publicada (2026-11-12). 12 camadas de defesa, 1134
+testes, ~96% cobertura, 99 arquivos de defesa verificados, zero P0/P1
+abertos. **Fase M concluída:** M.2 (`create-defended-project.js`, provado
+E2E), M.3.1 (`scaffold-ai-infra.js`, pacote em camadas), M.3.2
+(`ai-infra-discovery.js`), marketplace avaliado e deferido (ADR 2026-12-08).
+Revisão pré-release da infra de AI verde (2026-12-08, PR #136).
+**Engines no Node 24.24.0** (security release, L.0 — PR #138).
 
-**Próximo marco — Fase M (v1.2.0):** M.3 (scaffold-ai-infra + discovery),
-depois release v1.2.0. P3s restantes são deferidos com justificativa
-(ver TODO.md).
+**Próximo marco — release v1.2.0:** aguardando biome 2.6.10 sair da
+quarentena (publicado 2026-12-03, expira 2026-12-10) → `defence:add` →
+release. P3s restantes são deferidos com justificativa (ver TODO.md).
 
 **Pronto para divulgação:** o projeto está pronto desde a v1.0.0; o backlog
 não é bloqueio (o que existe funciona, é verificado e se auto-corrige).
 Decisão do mantenedor (2026-11-12): ampla divulgação **após a v1.2.0**.
+
+**2026-12-09 — Node 24.24.0 (security) + revisão VS Code 1.149/1.150:**
+piso de engines sobe para `>=24.24.0` (16 CVEs, procedimento L.0; npm
+inalterado 11.21.3). Revisão VS Code 1.149/1.149.1/1.150 registrada nos
+ai-guidelines EN/PT: os fixes de segurança da 1.149.1 em superfícies de
+agente (task labels, terminal completion, network policy) validam o modelo
+de contenção hooks-enforce; 1.150 traz sessões multi-root com caveat
+(instructions só da pasta default — afeta o workflow de dogfooding) e
+sandbox profiles default-on. Zero mudanças estruturais na infra `.github/`.
+Biome 2.6.10 sai da quarentena em 2026-12-10 → depois release v1.2.0.
 
 **2026-12-01 — Fase Q concluída:** gate de complexidade próprio
 (`check-complexity.js`: tamanho + aninhamento cognitivo), invariante

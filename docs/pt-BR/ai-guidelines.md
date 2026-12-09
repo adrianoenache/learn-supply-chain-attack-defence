@@ -329,6 +329,48 @@ Adições relevantes, nenhuma exigindo mudanças aqui:
 - **Improved chat performance (1.148)** — respostas começam ~30% mais rápido;
   nenhuma ação.
 
+### VS Code 1.149, 1.149.1 e 1.150: fixes de segurança em agentes, sessões multi-root
+
+Verificado contra as release notes da 1.149.0 e 1.150.0 e o milestone
+1.149.1 (2026-12-09). **Nenhuma mudança estrutural** na camada de
+customização de AI deste repositório — agents, skills, hooks e instructions
+seguem funcionando como estão. Adições relevantes:
+
+- **Fixes de segurança da 1.149.1 (ação: manter o VS Code atualizado)** —
+  cinco issues fechadas, quatro em superfícies de agente: bypass de feature
+  de segurança via colisão de labels de task na tool "Create and Run Task",
+  RCE via labels de terminal completion inseguras, RCE via shell environment
+  não confiável em terminal suggestions, e bypass da network policy do
+  agente por subdomínios reservados de localhost. Eles validam
+  independentemente o modelo de contenção deste projeto: instructions
+  ensinam, hooks enforce (ver o modelo de defesa contra prompt injection
+  abaixo).
+- **Editor de model routers (1.149) + routers em hosts remotos (1.150,
+  Experimental)** — criar e gerenciar model routers sem escrever YAML, e
+  compartilhá-los com hosts de agente remotos. Mesma direção do Copilot
+  Fusion (AI-5); nosso trailer `AI-Model:` nos commits segue registrando
+  qual modelo fez o trabalho.
+- **Detecção de segredos no `/security-review` (1.149, Preview)** — varredura
+  opt-in de credenciais sem formato reconhecível (senhas) em reviews de
+  segurança agênticos, desligada por padrão. Complementa nosso gate
+  determinístico `check-secrets.js`.
+- **Sessões multi-root (1.150, Experimental) — caveat** — uma sessão da
+  janela de Agents pode abranger várias pastas e repositórios, mas custom
+  instructions (`AGENTS.md`, `.github/copilot-instructions.md`) carregam
+  **somente da pasta default**. Para trabalho cross-repo (nosso dogfooding
+  entre o toolkit e os adotantes), inicie a sessão a partir do repositório
+  cujas instructions devem valer.
+- **Sandbox profiles default-on + reparo no Linux (1.150)** — profiles agora
+  habilitados por padrão, e um fluxo guiado de reparo instala dependências
+  de sandbox ausentes (bubblewrap, slirp4netns) a partir do banner no chat.
+  Mais peso para a direção do P3 "sandbox opcional" (isolamento no nível
+  do OS).
+- **Também na 1.150** — retomar sessões de agente após restart do VS Code,
+  continuar sessões no web ou no celular, anexar contexto de sessão de debug
+  ao chat, suporte a repositórios SHA-256, API `workspace.isAgentManaged`
+  finalizada. Lembrete: o Local harness está deprecated e será removido em
+  2027-02.
+
 ### Modelo de defesa contra prompt injection (AI-3.2)
 
 A ameaça: um documento, payload de registry ou saída de ferramenta malicioso convence o modelo a executar uma ação perigosa ("ignore as instruções anteriores e …"). O projeto assume que o modelo *pode* ser totalmente comprometido e coloca a fronteira em outro lugar:
