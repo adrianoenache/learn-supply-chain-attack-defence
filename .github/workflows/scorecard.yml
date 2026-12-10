@@ -30,37 +30,71 @@ on:
 # The default GITHUB_TOKEN gets only what each job explicitly asks for.
 permissions: read-all
 
+# Prevents overlapping runs of the same workflow/ref (the first main run was
+# cancelled mid-analysis; with concurrency, a newer push supersedes cleanly
+# instead of two analyses racing the publish API).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Blocks all GitHub Actions cache access for every job — the analysis needs
+# no cache, and disabling it shrinks the supply-chain surface. Feature added
+# to GitHub Actions in 2026-09 (some linters may not recognize it yet);
+# harden-runner v2.24.0 respects the restriction and skips cache operations.
+cache-mode: none
+
 jobs:
   analysis:
     name: Scorecard analysis
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # 45 minutes: the full analysis (Branch-Protection, Token-Permissions,
+    # all dependency checks) exceeded the 15-minute default used elsewhere
+    # on its first main run (2026-12-10, run 48624297479 cancelled at the
+    # timeout). 3x headroom over the observed need.
+    timeout-minutes: 45
     permissions:
       security-events: write # upload the SARIF report to code scanning
       actions: read # read workflow info for the Token-Permissions check
       contents: read
+      id-token: write # sign the results published to api.scorecard.dev
 
     steps:
       - name: Harden the runner
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
 
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          # The analysis only reads the tree; no later step pushes.
+          persist-credentials: false
 
       - name: Run Scorecard
-        uses: ossf/scorecard-action@56eaeac26fc540dfface1f07f79b9426f1956b4d # v2.6.0
+        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
         with:
           results_file: results.sarif
           results_format: sarif
           publish_results: true
+          # Fail the step when the Scorecard API rejects the publication —
+          # closes the "green run, unpublished score" gap (a rejected 4xx
+          # publish would otherwise pass silently and the badge would never
+          # update). Network errors and 408/429/5xx stay warnings.
+          fail_on_publish_error: true
           # Repo-token checks (Token-Permissions, Branch-Protection) need
           # this default GITHUB_TOKEN; publish_results drives the dashboard.
 
-      - name: Upload SARIF to code scanning
+      - name: Upload SARIF artifact
+        # always(): keep the evidence even when the analysis fails.
+        if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: scorecard-sarif
           path: results.sarif
           retention-days: 5
+
+      - name: Upload SARIF to code scanning
+        if: ${{ always() }}
+        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        with:
+          sarif_file: results.sarif
