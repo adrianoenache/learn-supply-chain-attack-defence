@@ -34,7 +34,11 @@ jobs:
   analysis:
     name: Scorecard analysis
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # 45 minutes: the full analysis (Branch-Protection, Token-Permissions,
+    # all dependency checks) exceeded the 15-minute default used elsewhere
+    # on its first main run (2026-12-10, run 48624297479 cancelled at the
+    # timeout). 3x headroom over the observed need.
+    timeout-minutes: 45
     permissions:
       security-events: write # upload the SARIF report to code scanning
       actions: read # read workflow info for the Token-Permissions check
