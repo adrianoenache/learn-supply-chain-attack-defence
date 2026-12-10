@@ -8,6 +8,7 @@
 
 ---
 
+- **2026-12-10** — v1.2.0 → [`fase-k-release/2026-12/2026-12-10.md`](plan-history/fase-k-release/2026-12/2026-12-10.md)
 - **2026-12-09** — Node 24.24.0 (security) + revisão VS Code 1.149/1.150 → [`transversal/2026-12/2026-12-09.md`](plan-history/transversal/2026-12/2026-12-09.md)
 - **2026-12-06** — STE100 sweep + revisão integral da infra de AI → [`transversal/2026-12/2026-12-06.md`](plan-history/transversal/2026-12/2026-12-06.md)
 - **2026-12-08** — Fase M.3.2 + revisão pré-release v1.2.0 → [`fase-m/2026-12/2026-12-08.md`](plan-history/fase-m/2026-12/2026-12-08.md)
