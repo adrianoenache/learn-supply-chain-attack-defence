@@ -1,0 +1,56 @@
+name: CodeQL
+
+# CodeQL — static analysis (SAST) on every push and pull request.
+#
+# Why this workflow exists: the OpenSSF Scorecard SAST check requires a
+# static-analysis tool running on all commits (this project scored 0/10
+# without one, 2026-12-10). CodeQL is GitHub-native, free for public
+# repositories, and analyzes our JavaScript (tools/, hooks scripts) without
+# a build step. It complements — never replaces — the defence gates: the
+# gates enforce supply-chain policy at install/commit time, CodeQL looks
+# for vulnerability patterns in our own code.
+#
+# Conventions: SHA-pinned actions (same codeql-action family pin used by
+# the scorecard workflow), no permissions at workflow level, job-level
+# least privilege, and a bounded run (timeout-minutes).
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+  schedule:
+    # Weekly, Thursday 09:00 America/Sao_Paulo (12:00 UTC) — catches newly
+    # published CodeQL queries against the unchanged tree.
+    - cron: "0 12 * * 4"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  analyze:
+    name: Analyze JavaScript
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write # upload results to the Security -> Code scanning tab
+      actions: read # required by codeql-action when running on pull requests
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        with:
+          languages: javascript-typescript
+          # JavaScript/TypeScript analysis is interpretation-based: no build.
+
+      - name: Perform CodeQL analysis
+        uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
