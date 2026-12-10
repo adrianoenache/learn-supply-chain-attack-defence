@@ -59,7 +59,12 @@ jobs:
             "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
           echo "${ACTIONLINT_SHA256}  actionlint.tar.gz" | sha256sum -c
           tar -xzf actionlint.tar.gz actionlint
-          ./actionlint -color .github/workflows/*.yml
+          # actionlint v1.7.12 (latest upstream, 2026-03) and earlier do not
+          # recognize the workflow-level `cache-mode` key (GitHub Actions,
+          # 2026-09). The scorecard-action README sanctions suppressing
+          # exactly this finding; every other unknown key is still reported.
+          # Remove the -ignore once an actionlint release supports cache-mode.
+          ./actionlint -color -ignore 'unexpected key "cache-mode"' .github/workflows/*.yml
 
       - name: Create node_modules tarball preserving symlinks and permissions
         # GitHub Actions artifacts are stored as ZIP, which does not preserve
