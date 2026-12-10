@@ -23,6 +23,8 @@ Keep entries concise; link to the phase/commit for detail.
 > Novo ADR: arquivo próprio (template na skill `record-decision`) + uma linha
 > aqui, sempre no topo da lista.
 
+- **2026-12-10** — OpenSSF Scorecard 5.5: remediation adopted, four checks deferred → [`2026-12/2026-12-10-scorecard-remediation-and-deferrals.md`](decisions/2026-12/2026-12-10-scorecard-remediation-and-deferrals.md)
+
 - **2026-12-08** — VS Code marketplace as a distribution channel is deferred (tied to the ESM review) → [`2026-12/2026-12-08-vscode-marketplace-deferred.md`](decisions/2026-12/2026-12-08-vscode-marketplace-deferred.md)
 
 - **2026-12-06** — Scheduled full reviews cover code and human docs, not only AI infra → [`2026-12/2026-12-06-review-cadence-code-and-docs.md`](decisions/2026-12/2026-12-06-review-cadence-code-and-docs.md)
