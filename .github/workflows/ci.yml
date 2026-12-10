@@ -1,11 +1,12 @@
 name: CI
 
-# Minimal permissions for the default GITHUB_TOKEN. Jobs that need additional
-# access declare them explicitly. This reduces blast radius if a step is
-# compromised.
+# Minimal permissions for the default GITHUB_TOKEN: read-only contents for
+# every job. (OpenSSF Token-Permissions remediation, 2026-12-10: this block
+# used to grant `actions: write` workflow-wide — every job inherited a write
+# scope it never used. Same-run artifact transfers use the runtime token, not
+# GITHUB_TOKEN, so the artifact fan-out below needs no `actions` scope.)
 permissions:
   contents: read
-  actions: write
 
 on:
   push:
