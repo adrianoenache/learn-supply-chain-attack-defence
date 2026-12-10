@@ -923,6 +923,23 @@ describe('add-package', () => {
           line.includes('Dependency license check FAILED'),
         ),
       )
+      // The guidance must point to the canonical config file and must not
+      // assume the just-added package is the offender (the offender is named
+      // in the license-check output above) — Fase M.2 dogfooding: the Astro
+      // blueprint hit a lightningcss (MPL-2.0) failure while adding husky,
+      // and the message told them to uninstall husky.
+      assert.ok(
+        captured.errors.some((line) =>
+          line.includes('.sca-defence.config.json'),
+        ),
+        'license failure guidance must name .sca-defence.config.json',
+      )
+      assert.ok(
+        captured.errors.some((line) =>
+          line.includes('If the offending package is'),
+        ),
+        'removal hint must be conditional on the offender',
+      )
     } finally {
       checkPackageAge.fetchPackageAge = originalFetchPackageAge
       restoreConsole()

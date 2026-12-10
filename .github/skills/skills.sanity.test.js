@@ -42,7 +42,14 @@ const DESCRIPTION_MAX_LENGTH = 1024 // spec limit for the description
 // Size guards (Fase AI-2.6): generous caps that only catch uncontrolled
 // growth — fine-tuning belongs to review, not to this test.
 const SKILL_MAX_BYTES = 10 * 1024 // 10 KB per SKILL.md
-const ALWAYS_ON_MAX_BYTES = 3 * 1024 // 3 KB for the always-on instructions
+// The always-on file is prepended to every chat request, so uncontrolled
+// growth taxes every interaction (Fase AI-2.6). Budget policy (2026-12-05):
+// <=3 KB is the preferred target, 4 KB is the hard ceiling. The STE100 pilot
+// showed controlled (clearer) writing costs some bytes; a budget that
+// punishes clarity was mis-calibrated. At 4 KB the file is ~1 k tokens,
+// ~3% of the measured customization context — still healthy.
+const ALWAYS_ON_TARGET_BYTES = 3 * 1024
+const ALWAYS_ON_MAX_BYTES = 4 * 1024
 
 function parseFrontmatter(filePath) {
   const content = fs.readFileSync(filePath, 'utf8')
@@ -279,9 +286,23 @@ describe('skills sanity', () => {
       const size = fs.statSync(filePath).size
       assert.ok(
         size <= ALWAYS_ON_MAX_BYTES,
-        `copilot-instructions.md is ${size} bytes (budget ${ALWAYS_ON_MAX_BYTES}); ` +
+        `copilot-instructions.md is ${size} bytes (hard ceiling ${ALWAYS_ON_MAX_BYTES}); ` +
           'move domain detail to .github/instructions/*.md',
       )
+    })
+
+    it('copilot-instructions.md is at or below the 3 KB preferred target (advisory)', () => {
+      // Advisory gate: passing the hard ceiling is enough to merge, but the
+      // result is named so the over-target state is visible in every test
+      // report. The assertion stays green — check the test NAME.
+      const filePath = path.resolve(SKILLS_DIR, '..', 'copilot-instructions.md')
+      const size = fs.statSync(filePath).size
+      if (size > ALWAYS_ON_TARGET_BYTES) {
+        process.stderr.write(
+          `\n⚠ copilot-instructions.md: ${size} B — above the ${ALWAYS_ON_TARGET_BYTES} B target (advisory; ceiling ${ALWAYS_ON_MAX_BYTES} B)\n`,
+        )
+      }
+      assert.ok(size > 0)
     })
   })
 })

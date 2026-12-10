@@ -7,6 +7,107 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-10
+
+### Added (Fase M — adoption and portability)
+
+- **`tools/create-defended-project.js`** (`defence:create-project`) — scaffolds
+  a zeroed project with the full defence stack: exact engine pins read from
+  the source repository, all `defence:*` scripts, the toolset copied through
+  the same `FILES_TO_COPY` manifest as the installer, and the adoption
+  manifest written with final hashes. Dogfooded E2E on
+  `lscad-test-new-project-from-scratch` (646/646 tests adopted, 12/12
+  pre-commit gates, 7-job CI green on the first run). PR #106.
+- **`tools/scaffold-ai-infra.js`** (`defence:scaffold-ai-infra`) — the portable
+  AI-infra pack in layers: a generic core (copilot-instructions,
+  context-recovery and self-review skills, ai-planning skeleton,
+  parameterized hooks) for any Node project, plus a defence layer
+  auto-detected by `defence:*` scripts or forced with `--with-defences`.
+  PRs #130, #132.
+- **`tools/ai-infra-discovery.js`** (`defence:ai-infra-discovery`) —
+  evidence-based technology detection, calibrated instruction generation
+  with MANAGED blocks (safe re-runs preserve hand-written content), and a
+  consultive gap report. Dogfooded in three contexts: the toolkit itself
+  (0 gaps), lscad-test, and the Astro blueprint (Astro + TS + Node + Shell).
+  PR #134.
+- **OpenSSF Scorecard workflow** (`.github/workflows/scorecard.yml`) with the
+  public badge in the README — publishes on merges to `main` (release-gated).
+  PR #68.
+- **Fase Q — self-hosted code-quality gates** (`defence:check-complexity`,
+  `defence:check-lib-prints`): file/function size budgets plus cognitive
+  nesting depth, the "libraries never print" invariant, the language-agnostic
+  `code-quality-standards` rubric, and the `generate-quality-instructions`
+  skill that calibrates per-language quality instructions for any repository.
+  PRs #62–#66.
+- **Fase AI-5 — multi-AI reviews and attribution**: versioned `ai-reviews/`
+  directory with a rigid template and per-suggestion verdict tracking;
+  **AI Attribution** section in the PR template; `AI-Model: <model>` trailer
+  convention on every AI-produced commit. PRs #69–#71.
+
+### Added (AI infrastructure — governance and conventions)
+
+- **Sharded long records**: plan-history, DECISIONS (ADRs), and lessons
+  learned now live as index + per-month shards, with the `record-decision`,
+  `record-lesson`, and `record-plan-history` skills and the
+  `sharded-records` convention instruction. PR #107.
+- **Controlled-writing convention (ASD-STE100)** for AI-facing text with
+  calibration levels (AI-facing 100%, human reference ~80%, narrative ~75%),
+  plus the Clarity First principle and an always-on instruction budget
+  (≤3 KB target, 4 KB ceiling) with an advisory test. PRs #108–#112.
+- **Spec lifecycle convention**: the three-field spec (Faz/Prova/Não-quebra)
+  now closes the loop — the PR answers Prova with real evidence and completed
+  specs are archived to the plan-history. PR #108.
+- **Review Requests rule and pre-release review cadence**: review requests
+  mean every file, line by line, with a per-file verdict; a full review of
+  the AI infrastructure, code, and human docs is scheduled before every
+  release. PRs #119, #126, #127.
+
+### Changed
+
+- **Configuration extracted to `.sca-defence.config.json`** — the ten custom
+  keys left `package.json` (201 → 91 lines); `tools/lib/config.js` resolves
+  defaults ← package.json (legacy fallback) ← `.sca-defence.config.json`
+  (primary) ← `.defence.config.json` (reserved override). The installer
+  migrates adopters to the new file. PRs #73–#76.
+- **Plan records consolidated under `.github/ai-planning/`** — PLAN, TODO,
+  DECISIONS, PROJECT_STATUS_REPORT, and ai-reviews in one directory; all
+  references updated across skills, agents, instructions, hooks, and docs.
+  PR #83.
+- **Engine floor: Node.js `>=24.24.0`** (npm `>=11.21.3`), covering the
+  2026-12-09 security release (16 CVEs: 4 High, 11 Medium, 1 Low) — applied
+  through procedure L.0 (`defence:update-engines`). PR #138.
+
+### Fixed (dogfooding findings — PRs #91–#104)
+
+- The installer now writes the pre-commit hook hash to
+  `.sca-defence.config.json` (was: the shadowed `package.json` slot) and
+  skips byte-identical files instead of rewriting them.
+- `tools/package.json` CommonJS scope marker shields adopted tools from
+  adopter roots with `"type": "module"` (nearest package.json wins).
+- `add-package` failure messages now report the real cause (conditional
+  uninstall, config file); `update-badge` gained a `required` config so
+  adopters without the badge skip instead of failing; `failOnUnknown`
+  licenses are actually respected; SPDX `-only`/`-or-later` variants
+  normalize correctly.
+- Engine-range tests are operator-agnostic (floor `>=` vs exact `=` pins),
+  and host-coupled assertions no longer break on adopter machines.
+
+### Security
+
+- Node.js 24.24.0 floor (see above); `@biomejs/biome` 2.6.10 and
+  `actions/setup-node` 7.2.0 updated through the quarantined pipelines
+  (`defence:add`, dependabot). All four dependency gates green throughout
+  the cycle: age, signatures, vulnerabilities, licenses.
+
+### Deprecated / deferred (with ADRs)
+
+- **VS Code Marketplace distribution** — deferred: Agent Plugins 1.0 cannot
+  install the defence gates (the project's differentiator), and hooks/agents
+  remain client-specific; revisit when the format standardizes and the ESM
+  evaluation resolves. ADR 2026-12-08.
+- **TypeScript adoption** — not now: zero-dependency / no build step is a
+  project pillar. ADR 2026-12-02.
+
 ## [1.1.1] - 2026-11-12
 
 ### Security

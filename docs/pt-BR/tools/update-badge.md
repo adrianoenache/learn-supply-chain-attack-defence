@@ -36,3 +36,7 @@ npm run defence:update-badge:dry-run
 
 - Portão de manutenção da documentação.
 - Executado pelo `.husky/pre-commit` para manter o badge atualizado.
+- Projetos adotantes normalmente não têm a linha de badge no `README.md`:
+  nesse caso a ferramenta pula a atualização com saída 0 em vez de falhar o
+  gate. Defina `updateBadge.required` como `true` em
+  `.sca-defence.config.json` para exigir o badge (este repositório exige).

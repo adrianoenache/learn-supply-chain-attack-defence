@@ -45,7 +45,8 @@ that every change strengthens or preserves the existing defense-in-depth strateg
    - Wait for package-age check, signature audit, vulnerability audit, and license check.
    - Never run `npm install <pkg>` directly.
 
-4. **Secrets must never be hardcoded.** If a placeholder is needed, use an obviously fake value
+4. **Secrets must never be hardcoded.** When a placeholder is needed, use an
+   obviously fake value
    (e.g. `ghp_000000000000000000000000000000000000`) and document that it is a placeholder.
 
 5. **Lifecycle scripts are disabled by default** via `ignore-scripts=true` in `.npmrc`.

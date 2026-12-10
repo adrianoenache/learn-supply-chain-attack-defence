@@ -1,10 +1,22 @@
 {
   "version": 1,
-  "installedAt": "2026-11-12T13:20:24.496Z",
+  "installedAt": "2026-12-10T19:00:49.096Z",
   "files": [
     {
       "path": ".npmrc",
-      "hash": "e8c212a6367340bf8859e0ca079103baa8a0866b579bdac94741b1a16196bce1"
+      "hash": "f893c66edb4d29859970ba062cfc66f07848a27183ef38c33da8ca8db9794633"
+    },
+    {
+      "path": ".sca-defence.config.json",
+      "hash": "50ac41986f7e3a4769f8d34ee763e3e593ea2b8d383a87d9ade5c1a09f3b419b"
+    },
+    {
+      "path": ".check-secrets-ignore",
+      "hash": "0cd77711c531f4478ec51f8eefae3c6707f740d5b7dda6e29764184d78ba0318"
+    },
+    {
+      "path": ".github/known-dead-urls.md",
+      "hash": "0f452862419a871eaec312ecd2bc1bb6fa0284f34e46a77f5dfc11ecd838e25a"
     },
     {
       "path": ".husky/pre-commit",
@@ -16,15 +28,19 @@
     },
     {
       "path": "biome.json",
-      "hash": "16263c8fafe107e36dac8d2cf1ee0ac9584c84f7c8af3bc619bd155230bf46f0"
+      "hash": "7cf693e7876de1c0e963f9599790d36f7f5447d711851f0016e80a80a6c6d248"
+    },
+    {
+      "path": "tools/package.json",
+      "hash": "8005a3491db7d92f36ac66369861589f9c47123d3a7c71e643fc2c06168cd45a"
     },
     {
       "path": "tools/add-package.js",
-      "hash": "81c72cb66aecdcf1b5c924a795e7ab6373e55955de005973e8130016d11c9cac"
+      "hash": "398870f158a15186b4ed7ff5386a1b3c6d668086c51fa1b1e4534261b70b8913"
     },
     {
       "path": "tools/add-package.test.js",
-      "hash": "f6be2146afedc16498d7ab48f80f9e23f709c5bfcf00000d09d5aa2ea14be33d"
+      "hash": "4baa1f6f673184a644a65866bd18ef88f6f3d251d1f364dc1d40edf18fac4cf1"
     },
     {
       "path": "tools/analyze-lifecycle-scripts.js",
@@ -40,7 +56,7 @@
     },
     {
       "path": "tools/check-engines.test.js",
-      "hash": "466903109e73ea51d888c98181c7823af7cc02277b2383b00dcfbb3a3780c77d"
+      "hash": "ba3eabbeba9fb01c648486e89d8ee36e82cbf049dd91a7d35924db84ab728400"
     },
     {
       "path": "tools/check-external-urls.js",
@@ -52,19 +68,19 @@
     },
     {
       "path": "tools/check-hooks.js",
-      "hash": "0ec83808eacc5b21515445a0e3bfc44da026b9a246079410a057c39de3287f78"
+      "hash": "31b5a1c51e86a794d9139a4e1a4f6538e17cda7c565dd7930c21cffcd40fd0d3"
     },
     {
       "path": "tools/check-hooks.test.js",
-      "hash": "f791f307adedaef161fc3c94102b2da6431efe5e0e92192f377dbfbf4b75816e"
+      "hash": "976977878f113e0d9fd762fac41f5de8f137221c86ee55c7fd0ad6c2fb7a12d6"
     },
     {
       "path": "tools/check-licenses.js",
-      "hash": "9342971ed21af6b3a2aa5252b14ca23a42cf4fad8a8d39af2f1f1e0ffd341496"
+      "hash": "5c51c57b2313683fd694fcbbe0f1a8c433ad454f2810822bc5450877eedf4f6f"
     },
     {
       "path": "tools/check-licenses.test.js",
-      "hash": "bd58a80019683ca74617301d0b363c2194e68d89fb05f79c8400586db751f4e4"
+      "hash": "9e721175feb6aa1d8025c54540f07f3e45b26168ad4082d53179c5bb73e16890"
     },
     {
       "path": "tools/check-lockfile-integrity.js",
@@ -89,6 +105,22 @@
     {
       "path": "tools/check-dead-code.test.js",
       "hash": "ab5833db7296f7d0b472c971d353735cbd1259d825147ebe39d92401d82e4b30"
+    },
+    {
+      "path": "tools/check-complexity.js",
+      "hash": "53002e42bbddb33ac8c29e5f27a2ee66431b0867af107daeca9a9c196f97d4b6"
+    },
+    {
+      "path": "tools/check-complexity.test.js",
+      "hash": "76e2fedad9e1a6d4a10035f59b4ad004129a7d2dcbcc56db1b47cacf354ddb5c"
+    },
+    {
+      "path": "tools/check-lib-prints.js",
+      "hash": "d09718abc17009b603e3d3eb8c5af4055d9041f7737e43a514639bea213624de"
+    },
+    {
+      "path": "tools/check-lib-prints.test.js",
+      "hash": "a2708adb4d374ea701f03f11bfc5c02455f71e37387acc8c28fd6deedecaaf59"
     },
     {
       "path": "tools/check-npmrc.js",
@@ -116,7 +148,7 @@
     },
     {
       "path": "tools/check-sync.js",
-      "hash": "95a2b5a9979ef0cf5778c1cc5e0086662f46e4bba9a3fb4f8a5e076bbc5c2410"
+      "hash": "35701b2d7616e4b07b662143e9edea5ddff2fc478eae7cc476aea3123242b438"
     },
     {
       "path": "tools/check-sync.test.js",
@@ -124,7 +156,7 @@
     },
     {
       "path": "tools/check-updates.js",
-      "hash": "e9f6cdcfc7757690e563539a3c09cf0ff86b0d1c4327aa93d93eb4b2e4ac43b8"
+      "hash": "ac90d973e457d762193907f871473d5a8f71660ac0217aa77bc8e535e9323e6f"
     },
     {
       "path": "tools/check-updates.test.js",
@@ -148,7 +180,7 @@
     },
     {
       "path": "tools/install-defences.js",
-      "hash": "d74239f032f558235d46b4d3504d885c13ca2f10addcde6fca8b02345a115c60"
+      "hash": "3a60e56f25583fa666687022485d2cb67d762fd31962e69d4eb557ae70aebbc1"
     },
     {
       "path": "tools/monitor-install.js",
@@ -160,7 +192,31 @@
     },
     {
       "path": "tools/install-defences.test.js",
-      "hash": "97a5a4854f1d44b1d3eb2f553b7011474e4c1f4ab0db2bfd8d5c4c4fbda9ac33"
+      "hash": "887f2e0dfdf3d51d4d1fc79015a5c4242e4de8b2ea25ac2bb95dc3ad84fce6b5"
+    },
+    {
+      "path": "tools/create-defended-project.js",
+      "hash": "1ea54a8644460193936a969aaac0be057981958d4276c4ddc74e64d55126314f"
+    },
+    {
+      "path": "tools/create-defended-project.test.js",
+      "hash": "5f059d2d5ae73e253fbe1163ee5889a7da7035ca1a44233858a55d17a2ee88c8"
+    },
+    {
+      "path": "tools/scaffold-ai-infra.js",
+      "hash": "ffb3fd994b9409953bbf62825436914b5f315e64ed378374025b84bf00267f4b"
+    },
+    {
+      "path": "tools/scaffold-ai-infra.test.js",
+      "hash": "bfa98e9bb0141fd969e991b0b1946553fd43976d330648628ce5f03660c9390e"
+    },
+    {
+      "path": "tools/ai-infra-discovery.js",
+      "hash": "292f56b199502334a604108d314df80ef4a56d0f1849e89f0c2c09468122f86b"
+    },
+    {
+      "path": "tools/ai-infra-discovery.test.js",
+      "hash": "7e4794aec7d3848883bdeb5d4c69a76a138da3dd6aafcc6abb739b653a7b007a"
     },
     {
       "path": "tools/integration.test.js",
@@ -176,19 +232,19 @@
     },
     {
       "path": "tools/setup-bootstrap.js",
-      "hash": "889fcb801353ecee1bb6dc167ee6d1ca4069e7728686129c664fa0d18860b3b5"
+      "hash": "30a8122a753295d0ccd8f1c015124badb6013dddc7c8bc9527c9b394ce34c1aa"
     },
     {
       "path": "tools/setup-bootstrap.test.js",
-      "hash": "2e15ce1e33ded49222933bded4374ce19b03d6f4a784dae885572ca0a07df275"
+      "hash": "2fb542910b55ec0b96fcb19f527b99946f1dfecb09fe17a7d9aabb2e985c4983"
     },
     {
       "path": "tools/update-badge.js",
-      "hash": "35713eae513fee0a0df5d7b7b14da187a8b7bbb5c7c84351d1635ea2661cfc27"
+      "hash": "66b0e0f11102c0f69b90f461a5f0b9f191293fb1f31c9870b822865959dde990"
     },
     {
       "path": "tools/update-badge.test.js",
-      "hash": "ee192a08645e985e8cb6bed21c30e960846bbf2f471a3e1cce739aeaa72d7795"
+      "hash": "ab62a8690407774d2c82f509b24fcd71b2a1736b828fbac2f2e192f98a1fad12"
     },
     {
       "path": "tools/update-engines.js",
@@ -216,7 +272,7 @@
     },
     {
       "path": "tools/lib/config.js",
-      "hash": "e6726168aa829c3228dde6c486d00fe998b83101b1ea307d7aac17d226d00fa8"
+      "hash": "418bc41d363c1042f5ca28fd5489349a8235095db8936b3592e68d1a65d55aa0"
     },
     {
       "path": "tools/lib/config.test.js",
@@ -264,7 +320,7 @@
     },
     {
       "path": "tools/lib/semver.js",
-      "hash": "2146eacdf902267d5f411adba87b5e59bcba0788249beb7dceec0bd0ebcf0c87"
+      "hash": "4a48ab044f5a19a713ee195fb103a9ec08afd56e4e99b8ebcbdb9981578e0ba7"
     },
     {
       "path": "tools/lib/script-analyzer.js",
@@ -320,7 +376,7 @@
     },
     {
       "path": "tools/lib/sync-check.js",
-      "hash": "7018a18faa86cca69382fa98eb69cdbece5df4d9cb6fa8191eddf5672dbeeb98"
+      "hash": "8930727d08489269a2ed98f6dbc6abc22ba59d1bc57eb34797c165d7c29a94c4"
     },
     {
       "path": "tools/lib/typosquatting.js",

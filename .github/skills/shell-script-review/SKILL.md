@@ -5,14 +5,14 @@ description: Review shell scripts against the project's safety, security, and qu
 
 # Shell Script Review
 
-Use this skill after creating or editing any shell script in the project. It
-ensures scripts meet the project's safety, security, and quality standards for
-bash code.
+Use this skill after you create or edit any shell script in the project. The
+skill ensures that scripts meet the project's safety, security, and quality
+standards for bash code.
 
 ## Goal
 
-Prevent brittle, unsafe, or silently-failing shell scripts from being committed,
-especially Husky hooks and Copilot hook implementations.
+Prevent brittle, unsafe, or silently-failing shell scripts from being
+committed — especially Husky hooks and Copilot hook implementations.
 
 ## Procedure
 

@@ -52,7 +52,7 @@ This repository is a practical learning environment for understanding and applyi
 - [Repository organization](repository-organization.md) — layout conventions and the CODEOWNERS organizational defense layer.
 - [Tools](tools.md)
 - [Command verification checklist](command-verification-checklist.md) — CLI contract (flags, exit codes, formats) of every `defence:*` script.
-- [Decisions](../../DECISIONS.md) — lightweight ADRs recording *why* key choices were made.
+- [Decisions](../../.github/ai-planning/DECISIONS.md)
 - [Quick reference](quick-reference.md)
 - [GitHub Copilot & Kimi Code](copilot.md)
 
@@ -72,7 +72,11 @@ This repository is a practical learning environment for understanding and applyi
 - [Release checklist](release-checklist.md)
 - [References](references.md)
 - [Adopting in other projects](adopting-in-other-projects.md)
+- [create-defended-project](tools/create-defended-project.md) — scaffold a new zeroed project with the full defence stack.
+- [scaffold-ai-infra](tools/scaffold-ai-infra.md) — install the portable AI infrastructure (`.github/`) into any Node.js project.
+- [ai-infra-discovery](tools/ai-infra-discovery.md) — discover a project's stack and calibrate its AI-infra instructions.
 - [Dogfooding report (Fase M.1)](dogfooding-m1-report.md) — what installing into a real pre-existing project surfaced, and the fixes it produced.
+- [Dogfooding report (Fase M.2)](dogfooding-m2-report.md) — adopting into a modern ESM-first Astro project with its own CI/CD: 9 findings, all fixed (PRs #91–#104).
 
 ## Other Languages
 

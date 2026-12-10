@@ -17,8 +17,8 @@ Configure as versões mínimas no `package.json`:
 ```json
 {
   "engines": {
-    "node": ">=24.22.3",
-    "npm": ">=11.19.1"
+    "node": ">=24.23.0",
+    "npm": ">=11.21.3"
   }
 }
 ```
@@ -37,8 +37,8 @@ npm run defence:check-engines -- --quiet
 ## Exemplo de saída
 
 ```text
-  ✓ OK   Node.js 24.22.3 (required >=24.22.3)
-  ✓ OK   npm 11.19.1 (required >=11.19.1)
+  ✓ OK   Node.js 24.23.0 (required >=24.23.0)
+  ✓ OK   npm 11.21.3 (required >=11.21.3)
 
 ── Summary ───────────────────────────────────────────
   ✓ OK   2 passed

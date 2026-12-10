@@ -6,6 +6,10 @@
 // Intended to run before each commit so the badge stays in sync with the test
 // suite without relying on CI/CD.
 //
+// The badge is this repository's own convention: when README.md has no badge
+// line the tool skips with exit 0 (adopter projects), unless the layered
+// config sets updateBadge.required=true (this repository does).
+//
 // Usage:
 //   npm run defence:update-badge              — update README.md badge
 //   npm run defence:update-badge -- --dry-run — print the new badge without writing
@@ -14,6 +18,8 @@ const fs = require('node:fs')
 const path = require('node:path')
 const { spawnSync } = require('node:child_process')
 const { globSync } = require('node:fs')
+
+const configModule = require(path.resolve(__dirname, './lib/config.js'))
 
 const { supportsColor, formatItem, renderSummary } = require(
   path.resolve(__dirname, './lib/formatters.js'),
@@ -46,6 +52,7 @@ let globSyncImpl = globSync
 let spawnSyncImpl = spawnSync
 let exitImpl = process.exit
 let readmePathImpl = README_PATH
+let loadConfigImpl = configModule.loadConfig
 
 function setImpls(impls) {
   if (impls.fs) fsImpl = impls.fs
@@ -53,6 +60,7 @@ function setImpls(impls) {
   if (impls.spawnSync) spawnSyncImpl = impls.spawnSync
   if (impls.exit) exitImpl = impls.exit
   if (impls.readmePath) readmePathImpl = impls.readmePath
+  if (impls.loadConfig) loadConfigImpl = impls.loadConfig
 }
 
 function resetImpls() {
@@ -61,6 +69,7 @@ function resetImpls() {
   spawnSyncImpl = spawnSync
   exitImpl = process.exit
   readmePathImpl = README_PATH
+  loadConfigImpl = configModule.loadConfig
 }
 
 // ---------------------------------------------------------------------------
@@ -193,6 +202,25 @@ function main(argv = process.argv.slice(2)) {
     }
 
     const readmeContent = fsImpl.readFileSync(readmePathImpl, 'utf8')
+    if (!BADGE_RE.test(readmeContent)) {
+      // The badge is this repository's own README convention; adopters
+      // usually have no badge line. Failing the pre-commit gate on that
+      // would punish adoption (Fase M.2 dogfooding, 2026-12-04), so the
+      // default is to skip — this project opts back into enforcement with
+      // updateBadge.required=true in .sca-defence.config.json.
+      if (!loadConfigImpl().updateBadge?.required) {
+        const color = supportsColor()
+        console.log(
+          formatItem(
+            'skip',
+            'no test badge line in README.md — skipping (set updateBadge.required=true to enforce)',
+            { color },
+          ),
+        )
+        console.log(renderSummary({ skipped: 1, color }))
+        return 0
+      }
+    }
     const updatedContent = updateBadgeLine(readmeContent, badgeLine)
     const color = supportsColor()
 

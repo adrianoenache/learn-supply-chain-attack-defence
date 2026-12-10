@@ -150,6 +150,78 @@ describe('update-badge', () => {
     )
   })
 
+  test('main skips when README has no badge and required is unset', () => {
+    // Adopter path (Fase M.2): no badge convention, no failure.
+    const mod = readScriptExports()
+    const files = {
+      [README_PATH]: '# Title\n\nBody\n',
+      '/tools/a.test.js': "test('a1', () => {})\n",
+    }
+    const fs = makeMockFs(files)
+    const logs = []
+    const originalLog = console.log
+    console.log = (...args) => logs.push(args.join(' '))
+
+    mod.setImpls({
+      fs,
+      globSync: makeMockGlob(['/tools/a.test.js']),
+      spawnSync: makeMockSpawnSync(1),
+      exit: () => {},
+      readmePath: README_PATH,
+      loadConfig: () => ({ updateBadge: { required: false } }),
+    })
+
+    try {
+      const code = mod.main([])
+      assert.equal(code, 0)
+      assert.ok(logs.some((line) => line.includes('skipping')))
+      assert.equal(
+        files[README_PATH],
+        '# Title\n\nBody\n',
+        'README must stay untouched',
+      )
+    } finally {
+      console.log = originalLog
+      mod.resetImpls()
+    }
+  })
+
+  test('main fails when README has no badge and required is true', () => {
+    // This repository's own enforcement path (updateBadge.required=true).
+    const mod = readScriptExports()
+    const files = {
+      [README_PATH]: '# Title\n\nBody\n',
+      '/tools/a.test.js': "test('a1', () => {})\n",
+    }
+    const fs = makeMockFs(files)
+    const errors = []
+    const originalError = console.error
+    console.error = (...args) => errors.push(args.join(' '))
+    let exitCode = null
+
+    mod.setImpls({
+      fs,
+      globSync: makeMockGlob(['/tools/a.test.js']),
+      spawnSync: makeMockSpawnSync(1),
+      exit: (code) => {
+        exitCode = code
+      },
+      readmePath: README_PATH,
+      loadConfig: () => ({ updateBadge: { required: true } }),
+    })
+
+    try {
+      mod.main([])
+      assert.equal(exitCode, 1)
+      assert.ok(
+        errors.some((line) => line.includes('Could not find the test badge')),
+      )
+    } finally {
+      console.error = originalError
+      mod.resetImpls()
+    }
+  })
+
   test('main updates README and reports new count', () => {
     const mod = readScriptExports()
     const files = {
@@ -242,6 +314,12 @@ describe('update-badge', () => {
         throw new Error(`exit ${code}`)
       },
       readmePath: README_PATH,
+      // Pin the policy explicitly: without loadConfig the test reads the
+      // HOST's .sca-defence.config.json, so it failed in adopters (where
+      // updateBadge.required defaults to false) while passing here — the
+      // host-coupled-test class from the Fase M.1 lessons, found again in
+      // the Fase M.2 Astro dogfooding.
+      loadConfig: () => ({ updateBadge: { required: true } }),
     })
 
     try {

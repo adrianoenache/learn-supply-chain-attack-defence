@@ -10,18 +10,17 @@ user-invocable: false
 
 # Subagent Invocation
 
-This skill prevents failed delegations by checking an agent's declared tool set
-before asking it to perform work. It also defines how to choose the right agent,
-what to do when the agent lacks a tool, and how to verify the result.
+This skill prevents failed delegations: check the agent's declared tool set
+before you delegate, choose the agent by domain, and verify the result after.
 
 ## When to invoke a subagent
 
-Use `runSubagent` when the task:
-- Requires expertise mapped to a domain agent in `.github/agents/` (docs, security,
+Invoke `runSubagent` only when the task meets all three conditions:
+- The task maps to a domain agent in `.github/agents/` (docs, security,
   compliance, performance, etc.).
-- Touches many files or needs deep exploration, so delegating keeps the main
-  conversation focused.
-- Can be expressed as a single, self-contained instruction with a clear deliverable.
+- The task touches many files or needs deep exploration (delegating keeps the
+  main conversation focused).
+- The task fits one self-contained instruction with one clear deliverable.
 
 ## Decision tree
 
@@ -61,14 +60,14 @@ flowchart TD
 
 ## Pre-delegation checklist
 
-Before calling `runSubagent`, verify every item:
+Before you call `runSubagent`, verify every item:
 
-1. **Scope is clear.** The task is self-contained and has a single deliverable.
-2. **Agent is correct.** The chosen agent matches the decision tree above.
-3. **Tools are present.** The agent's `.agent.md` declares every tool the task
-   needs. Use `.github/agents/README.md` for a quick cross-reference.
-4. **Repository path is absolute.** The prompt contains the full workspace path.
-5. **Mandate is explicit.** State whether the agent may read, write, or run commands.
+1. **Scope.** Write the task as one self-contained instruction with one deliverable.
+2. **Agent.** Choose the agent by the decision tree above.
+3. **Tools.** Read the agent's `.agent.md`; it must declare every tool the task
+   needs. Cross-reference: `.github/agents/README.md`.
+4. **Path.** Write the absolute workspace path in the prompt.
+5. **Mandate.** State explicitly whether the agent may read, write, or run commands.
 
 ## Default tool checklist by task type
 
@@ -85,23 +84,23 @@ Before calling `runSubagent`, verify every item:
 
 ## Gap-of-tool protocol
 
-If the selected agent does **not** declare a required tool, choose one of:
+When the selected agent does not declare a required tool, choose one of:
 
-1. **Handle in main conversation.** Do the work yourself without delegating.
-2. **Ask for authorization.** Request user approval to add the missing tool to
-   the agent's YAML frontmatter, then update `.github/agents/README.md` via
-   `node .github/agents/scripts/generate-capability-matrix.js`.
-3. **Partial delegation.** Delegate only the parts the agent can do and complete
-   the rest manually.
+1. Do the work in the main conversation (no delegation).
+2. Ask the user for authorization, add the missing tool to the agent's YAML
+   frontmatter, then run
+   `node .github/agents/scripts/generate-capability-matrix.js` to update
+   `.github/agents/README.md`.
+3. Delegate only the parts the agent can do; complete the rest yourself.
 
-After any gap is found, record it in `.github/ai-lessons-learned.md`. If the same
-agent/task pair fails more than once, open an issue using the
+When you find a gap, record it with the `record-lesson` skill. When the same
+agent/task pair fails twice, open an issue with the
 [AI tool gap template](../../ISSUE_TEMPLATE/ai-tool-gap.yml).
 
 ## Prompt templates
 
-Use the templates below as starting points. Always replace `{{task}}`, `{{files}}`,
-and `{{repoPath}}` with concrete values.
+Start from the templates below. Replace `{{task}}`, `{{files}}`, and
+`{{repoPath}}` with concrete values before you send the prompt.
 
 ### docs
 
@@ -202,7 +201,7 @@ Task: {{task}}
 Files: {{files}}
 Rules:
 - Assess release readiness against the 10/10 quality score criteria.
-- Update PROJECT_STATUS_REPORT.md and TODO.md when needed.
+- Update .github/ai-planning/PROJECT_STATUS_REPORT.md and .github/ai-planning/TODO.md when needed.
 - Report absolute paths of created/modified files.
 Deliverable: {{deliverable}}
 ```
@@ -231,25 +230,21 @@ After the subagent returns:
 4. **Bilingual docs kept.** If user-facing behavior changed, both `docs/en/` and
    `docs/pt-BR/` were updated.
 
-## Anti-patterns
+## Anti-patterns — do not
 
-- **"Create files with a read-only agent."** If an agent lacks `create_file`
-  and `create_directory`, do not ask it to create documentation. This happened
-  on 2026-09-08 with the `docs` agent and is recorded in
-  `.github/ai-lessons-learned.md`.
-- **"Run commands with a code-only agent."** If an agent lacks `run_in_terminal`,
-  do not ask it to execute validation scripts or subprocess calls.
-- **"Fetch URLs with an offline agent."** If an agent lacks `fetch_webpage`,
-  do not ask it to verify external references.
-- **"Skip post-delegation validation."** Always verify the subagent's output
-  before declaring the task complete.
+- Do not ask an agent without `create_file` and `create_directory` to create
+  files. (2026-09-08: the `docs` agent failed this way — see
+  `.github/ai-lessons-learned.md`.)
+- Do not ask an agent without `run_in_terminal` to run validation commands.
+- Do not ask an agent without `fetch_webpage` to verify external references.
+- Do not declare the task complete before you verify the subagent's output.
 
 ## Recovery
 
-If a subagent reports missing tools:
+When a subagent reports missing tools:
 1. Note the task and the agent that failed.
-2. Update the agent's `tools:` list in `.github/agents/<domain>.agent.md`.
-3. Re-run `.github/agents/scripts/generate-capability-matrix.js` to update
+2. Add the tool to the agent's `tools:` list in `.github/agents/<domain>.agent.md`.
+3. Run `.github/agents/scripts/generate-capability-matrix.js` to update
    `.github/agents/README.md`.
-4. Record the incident in `.github/ai-lessons-learned.md`.
-5. Re-run the delegation or complete the task in the main conversation.
+4. Record the incident with the `record-lesson` skill.
+5. Re-run the delegation, or complete the task in the main conversation.

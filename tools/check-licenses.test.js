@@ -83,6 +83,14 @@ describe('normalizeLicense', () => {
   test('lowercases and trims', async () => {
     assert.equal(normalizeLicense('  MIT  '), 'mit')
   })
+
+  test('normalizes SPDX -or-later / -only variants to the listed family', async () => {
+    // The policy lists carry the family name (e.g. LGPL-3.0); packages
+    // increasingly declare the explicit SPDX variants (sharp/libvips do).
+    assert.equal(normalizeLicense('LGPL-3.0-or-later'), 'lgpl-3.0')
+    assert.equal(normalizeLicense('LGPL-3.0-only'), 'lgpl-3.0')
+    assert.equal(normalizeLicense('Apache-2.0'), 'apache-2.0')
+  })
 })
 
 describe('classifySingleLicense', () => {
@@ -92,6 +100,22 @@ describe('classifySingleLicense', () => {
 
   test('prohibits GPL-3.0', async () => {
     assert.equal(classifySingleLicense('GPL-3.0').status, 'prohibited')
+  })
+
+  test('applies the family policy to SPDX variants (prohibited side)', async () => {
+    // Fase M.2 dogfooding: sharp-libvips declared LGPL-3.0-or-later and fell
+    // into "unknown" instead of matching the LGPL-3.0 policy entry. The
+    // policy lists are pinned so the assertion does not depend on the host's
+    // config (the Astro blueprint allows LGPL-3.0 by local exception).
+    setImpls({ allowed: ['MIT'], prohibited: ['LGPL-3.0'] })
+    try {
+      assert.equal(
+        classifySingleLicense('LGPL-3.0-or-later').status,
+        'prohibited',
+      )
+    } finally {
+      resetImpls()
+    }
   })
 
   test('flags unknown license', async () => {
@@ -242,16 +266,36 @@ describe('main with mock lockfile', () => {
     }
   })
 
-  test('returns 1 with --fail when unknown license exists', async () => {
+  test('returns 1 with --fail when unknown license exists and failOnUnknown=true', async () => {
     setImpls({
       fs: mockFsForLockfile({
         packages: {
           'node_modules/unknown-pkg': { version: '1.0.0', license: 'Custom' },
         },
       }),
+      failOnUnknown: true,
     })
     try {
       assert.equal(await main(['--fail', '--silent']), 1)
+    } finally {
+      resetImpls()
+    }
+  })
+
+  test('returns 0 with --fail when unknown license exists and failOnUnknown=false', async () => {
+    // Adopter path (Fase M.2 dogfooding): policy tolerates unrecognized
+    // licenses (BlueOak-1.0.0, CC0-1.0, SPDX -or-later variants) as warnings;
+    // the gate must not fail on them.
+    setImpls({
+      fs: mockFsForLockfile({
+        packages: {
+          'node_modules/unknown-pkg': { version: '1.0.0', license: 'Custom' },
+        },
+      }),
+      failOnUnknown: false,
+    })
+    try {
+      assert.equal(await main(['--fail', '--silent']), 0)
     } finally {
       resetImpls()
     }

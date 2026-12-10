@@ -6,12 +6,12 @@ context: fork
 
 # Docs Completeness Skill
 
-Use this skill to verify that documentation is complete, bilingual, and internally
-consistent.
+Use this skill to verify that the documentation is complete, bilingual, and
+internally consistent.
 
 ## Goal
 
-Ensure every user-facing change is discoverable in both English and Portuguese (BR).
+Make every user-facing change discoverable in both English and Portuguese (BR).
 
 ## Procedure
 
@@ -28,13 +28,13 @@ Ensure every user-facing change is discoverable in both English and Portuguese (
    npm run defence:check-md-links
    ```
 
-4. **Check glossary consistency.** New or changed terms should appear in both
+4. **Check glossary consistency.** New or changed terms must appear in both
    `docs/en/glossary.md` and `docs/pt-BR/glossary.md`.
 
 5. **Check script references.** Ensure npm script examples use the correct
    `defence:*` names and match `package.json`.
 
-6. **Check quick-reference and index.** New tools or commands should be listed in
+6. **Check quick-reference and index.** List new tools or commands in
    `docs/en/quick-reference.md`, `docs/pt-BR/quick-reference.md`, and both
    `index.md` files.
 

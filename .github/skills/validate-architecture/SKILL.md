@@ -6,7 +6,8 @@ disable-model-invocation: true
 ---
 # Validate Architecture
 
-Validate that a proposed change fits the project's architecture and organization.
+Validate that the proposed change fits the project's architecture and
+organization.
 
 ## Context
 

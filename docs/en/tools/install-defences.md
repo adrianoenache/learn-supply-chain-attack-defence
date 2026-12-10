@@ -4,17 +4,18 @@
 
 ## What it does
 
-- Copies `.npmrc`, Husky hooks, Biome config, tools, libraries, tests, and benchmarks.
+- Copies `.npmrc`, `.sca-defence.config.json`, Husky hooks, Biome config, tools, libraries, tests, and benchmarks — plus a `tools/package.json` CommonJS scope marker, so the adopted tools keep working when the adopter's root package.json sets `"type": "module"` (Astro/Next/Vite default).
 - Adds defense-prefixed npm scripts to the target `package.json` (aborts on conflicting script names — rename the target's script to `<name>:legacy` and re-run).
 - Adds `husky` and `@biomejs/biome` to devDependencies, tracking this project's **current** pins at install time.
-- Merges the defence configuration blocks (`pkgAgeCheck`, `updateCheck`, `licensesCheck`, …) into the target `package.json` when absent — blocks already defined by the adopter always win.
-- Writes `defences.huskyPreCommitHash` for the hook present after copying, so the adopted `check-hooks` gate passes from day one.
+- Migrates defence configuration blocks (`pkgAgeCheck`, `updateCheck`, `licensesCheck`, …) the adopter already defined in `package.json` into the copied `.sca-defence.config.json` — the adopter's own blocks always win.
+- Records `defences.huskyPreCommitHash` in the adopted `.sca-defence.config.json` for the hook present after copying, so the adopted `check-hooks` gate passes from day one.
 - Merges the defence state/cache entries into the target's `.gitignore` (created when absent), so tool state is never committed.
 - Writes `.defence-manifest.json` with SHA-256 hashes of every copied file.
-- Refuses to overwrite existing files unless `--force` is passed.
+- Skips files that are already byte-identical to the source (no `--force`, no backup needed).
+- Refuses to overwrite existing files that differ unless `--force` is passed.
 - Creates backups before overwriting.
 
-Implemented in [tools/install-defences.js](../../../tools/install-defences.js). The real-world adoption report lives in [Dogfooding report (Fase M.1)](../dogfooding-m1-report.md).
+Implemented in [tools/install-defences.js](../../../tools/install-defences.js). The real-world adoption reports live in [Dogfooding report (Fase M.1)](../dogfooding-m1-report.md) and [Dogfooding report (Fase M.2)](../dogfooding-m2-report.md).
 
 ## Usage
 

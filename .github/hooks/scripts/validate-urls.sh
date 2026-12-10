@@ -37,7 +37,7 @@ fi
 
 if [ -n "$MESSAGE" ]; then
   log_event "$(node -e "console.log(JSON.stringify({ hook: 'validate-urls', event: 'postToolUse', action: 'suggest', reason: '' + String(process.argv[1]).slice(0, 200) }))" "$MESSAGE")"
-node -e "console.log(JSON.stringify({ additionalContext: process.argv[1] }))" "$MESSAGE"
+  node -e "console.log(JSON.stringify({ additionalContext: process.argv[1] }))" "$MESSAGE"
 else
   echo '{}'
 fi

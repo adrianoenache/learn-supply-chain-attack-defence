@@ -11,23 +11,24 @@ Use this skill to review a change against the project's twelve defense layers.
 
 ## Goal
 
-Ensure the change preserves or strengthens the defense-in-depth posture of the project.
+The change must preserve or strengthen the project's defense-in-depth posture.
 
 ## Procedure
 
-1. **Identify the files in scope.** Use the change description or diff provided
-   with the invocation; if none was provided, review the current uncommitted
-   diff (`git diff`). Confirm the change touches code, configuration, or
-   documentation related to dependencies, install behavior, registry trust,
-   secrets, hooks, or CI.
+1. **Identify the files in scope.** Use the change description or diff
+   provided with the invocation; when none was provided, review the current
+   uncommitted diff (`git diff`). Confirm that the change touches code,
+   configuration, or documentation related to dependencies, install behavior,
+   registry trust, secrets, hooks, or CI.
 
-2. **Read the relevant defense-layer pages** in `docs/en/security/` and `docs/pt-BR/security/` if the change affects a specific layer.
+2. **When the change affects a specific layer, read that layer's pages** in
+   `docs/en/security/` and `docs/pt-BR/security/`.
 
 3. **Check the change against each Core defense layer:**
    - Layer 1 — Package age: does the change preserve the minimum-age check?
    - Layer 2 — Signatures: does the change preserve `npm audit signatures`?
    - Layer 3 — Vulnerabilities: does the change preserve `npm audit --audit-level=high`?
-   - Layer 4 — Deterministic install: is `npm ci` still used in CI/setup?
+   - Layer 4 — Deterministic install: does CI/setup still use `npm ci`?
    - Layer 5 — Pre-commit hook: are hook gates still enforced?
    - Layer 6 — `.npmrc` hardening: are `ignore-scripts`, `save-exact`, `engine-strict`, and fixed registry still in place?
 

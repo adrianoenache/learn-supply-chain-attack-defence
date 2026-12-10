@@ -6,15 +6,19 @@ context: fork
 
 # Validate URLs
 
-Use this skill before adding or modifying any external URL in the project. It prevents fictional, 404, or unreachable URLs from being committed to documentation, AI customizations, issue templates, or configuration files.
+Use this skill before you add or modify any external URL in the project. The
+skill prevents fictional, 404, or unreachable URLs from entering
+documentation, AI customizations, issue templates, or configuration files.
 
 ## Goal
 
-Ensure every external URL referenced by the project is reachable and points to the intended resource.
+Verify that every external URL referenced by the project is reachable and
+points to the intended resource.
 
 ## Procedure
 
-1. **Identify candidate URLs** in the files being edited. Look for `https://` or `http://` links inside:
+1. **Identify candidate URLs** in the edited files. Look for `https://` or
+   `http://` links inside:
    - Markdown links, images, and inline references.
    - JSON `$schema`, `url`, `repository`, `homepage`, and `bugs` fields.
    - YAML `url` fields in issue templates and workflows.

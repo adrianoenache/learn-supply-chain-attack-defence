@@ -52,7 +52,7 @@ Este repositório é um ambiente prático de aprendizado para entender e aplicar
 - [Organização do repositório](repository-organization.md) — convenções de layout e a camada organizacional de defesa CODEOWNERS.
 - [Ferramentas](tools.md)
 - [Checklist de verificação de comandos](command-verification-checklist.md) — contrato CLI (flags, códigos de saída, formatos) de cada script `defence:*`.
-- [Decisões](../../DECISIONS.md) — ADRs leves registrando *por que* as escolhas-chave foram feitas.
+- [Decisões](../../.github/ai-planning/DECISIONS.md)
 - [Referência rápida](quick-reference.md)
 - [GitHub Copilot e Kimi Code](copilot.md)
 
@@ -72,7 +72,11 @@ Este repositório é um ambiente prático de aprendizado para entender e aplicar
 - [Checklist de release](release-checklist.md)
 - [Referências](references.md)
 - [Adotando em outros projetos](adopting-in-other-projects.md)
+- [create-defended-project](tools/create-defended-project.md) — cria um projeto zerado com a pilha de defesa completa.
+- [scaffold-ai-infra](tools/scaffold-ai-infra.md) — instala a infraestrutura de AI portável (`.github/`) em qualquer projeto Node.js.
+- [ai-infra-discovery](tools/ai-infra-discovery.md) — descobre o stack de um projeto e calibra suas instructions de infra de AI.
 - [Relatório de dogfooding (Fase M.1)](dogfooding-m1-report.md) — o que a instalação num projeto real pré-existente revelou e as correções que gerou.
+- [Relatório de dogfooding (Fase M.2)](dogfooding-m2-report.md) — adoção num projeto Astro moderno ESM-first com CI/CD próprio: 9 achados, todos corrigidos (PRs #91–#104).
 
 ## Outros Idiomas
 

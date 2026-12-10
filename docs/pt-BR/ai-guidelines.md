@@ -55,8 +55,26 @@ Toda sugestão gerada pela AI deve ser revisada por um humano antes de ser commi
 - Novos casos de teste e impacto na cobertura.
 
 Se `.husky/pre-commit` for modificado, o agente também deve atualizar
-`defences.huskyPreCommitHash` em `package.json` e executar
+`defences.huskyPreCommitHash` em `.sca-defence.config.json` e executar
 `npm run defence:verify-defences:fix` antes da revisão humana.
+
+## Atribuição de AI (Copilot Fusion)
+
+O projeto roda em múltiplos modelos de AI (Copilot Fusion), então **qual
+modelo produziu uma mudança é registrado como evidência**, em dois lugares:
+
+- **Commits** — todo commit produzido por AI carrega o trailer
+  `AI-Model: <model-slug>` (ex.: `AI-Model: kimi-k3`) junto ao
+  `Co-authored-by`. Convenção imposta por
+  `.github/instructions/delivery-choreography.instructions.md`.
+- **Pull requests** — o template de PR tem uma seção **AI Attribution**
+  (modelo usado, revisão humana sim/não, testes adicionados, e uma
+  referência opcional a um report de [`ai-reviews/`](../../.github/ai-planning/ai-reviews/README.md)
+  quando a mudança vem de uma sugestão de review de AI externa).
+
+Os slugs de modelo estão definidos em
+[`ai-reviews/README.md`](../../.github/ai-planning/ai-reviews/README.md) (Kimi K3, MAI Code 2,
+MAI Code 2 Flash, GPT-6.2 Astra, GPT-6.2 Sol).
 
 ## Ciclo de Feedback
 
@@ -121,7 +139,7 @@ Cada skill tem exatamente um modo de invocação, declarado no frontmatter:
 
 | Modo | Frontmatter | No menu `/` | Carregada automaticamente pelo modelo | Skills |
 | --- | --- | --- | --- | --- |
-| **Automática** (padrão) | nenhuma flag | ✅ Sim | ✅ Sim, quando relevante | `dependency-review`, `docs-completeness`, `docs-update`, `educational-code-review`, `pre-commit-hash-sync`, `release-checklist`, `repository-organization-audit`, `script-contract-verification`, `security-audit`, `self-review`, `shell-script-review`, `validate-urls` |
+| **Automática** (padrão) | nenhuma flag | ✅ Sim | ✅ Sim, quando relevante | `code-quality-standards`, `dependency-review`, `docs-completeness`, `docs-update`, `educational-code-review`, `pre-commit-hash-sync`, `release-checklist`, `repository-organization-audit`, `script-contract-verification`, `security-audit`, `self-review`, `shell-script-review`, `validate-urls` |
 | **Manual** | `disable-model-invocation: true` | ✅ Sim | ❌ Não | `check-hardcoded-values`, `code-review-pass`, `generate-test`, `project-status-evaluation`, `validate-architecture` |
 | **Background** | `user-invocable: false` | ❌ Não | ✅ Sim, quando relevante | `context-recovery`, `subagent-invocation` |
 
@@ -151,7 +169,7 @@ Skills reutilizáveis incluem:
 | [`.github/skills/script-contract-verification/SKILL.md`](../../.github/skills/script-contract-verification/SKILL.md) | Verificar o contrato CLI de um script de defesa. |
 | [`.github/skills/educational-code-review/SKILL.md`](../../.github/skills/educational-code-review/SKILL.md) | Revisar código como recurso de aprendizado. |
 | [`.github/skills/docs-completeness/SKILL.md`](../../.github/skills/docs-completeness/SKILL.md) | Auditar a completude da documentação bilíngue. |
-| [`.github/skills/code-review-pass/SKILL.md`](../../.github/skills/code-review-pass/SKILL.md) | Executar a revisão completa em 4 eixos (qualidade, segurança, código morto, docs relacionadas) com relatório consolidado. Invocação manual. |
+| [`.github/skills/code-review-pass/SKILL.md`](../../.github/skills/code-review-pass/SKILL.md) | Executar a revisão completa em 5 eixos (qualidade, segurança, código morto, complexidade, docs relacionadas) com relatório consolidado. Invocação manual. |
 | [`.github/skills/repository-organization-audit/SKILL.md`](../../.github/skills/repository-organization-audit/SKILL.md) | Auditar a estrutura do projeto e a higiene dos padrões applyTo. |
 | [`.github/skills/validate-urls/SKILL.md`](../../.github/skills/validate-urls/SKILL.md) | Procedimento passo a passo para verificar URLs externas antes de commitá-las. |
 | [`.github/skills/pre-commit-hash-sync/SKILL.md`](../../.github/skills/pre-commit-hash-sync/SKILL.md) | Mantém os hashes de integridade de `.husky/pre-commit` sincronizados após edições do hook. |
@@ -231,9 +249,127 @@ Verificado contra as release notes da 1.145.0 (2026-11-04): **nenhuma deprecaç�
 Quatro adições são relevantes aqui; nenhuma exige mudanças:
 
 - **Harnesses mistos em sessões aninhadas (Preview).** Com `chat.agentHost.multipleChatProviders.enabled`, um chat aninhado pode rodar num harness diferente do pai — por exemplo, uma revisão de segunda opinião sobre um plano ou diff sem perder o agrupamento da sessão. Complementa a skill `code-review-pass` e está registrado como item de avaliação pós-v1.0.0 no `TODO.md`.
+
+  **Avaliado em 2026-11-12 — decisão: aguardar o GA.** O recurso é Preview atrás de um setting experimental que pode mudar sem aviso; acoplar nosso workflow de revisão documentado a ele agora criaria uma dívida de docs/manutenção a revalidar a cada update do editor (o padrão de revalidação do `context: fork` nos ensinou o custo). Quando chegar ao Stable, o uso pretendido é um eixo de segunda opinião no `code-review-pass`: uma sessão aninhada num harness diferente revisa o plano/diff produzido pelo principal, adicionando um verificador independente (a ideia do "crítico numa família de modelo diferente" do Cowork, ADR 2026-11-12) sem sair da sessão.
 - **Automações locais com cron e custom agents do workspace.** Automações locais agora aceitam expressões cron de cinco campos e podem rodar com os custom agents deste repositório (por exemplo, uma varredura semanal não assistida de `defence:update` via o agente `security`). Também registrado como item de avaliação pós-v1.0.0.
+
+**Automação pronta para importar (avaliada em 2026-11-12):** a tarefa recorrente recomendada é uma **varredura semanal de updates de dependências** com o agente `security`. Automações são criadas na janela de Agents (Automations → New) ou importadas de um arquivo `.automation.md`; o arquivo carrega apenas nome/prompt/agendamento, e quem importa escolhe workspace, modelo e permissões localmente. Configuração sugerida:
+
+- **Nome:** `Weekly dependency update scan`
+- **Agente:** `security` (declara `run_in_terminal` com escopo nos comandos defence)
+- **Agendamento (cron):** `0 9 * * 1` (segundas-feiras 09:00 locais)
+- **Prompt:** (A saída da ferramenta é em inglês; o prompt é em inglês para instruir o agente.)
+
+  ```text
+  Run `npm run defence:update-check` in this workspace and report the result.
+  If eligible or quarantined-intermediate updates exist, summarize them with
+  their confidence scores and the recommended next command. Do NOT apply
+  updates, do NOT modify any file, and do NOT commit — this is a read-only
+  report. If the scan fails, report the failing command and its output.
+  ```
+
+Isso segue o checklist da Lição 6 do Copilot Cowork (DECISIONS.md, ADR
+2026-11-12): o alvo é mensurável (um relatório de updates atualizado), a
+regra de keep/revert é trivial (nada é escrito), as tentativas são
+inherentemente limitadas (uma única varredura), e a aplicação de updates
+permanece uma ação com gate humano via `defence:update`. Automações em nuvem
+não foram adotadas — exigem um repositório privado elegível e concedem ao
+serviço acesso de escrita não assistido, que o modelo deste projeto reserva
+apenas para PRs revisadas.
 - **Plugins exigidos pela organização não podem ser desinstalados.** A setting gerenciada `enabledPlugins` agora desabilita a ação Uninstall para plugins obrigatórios e seus agents/skills/hooks contribuídos. É um sinal de distribuição para a avaliação de marketplace da Fase M.3: uma organização pode impor um plugin que carrega defesas e customizações de AI.
 - **Orientação de sandboxing e anexos do chat.** Quando o sandboxing exigido está indisponível, o VS Code agora explica por que comandos de terminal foram bloqueados e como resolver; e arquivos anexados ao chat passam a ser legíveis pelo agente pelo resto da sessão (somente leitura, nunca persistidos em settings). Nada disso muda o modelo acima: os hooks determinísticos continuam sendo a fronteira do projeto.
+
+### VS Code 1.146: harness Local formalmente deprecado
+
+Verificado contra as release notes da 1.146.0 (2026-11-12): a manchete é a
+**deprecação do harness Local, removido em fevereiro de 2027**. Isso valida
+a migração antecipada deste repositório — todas as customizações de AI aqui
+miram o harness Copilot desde o VS Code 1.143, e o campo
+`target: github-copilot` nos nossos agents já fixa a interpretação no
+schema Copilot. O [guia de transição](https://code.visualstudio.com/docs/agents/run/move-to-copilot)
+linkado na seção da 1.145 agora é o documento oficial da migração;
+adotantes deste toolkit que ainda rodam o harness Local devem segui-lo antes
+de fevereiro de 2027. A válvula de escape enterprise
+(`vscode.temporaryDefaultToLocalHarness`) é removida na mesma data.
+
+Nenhuma mudança de formato ou comportamento afeta este repositório. As
+demais adições da 1.146 são recursos de organização de workspace (Inbox
+mode para sessões, comparação de modelos, janelas de chat, extensões na
+janela de Agents) — úteis individualmente, sem impacto na camada de
+customização de AI. Os recovery releases 1.145.2 e 1.145.3 (milestones só
+de bugfix/segurança) também foram verificados: nenhuma mudança na superfície
+de AI.
+
+### VS Code 1.147 e 1.148: produtividade de sessão, sem mudanças na infra
+
+Verificado contra as release notes da 1.147.0 e 1.148.0 (2026-12-01). Ambas
+são **releases de produtividade de workspace/sessão** com **zero impacto** na
+camada de customização de AI deste repositório — sem mudanças de formato, sem
+deprecações que nos afetem, e agents/skills/hooks/instructions intocados.
+
+Adições relevantes, nenhuma exigindo mudanças aqui:
+
+- **Send Later e Draft requests (1.147, Experimental)** — agendar um pedido de
+  chat para depois ou manter rascunhos não enviados. Conveniência operacional
+  para o mantenedor; sem impacto no projeto.
+- **Browser integration e model routers (1.147, Preview/Experimental)** —
+  agentes podem dirigir o browser padrão; um router escolhe o modelo por
+  tarefa. A ideia de router se sobrepõe ao Copilot Fusion (AI-5); nossa
+  convenção de atribuição (`AI-Model:`) já registra qual modelo fez o
+  trabalho.
+- **Sandbox profiles para hosts remotos (1.148, Experimental)** — conjuntos
+  reutilizáveis de regras de sandbox por host de agente remoto. É a direção
+  que nosso P3 "modo sandbox opcional" sempre defendeu (isolamento no nível
+  de OS/host, não o runtime Node `--permission` — ver o ADR do Permission
+  Model). Vale observar para o scaffolding da Fase M.
+- **Keep agents awake e worktree cleanup (1.148)** — impedir idle sleep
+  durante o trabalho do agente e recuperar disco de worktrees inativas.
+  Diretamente útil às nossas receitas de automação (varredura semanal de
+  updates) e à higiene de worktrees que fazemos manualmente após releases.
+- **Improved chat performance (1.148)** — respostas começam ~30% mais rápido;
+  nenhuma ação.
+
+### VS Code 1.149, 1.149.1 e 1.150: fixes de segurança em agentes, sessões multi-root
+
+Verificado contra as release notes da 1.149.0 e 1.150.0 e o milestone
+1.149.1 (2026-12-09). **Nenhuma mudança estrutural** na camada de
+customização de AI deste repositório — agents, skills, hooks e instructions
+seguem funcionando como estão. Adições relevantes:
+
+- **Fixes de segurança da 1.149.1 (ação: manter o VS Code atualizado)** —
+  cinco issues fechadas, quatro em superfícies de agente: bypass de feature
+  de segurança via colisão de labels de task na tool "Create and Run Task",
+  RCE via labels de terminal completion inseguras, RCE via shell environment
+  não confiável em terminal suggestions, e bypass da network policy do
+  agente por subdomínios reservados de localhost. Eles validam
+  independentemente o modelo de contenção deste projeto: instructions
+  ensinam, hooks enforce (ver o modelo de defesa contra prompt injection
+  abaixo).
+- **Editor de model routers (1.149) + routers em hosts remotos (1.150,
+  Experimental)** — criar e gerenciar model routers sem escrever YAML, e
+  compartilhá-los com hosts de agente remotos. Mesma direção do Copilot
+  Fusion (AI-5); nosso trailer `AI-Model:` nos commits segue registrando
+  qual modelo fez o trabalho.
+- **Detecção de segredos no `/security-review` (1.149, Preview)** — varredura
+  opt-in de credenciais sem formato reconhecível (senhas) em reviews de
+  segurança agênticos, desligada por padrão. Complementa nosso gate
+  determinístico `check-secrets.js`.
+- **Sessões multi-root (1.150, Experimental) — caveat** — uma sessão da
+  janela de Agents pode abranger várias pastas e repositórios, mas custom
+  instructions (`AGENTS.md`, `.github/copilot-instructions.md`) carregam
+  **somente da pasta default**. Para trabalho cross-repo (nosso dogfooding
+  entre o toolkit e os adotantes), inicie a sessão a partir do repositório
+  cujas instructions devem valer.
+- **Sandbox profiles default-on + reparo no Linux (1.150)** — profiles agora
+  habilitados por padrão, e um fluxo guiado de reparo instala dependências
+  de sandbox ausentes (bubblewrap, slirp4netns) a partir do banner no chat.
+  Mais peso para a direção do P3 "sandbox opcional" (isolamento no nível
+  do OS).
+- **Também na 1.150** — retomar sessões de agente após restart do VS Code,
+  continuar sessões no web ou no celular, anexar contexto de sessão de debug
+  ao chat, suporte a repositórios SHA-256, API `workspace.isAgentManaged`
+  finalizada. Lembrete: o Local harness está deprecated e será removido em
+  2027-02.
 
 ### Modelo de defesa contra prompt injection (AI-3.2)
 

@@ -9,8 +9,8 @@ Executor: ______________________
 
 ## 1. Preconditions
 
-- [ ] `TODO.md` has no open P0/P1 items.
-- [ ] `.github/PLAN.md` marks all pre-release phases complete.
+- [ ] `.github/ai-planning/TODO.md` has no open P0/P1 items.
+- [ ] `.github/ai-planning/PLAN.md` marks all pre-release phases complete.
 - [ ] Explicit maintainer approval for the release was given.
 
 ## 2. Local validation matrix

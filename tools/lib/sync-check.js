@@ -84,13 +84,12 @@ function checkInstalledVersions() {
   })
 
   if (result.status !== 0 || !result.stdout) {
-    if (result.stderr) {
-      console.error('npm ls diagnostic output:')
-      console.error(result.stderr)
-    }
+    // Libraries return diagnostics; they never print. The CLI layer decides
+    // how to surface them (the project rule: lib/ returns, the caller prints).
     return {
       inSync: false,
       reason: 'node_modules appears outdated or missing',
+      diagnostic: result.stderr ? String(result.stderr).trim() : null,
     }
   }
 

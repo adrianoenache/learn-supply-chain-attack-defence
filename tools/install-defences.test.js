@@ -235,10 +235,23 @@ describe('install-defences', () => {
         pkg.devDependencies['@biomejs/biome'],
         sourcePkg.devDependencies['@biomejs/biome'],
       )
-      // Config blocks and the hook hash land in the target package.json.
-      assert.ok(pkg.pkgAgeCheck, 'pkgAgeCheck merged')
+      // Since 2026-12-02 the canonical config home is the copied
+      // .sca-defence.config.json: the hook hash lands there and no config
+      // blocks are merged into package.json (avoiding dual-source drift).
       assert.equal(
-        pkg.defences?.huskyPreCommitHash,
+        pkg.pkgAgeCheck,
+        undefined,
+        'no config blocks merged into package.json',
+      )
+      const targetCfg = JSON.parse(
+        fs.readFileSync(path.join(target, '.sca-defence.config.json'), 'utf8'),
+      )
+      assert.ok(
+        targetCfg.pkgAgeCheck,
+        'default policy present in .sca-defence.config.json',
+      )
+      assert.equal(
+        targetCfg.defences?.huskyPreCommitHash,
         crypto
           .createHash('sha256')
           .update(fs.readFileSync(path.join(target, '.husky', 'pre-commit')))
@@ -248,6 +261,103 @@ describe('install-defences', () => {
       const gitignore = fs.readFileSync(path.join(target, '.gitignore'), 'utf8')
       assert.ok(gitignore.includes('.defence-update-check.json'))
       assert.ok(gitignore.includes('.cache/'))
+      assert.ok(
+        gitignore.includes('.defence-profile.json'),
+        'profiler output must be gitignored in the target',
+      )
+      // The known-dead-URLs list ships with the adopted test fixtures.
+      assert.ok(
+        fs.existsSync(path.join(target, '.github', 'known-dead-urls.md')),
+        'known-dead-urls.md copied for the adopted test fixtures',
+      )
+      // The secret-scanner ignore list ships with the adopted test fixtures.
+      assert.ok(
+        fs.existsSync(path.join(target, '.check-secrets-ignore')),
+        '.check-secrets-ignore copied for the adopted test fixtures',
+      )
+    } finally {
+      cleanup(target)
+    }
+  })
+
+  test('adopter config blocks win and migrate into .sca-defence.config.json', () => {
+    // The documented invariant "the adopter's own blocks always win" must
+    // hold in the canonical config file, not in a shadowed package.json copy.
+    const target = makeTempTarget({ pkgAgeCheck: { minAgeDays: 30 } })
+    try {
+      assert.equal(main([target]), 0)
+      const cfg = JSON.parse(
+        fs.readFileSync(path.join(target, '.sca-defence.config.json'), 'utf8'),
+      )
+      assert.equal(cfg.pkgAgeCheck.minAgeDays, 30)
+    } finally {
+      cleanup(target)
+    }
+  })
+
+  test('manifest hash matches the final .sca-defence.config.json content', () => {
+    // Guards the write order: updateTargetConfig() rewrites the config file,
+    // so a manifest written before it would be stale from the start and fail
+    // the adopter's first verify-defences run.
+    const target = makeTempTarget({ pkgAgeCheck: { minAgeDays: 30 } })
+    try {
+      assert.equal(main([target]), 0)
+      const manifest = JSON.parse(
+        fs.readFileSync(path.join(target, '.defence-manifest.json'), 'utf8'),
+      )
+      const entry = manifest.files.find(
+        (f) => f.path === '.sca-defence.config.json',
+      )
+      const actual = crypto
+        .createHash('sha256')
+        .update(fs.readFileSync(path.join(target, '.sca-defence.config.json')))
+        .digest('hex')
+      assert.equal(entry.hash, actual)
+    } finally {
+      cleanup(target)
+    }
+  })
+
+  test('adopted tools stay CommonJS under a target with "type": "module"', () => {
+    // Regression for the Fase M.2 dogfooding crash (2026-12-04): without the
+    // tools/package.json scope marker, an adopter root with "type": "module"
+    // (Astro/Next/Vite default) makes Node parse the copied .js tools as ESM
+    // and they die on the first require()/module reference.
+    const target = makeTempTarget({ type: 'module' })
+    try {
+      assert.equal(main([target]), 0)
+      const res = spawnSync(
+        process.execPath,
+        [
+          '-e',
+          `require(${JSON.stringify(path.join(target, 'tools', 'lib', 'semver.js'))})`,
+        ],
+        { encoding: 'utf8' },
+      )
+      assert.equal(res.status, 0, res.stderr)
+    } finally {
+      cleanup(target)
+    }
+  })
+
+  test('install skips byte-identical existing files without --force', () => {
+    // A target that prepared itself (copied .npmrc by hand) must not be
+    // punished with a hard abort — Fase M.2 dogfooding: the Astro blueprint
+    // carries this project's .npmrc verbatim.
+    const target = makeTempTarget()
+    const sourceNpmrc = fs.readFileSync(
+      path.join(__dirname, '..', '.npmrc'),
+      'utf8',
+    )
+    fs.writeFileSync(path.join(target, '.npmrc'), sourceNpmrc)
+    try {
+      assert.equal(main([target]), 0)
+      assert.equal(
+        fs.readdirSync(target).filter((f) => f.startsWith('.npmrc.backup-'))
+          .length,
+        0,
+        'identical files must not produce backups',
+      )
     } finally {
       cleanup(target)
     }
