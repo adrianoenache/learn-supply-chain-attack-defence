@@ -27,8 +27,10 @@ on:
     - cron: "0 12 * * 3"
   workflow_dispatch:
 
-# The default GITHUB_TOKEN gets only what each job explicitly asks for.
-permissions: read-all
+# No permissions at workflow level: the single job declares exactly what it
+# needs (OpenSSF Token-Permissions remediation, 2026-12-10 — a job-level
+# `permissions` block overrides this anyway, so the top level grants nothing).
+permissions: {}
 
 # Prevents overlapping runs of the same workflow/ref (the first main run was
 # cancelled mid-analysis; with concurrency, a newer push supersedes cleanly
