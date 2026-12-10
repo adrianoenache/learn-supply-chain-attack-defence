@@ -112,6 +112,12 @@ dist
 # Per-run performance profile (per-developer state)
 .defence-profile.json
 
+# Lifecycle monitor report (never commit; per-run install audit artifact —
+# the installer/scaffolder already gitignore it for adopters)
+lifecycle-monitor-report.md
+trust-report.md
+sbom.json
+
 # Gatsby files
 .cache/
 # Comment in the public line in if your project uses Gatsby and not Next.js
