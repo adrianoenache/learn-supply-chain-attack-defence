@@ -25,9 +25,12 @@ any action.
 4. Read `.github/ai-planning/DECISIONS.md` — the ADR index (newest first) — and open
    only the shard files under `decisions/` relevant to the current work, to recover
    *why* past choices were made (not just what was done).
-5. Summarize for the user: the current phase, the open blockers, and the next
+5. **After a model transition** (the handover of 2026-12-11 is the first), read
+   `.github/ai-planning/HANDOVER.md` — it maps the terrain, the traps, and the
+   collaboration rules, written by the outgoing model for the incoming one.
+6. Summarize for the user: the current phase, the open blockers, and the next
    steps.
-6. Only then proceed with implementation.
+7. Only then proceed with implementation.
 
 ## End-of-session distillation
 
