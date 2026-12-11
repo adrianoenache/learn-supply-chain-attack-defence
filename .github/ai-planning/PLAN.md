@@ -1,28 +1,46 @@
-# Plano de Ação — ciclo v1.2.0 (pós-release)
+# Plano de Ação — ciclo v1.2.x (pós-release v1.2.0)
 
 > **Authoritative plan.** This file is the source of truth for the current
 > project plan. AI assistants must read it at the start of every session or
 > when the user asks to resume/review the plan. Do not rely on session memory.
 >
-> Last updated: 2026-12-09
+> Last updated: 2026-12-11
 
 ## TL;DR
 
-**Estado:** v1.1.1 publicada (2026-11-12). 12 camadas de defesa, 1134
-testes, ~96% cobertura, 99 arquivos de defesa verificados, zero P0/P1
-abertos. **Fase M concluída:** M.2 (`create-defended-project.js`, provado
-E2E), M.3.1 (`scaffold-ai-infra.js`, pacote em camadas), M.3.2
-(`ai-infra-discovery.js`), marketplace avaliado e deferido (ADR 2026-12-08).
-Revisão pré-release da infra de AI verde (2026-12-08, PR #136).
-**Engines no Node 24.24.0** (security release, L.0 — PR #138).
+**Estado:** **v1.2.0 publicada (2026-12-10).** 12 camadas de defesa, 1134
+testes, ~96% cobertura, 99 arquivos de defesa verificados, zero P0/P1 de
+produto abertos. **OpenSSF Scorecard público: 6.9** (era 5.5; remediação de
+Token-Permissions, Security-Policy e SAST/CodeQL entregue). Repositório
+endurecido: rulesets completos em main/dev, **commits e tags assinados
+(SSH) daqui em diante**, private vulnerability reporting, Dependabot
+completo, secret scanning + push protection.
 
-**Próximo marco — release v1.2.0:** aguardando biome 2.6.10 sair da
-quarentena (publicado 2026-12-03, expira 2026-12-10) → `defence:add` →
-release. P3s restantes são deferidos com justificativa (ver TODO.md).
+**Transição de modelo (2026-12-11):** a família Kimi não entra no pool do
+Copilot Fusion. Handover preparado para o Fusion com os modelos MAI Code 2
+Flash, MAI Code 2, Gemini 4 Carbon, GPT-6.2 Sol e GPT-6.2 Astra. O sistema
+de contexto (este arquivo + TODO + DECISIONS + lessons + sharded records) é
+o mecanismo de continuidade — qualquer sessão nova começa pela skill
+`context-recovery`.
 
-**Pronto para divulgação:** o projeto está pronto desde a v1.0.0; o backlog
-não é bloqueio (o que existe funciona, é verificado e se auto-corrige).
-Decisão do mantenedor (2026-11-12): ampla divulgação **após a v1.2.0**.
+**Próximo marco — Fase S (scorecard ≥ 8.0):** S.1 provenance no pipeline de
+release (Artifact Attestations + Sigstore keyless + SLSA `.intoto.jsonl`),
+S.2 medir o efeito no score, S.3 (opcional) provenance retroativa — com a
+ressalva verificada: o check **ignora releases só-código-fonte**, então a
+métrica só se move quando existir uma release com assets. Itens e prioridades
+no TODO.md § Fase S.
+
+**Pronto para divulgação:** projeto pronto desde v1.0.0; a v1.2.0 +
+scorecard público completam os pré-requisitos de vitrine. Decisão de ampla
+divulgação pós-v1.2.0 mantida (2026-11-12).
+
+**2026-12-10 — v1.2.0 + scorecard + hardening:** release executada pelo
+checklist (worktree isolado, matriz verde, merge-back); scorecard publicado
+após patch de CI (timeout 45 min + alinhamento com o exemplo oficial v2.6.0
+— `cache-mode: none` exigiu `-ignore` sancionado pelo upstream no actionlint
+pinado); hardening DevSecOps (rulesets, signed commits forward-only com
+bypass único documentado, "Restrict updates" removido — lição: restrição sem
+alvo de ameaça não é segurança). ADRs 2026-12-10.
 
 **2026-12-09 — Node 24.24.0 (security) + revisão VS Code 1.149/1.150:**
 piso de engines sobe para `>=24.24.0` (16 CVEs, procedimento L.0; npm

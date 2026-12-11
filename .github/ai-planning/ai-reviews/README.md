@@ -46,8 +46,15 @@ is a decision; both stay versioned.
 
 ## Current reviewers (Copilot Fusion enabled models)
 
-- `kimi-k3` — Kimi K3 (Moonshot AI)
+Fusion pool as of 2026-12-11 (handover from Kimi K3 — the Kimi family is not
+in the Fusion pool):
+
 - `mai-code-2` — MAI Code 2 (Microsoft)
 - `mai-code-2-flash` — MAI Code 2 Flash (Microsoft)
+- `gemini-4-carbon` — Gemini 4 Carbon (Google)
 - `gpt-6-2-astra` — GPT-6.2 Astra (OpenAI)
 - `gpt-6-2-sol` — GPT-6.2 Sol (OpenAI)
+
+Historical reviewer (pre-Fusion, 2026-12-04 → 2026-12-11): `kimi-k3` —
+Kimi K3 (Moonshot AI). Its reviews and commits remain in the record with
+the `kimi-k3` slug.

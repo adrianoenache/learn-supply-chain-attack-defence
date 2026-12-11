@@ -262,13 +262,42 @@ Da proposta M365 + análise — os itens de valor real novo, não redundantes:
 
 ## Para o próximo release (dev → main)
 
-- [ ] **Scorecard: primeiro run publicado no main** — o `scorecard-action`
-  (v2.6.0) só suporta a branch default (main); rodar no dev dá o erro
-  "Only the default branch main is supported". O badge do OpenSSF só resolve
-  após um run publicado **no main** — portanto é um check **release-gated**:
-  dispara automaticamente no próximo merge dev → main (ou via dispatch no
-  main). O trigger voltou a ser `branches: [main]` com a razão documentada.
-  ADR 2026-12-01.
+- [x] **Scorecard: primeiro run publicado no main** — **concluído
+  2026-12-10**: badge resolveu após o patch de CI (#147–#149) e a remediação
+  (#151); score 5.5 → 6.9. Item release-gated encerrado.
+
+## Fase S — Scorecard 6.9 → ≥8.0 (pós-v1.2.0)
+
+Origem: análise do relatório OpenSSF de 2026-12-10 (5.5) e o primeiro
+reprocessamento (6.9, após remediação de Token-Permissions/Security-Policy/
+SAST). Estratégia aprovada pelo mantenedor (relatório de transição,
+2026-12-11): Artifact Attestations + Sigstore keyless + SLSA provenance,
+não GPG manual. **Fato verificado na doc oficial do Scorecard (2026-12-11):**
+o check Signed-Releases analisa os **assets das últimas releases** —
+`*.intoto.jsonl` = 10, assinatura por arquivo = 8; **não verifica** as
+assinaturas e **ignora releases só-código-fonte**. As 4 releases atuais
+são só-código-fonte + SBOM — provavelmente ignoradas; o check marca 0 até
+existir uma release **com** assets.
+
+- [ ] **(P1) S.1 — Provenance no pipeline de release.** Estender o fluxo de
+  release (skill + workflow) para gerar, anexar à Release e attestar:
+  SBOM + artefato(s) versionados (`.defence-manifest.json`, tarball
+  `npm pack`) + provenance SLSA (`actions/attest-build-provenance`,
+  keyless Sigstore). **Prova:** release seguinte sai com `.intoto.jsonl`
+  anexado + attestation visível em `gh attestation verify`.
+- [ ] **(P2) S.2 — Reprocessar e medir.** Após a primeira release com
+  assets: validar que o check Signed-Releases sai de 0 (alvo 8–10) e o
+  score geral cruza 8.0.
+- [ ] **(P3) S.3 — Releases históricas (opcional, sob avaliação).** Gerar e
+  anexar provenance às v1.0.0–v1.2.0. **Ressalva registrada:** como as
+  releases históricas são só-código-fonte, o check pode continuar
+  ignorando-as — medir primeiro com S.2 antes de investir aqui.
+- [x] **Branch-Protection 4/10 — decisão (2026-12-11):** não exigir
+  approvals/last-push-approval (projeto solo; sem fluxo artificial para
+  pontuação). Candidato a revisão futura se entrarem colaboradores.
+  Registrado no ADR 2026-12-10 (scorecard deferrals).
+- [x] **Code-Review 0/10 — decisão (2026-12-11):** estrutural de projeto
+  solo; não criar processos artificiais. Mesmo ADR.
 
 ## Avaliações futuras (linguagem/runtime — não iniciar agora)
 
