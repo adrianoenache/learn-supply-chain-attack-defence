@@ -1,8 +1,9 @@
 # TODO
 
 Open work for the current cycle (v1.2.0). The full history of completed
-phases, releases, and decisions lives in `CHANGELOG.md`, `DECISIONS.md`, and
-`.github/PLAN.md` § Histórico. **This file lists only what is open.**
+phases, releases, and decisions lives in [CHANGELOG.md](../../CHANGELOG.md),
+[DECISIONS.md](./DECISIONS.md), and [plan-history.md](./plan-history.md).
+See [PLAN.md](./PLAN.md) for execution order.
 
 Priorities: `P0` (critical/blocking) → `P1` (important) → `P2` (improvement)
 → `P3` (experimental / post-release).
@@ -20,6 +21,85 @@ a **Prova** com evidência real (comandos + resultados), e a spec concluída
 > CHANGELOG/PLAN § Histórico.
 
 ---
+
+## Fase AI-6 — Revisão integral da infraestrutura de IA
+
+Primeiro trabalho do Copilot Fusion na retomada em janeiro de 2027.
+Pré-requisito para S.1 e para as demais iniciativas estruturais do roadmap.
+
+- [ ] **(P1) AI-6 — Revisar a infraestrutura de IA arquivo por arquivo,
+  linha por linha.**
+  - **Faz:** inventariar todos os arquivos versionados em `.github/` e
+    todos os arquivos que implementam, testam ou documentam a infraestrutura
+    de IA fora desse diretório. Incluir **toda a documentação relacionada à
+    IA**, independentemente do diretório, e seus pares EN/PT-BR. Executar
+    nesta ordem:
+    1. **AI-6.1 — Inventário e recuperação de contexto.** Fixar o commit
+       base. Conferir instruções de entrada, handover, fontes vigentes e
+       referências resolvíveis. Corrigir o alias `AIP` nas instruções
+       operacionais que o apresentam como caminho.
+    2. **AI-6.2 — Customizações ativas.** Revisar instruções, skills, agentes,
+       índices gerados e testes. Conferir descoberta, escopo, sobreposição e
+       ferramentas disponíveis.
+    3. **AI-6.3 — Execução e adoção.** Revisar hooks, observabilidade,
+       fixtures, templates portáveis, scaffold e discovery. Distinguir
+       avisos, bloqueios e limites do ambiente testado.
+    4. **AI-6.4 — Memória e documentação.** Revisar ADRs, lições, histórico,
+       atribuição e toda a documentação relacionada à IA e à adoção da
+       infraestrutura. Distinguir política vigente de registro histórico.
+    5. **AI-6.5 — Prova e encerramento.** Consolidar as evidências e revisar
+       novamente os arquivos alterados durante a fase. Corrigir bloqueadores
+       e dar destino aos demais achados. Testar a recuperação de contexto
+       numa sessão nova, sem depender de memória anterior.
+  - **Prova:** uma matriz única cobre 100% do inventário com veredito e
+    evidência por arquivo. Confrontar alegações com implementação e testes
+    em todas as etapas. Mostrar casos permitidos e rejeitados para os
+    controles críticos. Pelo menos uma superfície recebe revisão de outra
+    família de modelos. Registrar o ambiente testado e demonstrar que a
+    sessão nova encontra as fontes vigentes e reconstrói o estado do
+    projeto. Busca textual e testes de sanidade não substituem leitura
+    linha por linha.
+  - **Não quebra:** manter os gates existentes, a portabilidade no escopo
+    suportado e os registros históricos. Manter separada a revisão
+    integral da documentação humana na cadência pré-release existente.
+    Não iniciar a Fase S antes de encerrar AI-6.
+
+## Fase S — Proveniência verificável de releases
+
+Iniciar somente após AI-6. O Scorecard de 2026-12-11 registrou **6,9 geral
+e Signed-Releases 0/10**. As quatro releases anteriores entram no check:
+cada uma tem um SBOM anexado. **A meta estratégica ≥ 8,0 não é critério de
+aceite da fase.** Ver a análise no
+[ADR de AI-6 e da Fase S](./decisions/2026-12/2026-12-11-ai-audit-before-release-provenance.md).
+
+- [ ] **(P1) S.1 — Proveniência no pipeline de release.**
+  - **Faz:** atualizar o workflow e o checklist de release para gerar os
+    assets versionados, o SBOM e a proveniência SLSA no mesmo fluxo, com
+    GitHub Artifact Attestations e Sigstore keyless. Preparar os assets e o
+    bundle de proveniência verificável (`.intoto.jsonl`) para publicação.
+    Avaliar releases imutáveis pela proteção de tags e assets, não pela nota.
+  - **Prova:** um ensaio sem publicar release gera os assets e o bundle.
+    `gh attestation verify` valida os bytes dos assets, o repositório, o
+    workflow e o ref/commit esperado. Registrar comandos, resultados e
+    identidade da execução. A comprovação sobre os assets públicos fica
+    em S.2, não no fechamento do P1.
+  - **Não quebra:** manter os gates e o checklist de release, a publicação
+    sob controle do mantenedor e as tags e releases históricas intactas.
+- [ ] **(P2) S.2 — Verificar a primeira release pública e medir.** Após a
+  primeira release produzida pelo pipeline, baixar os assets publicados,
+  verificar suas atestações e reprocessar o Scorecard. Registrar a versão
+  do avaliador, as releases consideradas, Signed-Releases e a nota geral.
+  Julgar o resultado pelo que a evidência mostra, não por uma nota mínima.
+- [ ] **(P3) S.3 — Avaliar releases históricas.** Decidir após S.2 se vale
+  gerar e anexar proveniência verificável para reconstruções das releases
+  v1.0.0–v1.2.0. Identificar qualquer reconstrução como posterior e não
+  atribuir a atestação ao build original. Não reescrever tags nem anexar
+  artefatos apenas para elevar a nota.
+- [x] **Branch-Protection 4/10 — decisão (2026-12-11):** não exigir
+  approvals/last-push-approval em um projeto solo. Reavaliar se o modelo
+  de revisão mudar. Registrado no ADR de 2026-12-10 sobre o Scorecard.
+- [x] **Code-Review 0/10 — decisão (2026-12-11):** estrutural de projeto
+  solo; não criar processos artificiais. Mesmo ADR.
 
 ## Roadmap — Fase M (alvo v1.2.0)
 
@@ -65,9 +145,11 @@ Todos os achados foram corrigidos (PRs #91–#104) e o relatório foi escrito
 
 ## Manutenção
 
-- [ ] **(P2, recorrente — pré-release)** Revisão integral da infra de AI antes
-  de cada release: ler linha a linha todos os arquivos de `.github/`
-  (instructions, skills, agents, hooks) e reportar veredito por arquivo.
+- [ ] **(P2, recorrente — pré-release)** Revisão integral das superfícies
+  previstas no [ADR de cadência](./decisions/2026-12/2026-12-06-review-cadence-code-and-docs.md):
+  infraestrutura de IA, gates e documentação humana. Ler linha por linha e
+  reportar veredito por arquivo. AI-6 é a revisão extraordinária da transição;
+  não substitui esta cadência.
   Origem: o review completo de 2026-12-06 pegou 10 achados invisíveis às
   varreduras por padrão (drift semântico, snippets quebrados em docs,
   referências stale, números congelados). Executar com a regra
@@ -266,39 +348,6 @@ Da proposta M365 + análise — os itens de valor real novo, não redundantes:
   2026-12-10**: badge resolveu após o patch de CI (#147–#149) e a remediação
   (#151); score 5.5 → 6.9. Item release-gated encerrado.
 
-## Fase S — Scorecard 6.9 → ≥8.0 (pós-v1.2.0)
-
-Origem: análise do relatório OpenSSF de 2026-12-10 (5.5) e o primeiro
-reprocessamento (6.9, após remediação de Token-Permissions/Security-Policy/
-SAST). Estratégia aprovada pelo mantenedor (relatório de transição,
-2026-12-11): Artifact Attestations + Sigstore keyless + SLSA provenance,
-não GPG manual. **Fato verificado na doc oficial do Scorecard (2026-12-11):**
-o check Signed-Releases analisa os **assets das últimas releases** —
-`*.intoto.jsonl` = 10, assinatura por arquivo = 8; **não verifica** as
-assinaturas e **ignora releases só-código-fonte**. As 4 releases atuais
-são só-código-fonte + SBOM — provavelmente ignoradas; o check marca 0 até
-existir uma release **com** assets.
-
-- [ ] **(P1) S.1 — Provenance no pipeline de release.** Estender o fluxo de
-  release (skill + workflow) para gerar, anexar à Release e attestar:
-  SBOM + artefato(s) versionados (`.defence-manifest.json`, tarball
-  `npm pack`) + provenance SLSA (`actions/attest-build-provenance`,
-  keyless Sigstore). **Prova:** release seguinte sai com `.intoto.jsonl`
-  anexado + attestation visível em `gh attestation verify`.
-- [ ] **(P2) S.2 — Reprocessar e medir.** Após a primeira release com
-  assets: validar que o check Signed-Releases sai de 0 (alvo 8–10) e o
-  score geral cruza 8.0.
-- [ ] **(P3) S.3 — Releases históricas (opcional, sob avaliação).** Gerar e
-  anexar provenance às v1.0.0–v1.2.0. **Ressalva registrada:** como as
-  releases históricas são só-código-fonte, o check pode continuar
-  ignorando-as — medir primeiro com S.2 antes de investir aqui.
-- [x] **Branch-Protection 4/10 — decisão (2026-12-11):** não exigir
-  approvals/last-push-approval (projeto solo; sem fluxo artificial para
-  pontuação). Candidato a revisão futura se entrarem colaboradores.
-  Registrado no ADR 2026-12-10 (scorecard deferrals).
-- [x] **Code-Review 0/10 — decisão (2026-12-11):** estrutural de projeto
-  solo; não criar processos artificiais. Mesmo ADR.
-
 ## Avaliações futuras (linguagem/runtime — não iniciar agora)
 
 - [ ] **ESM (CommonJS → ES Modules)** — avaliar migração como decisão
@@ -352,9 +401,8 @@ Propostos pela LLM, **não adotados** (ver ADR):
 
 ## Concluído
 
-## Concluído
-
 Todo o histórico de itens concluídos (fases prévia→N, releases v1.0.0/v1.1.0/
 v1.1.1, melhorias Cowork, P3s avaliados) está arquivado em
-`.github/PLAN.md` § Histórico e detalhado em `CHANGELOG.md` e
-`DECISIONS.md`. Nada operacional vive aqui.
+[plan-history.md](./plan-history.md) e detalhado em
+[CHANGELOG.md](../../CHANGELOG.md) e [DECISIONS.md](./DECISIONS.md).
+Nada operacional vive aqui.

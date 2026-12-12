@@ -20,6 +20,8 @@ Each entry must be concise and actionable:
 > **Índice de lições.** Cada lição vive em `.github/ai-lessons/<AAAA-MM>/<data>-<slug>.md`.
 > Nova lição: arquivo próprio (template na skill `record-lesson`) + uma linha
 > aqui, sempre no topo da lista (mais recente primeiro). Recorrências editam
+
+- **2026-12-11** — Use resolvable references in operational text → [`2026-12/2026-12-11-use-resolvable-operational-references.md`](ai-lessons/2026-12/2026-12-11-use-resolvable-operational-references.md) Recorrências editam
 > o arquivo existente da lição, não criam nova.
 
 - **2026-12-09** — Removing the old Node version from nvm kills live session hooks → [`2026-12/2026-12-09-removing-old-node-from-nvm-kills-live-session-hooks.md`](ai-lessons/2026-12/2026-12-09-removing-old-node-from-nvm-kills-live-session-hooks.md)
