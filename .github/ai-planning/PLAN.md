@@ -23,16 +23,44 @@ de contexto (este arquivo + TODO + DECISIONS + lessons + sharded records) é
 o mecanismo de continuidade — qualquer sessão nova começa pela skill
 `context-recovery`.
 
-**Próximo marco — Fase S (scorecard ≥ 8.0):** S.1 provenance no pipeline de
-release (Artifact Attestations + Sigstore keyless + SLSA `.intoto.jsonl`),
-S.2 medir o efeito no score, S.3 (opcional) provenance retroativa — com a
-ressalva verificada: o check **ignora releases só-código-fonte**, então a
-métrica só se move quando existir uma release com assets. Itens e prioridades
-no TODO.md § Fase S.
+**Próximo marco — Fase AI-6 (P1):** a primeira tarefa do Copilot Fusion na
+retomada em janeiro de 2027 é revisar toda a infraestrutura de IA, arquivo
+por arquivo, linha por linha. Encerrar AI-6 antes de iniciar a Fase S ou
+outra iniciativa estrutural do roadmap. Esta ordem substitui a sequência
+registrada no [handover histórico](./HANDOVER.md).
 
 **Pronto para divulgação:** projeto pronto desde v1.0.0; a v1.2.0 +
 scorecard público completam os pré-requisitos de vitrine. Decisão de ampla
 divulgação pós-v1.2.0 mantida (2026-11-12).
+
+## Ordem de execução — retomada em janeiro de 2027
+
+1. **AI-6 (P1) — Revisão integral da infraestrutura de IA.** Inventariar todo
+   o conteúdo versionado em `.github/` e os arquivos fora desse diretório
+   que implementam, testam ou documentam a infraestrutura de IA. Revisar
+   **toda a documentação relacionada à IA**, onde quer que esteja, incluindo
+   os pares EN/PT-BR. A revisão editorial integral dos documentos humanos
+   permanece na cadência pré-release existente; não é um requisito adicional
+   de AI-6. Encerrar com veredito por arquivo, evidências, bloqueadores
+   corrigidos e recuperação de contexto comprovada em uma sessão nova.
+2. **S.1 (P1) — Proveniência verificável no pipeline de release.** Após
+   AI-6, integrar GitHub Artifact Attestations, Sigstore keyless e SLSA no
+   mesmo fluxo. Validar o pipeline sem publicar uma release para não criar
+   uma dependência circular com o checklist de release.
+3. **S.2 (P2) — Verificação e medição pós-release.** Verificar os assets
+   baixados da primeira release que usa o pipeline e medir o Scorecard.
+   As quatro releases históricas já entram no check Signed-Releases porque
+   contêm um SBOM anexado. **Scorecard ≥ 8,0 é objetivo estratégico, não
+   critério de aceite da Fase S.**
+4. **S.3 (P3) — Releases históricas.** Após S.2, decidir se vale a pena
+   atestar reconstruções verificáveis de releases antigas. Não atribuir
+   uma atestação nova ao build original.
+
+Os critérios de cada etapa estão em [TODO.md](./TODO.md). A motivação e a
+evidência do Scorecard estão no
+[ADR de AI-6 e da Fase S](./decisions/2026-12/2026-12-11-ai-audit-before-release-provenance.md).
+
+## Contexto do ciclo
 
 **2026-12-10 — v1.2.0 + scorecard + hardening:** release executada pelo
 checklist (worktree isolado, matriz verde, merge-back); scorecard publicado
@@ -84,26 +112,22 @@ Gitleaks, SLSA L3/Sigstore agora, SonarQube Cloud como gate. **O valor real
 que o mantenedor viu no SonarQube** (warnings de qualidade) vira a
 **Fase Q — code quality com gates próprios, zero acoplamento externo.**
 
-## Fases do ciclo v1.2.0 (a detalhar quando iniciadas)
+## Fases anteriores neste ciclo
 
-- **Fase M.2 — Scaffolding completo:** `tools/create-defended-project.js`
-  cria projeto zerado com as 12 camadas (opção de incluir a infra de AI).
-  Driver: o projeto de teste Astro 7.4.
-- **Fase M.3 — Scaffolding de infra AI:** somente `.github/` para
-  projetos existentes; avaliar o marketplace do VS Code como canal
-  (sinal 1.145: `enabledPlugins` gerenciado impede desinstalação).
-- **Fase Q — Code quality sem ferramenta de terceiro:** gate de
-  complexidade próprio (`check-complexity.js`), refatoração dirigida dos
-  dois maiores módulos, migração de `console.*` para `formatters.js`, eixo
-  de complexidade no `code-review-pass`. Detalhes e specs no TODO.md.
+- **Fase M.2 — Scaffolding completo:** entregue. `tools/create-defended-project.js`
+  cria projetos com as 12 camadas de defesa.
+- **Fase M.3 — Scaffolding de infra AI:** scaffold e discovery entregues.
+  Avaliação da distribuição pelo marketplace do VS Code deferida.
+- **Fase Q — Qualidade de código sem ferramenta de terceiro:** concluída
+  com verificações próprias e convenções de estrutura e saída.
 
 ## Regras permanentes (valem para todo ciclo)
 
 - **Pós-release: arquivar.** Ao fechar um release, fases concluídas viram
-  uma entrada de registro no topo de `.github/plan-history.md` (padrão fixo:
-  tipo · PRs · release · 2–4 linhas de "o quê e por quê"). Uma seção datada
-  morre quando seu último item fecha — nunca se acumula (regra de higiene,
-  ADR 2026-11-12).
+  uma entrada de registro no topo de [plan-history.md](./plan-history.md)
+  (padrão fixo: tipo · PRs · release · 2–4 linhas de "o quê e por quê").
+  Uma seção datada morre quando seu último item fecha — nunca se acumula
+  (regra de higiene, ADR 2026-11-12).
 - **Fonte da verdade:** este arquivo vence qualquer memória de sessão;
   divergências são resolvidas aqui antes de agir (skill `context-recovery`).
 - **Gates por mudança:** `npm test`, `npm run lint`,
